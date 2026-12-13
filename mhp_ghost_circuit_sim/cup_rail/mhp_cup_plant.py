@@ -284,39 +284,37 @@ def make_dm_exo_twin(
     dtheta_rad: float,
     *,
     ks_nm_per_rad: float = 18.0,
-    bs_cable_nm_s_per_rad: float = 1.6,
-    dm_kp: float = 55.0,
-    dm_kd: float = 3.8,
+    dm_kp: float = 48.0,
+    dm_kd: float = 1.2,
     backoff_deg: float = 0.45,
     use_friction: bool = True,
 ) -> DmExoTwin:
-    """Create antagonistic Damiao DM03/DM04 spool + unilateral series-spring twin.
+    """Create antagonistic Damiao DM03/DM04 spool + pure unilateral series-spring twin.
 
-    Both motors wrap antagonistically by `dtheta_rad` around the desired elbow angle
-    (`follow_mode='cocontract'`). Each cable transmits tension ONLY when taut
-    (`T = max(0, ks * stretch + bs_cable * stretch_dot)` when `stretch > 0`, else 0).
+    Uses real steel coil springs only (``T = ks * max(stretch, 0)``, no fictional
+    parallel cable dashpot), paired with measured in-rig Karnopp spool friction
+    and onboard Damiao CAN MIT ``(dm_kp, dm_kd)`` clamped to ±7.0 N·m.
     """
     p03 = replace(
         DEFAULT_DM_PLANTS[0x03],
         ks=float(ks_nm_per_rad),
-        bs_cable=float(bs_cable_nm_s_per_rad),
-        tau_c=0.18,
-        tau_s=0.24,
+        tau_c=0.28,
+        tau_s=0.35,
     )
     p04 = replace(
         DEFAULT_DM_PLANTS[0x04],
         ks=float(ks_nm_per_rad),
-        bs_cable=float(bs_cable_nm_s_per_rad),
-        tau_c=0.18,
+        tau_c=0.20,
         tau_s=0.24,
     )
     return DmExoTwin(
         plants={0x03: p03, 0x04: p04},
         dm_kp=float(dm_kp),
         dm_kd=float(dm_kd),
+        tau_mit_max=7.0,
         backoff_deg=float(backoff_deg),
         backoff_ramp_s=0.05,
-        tau_hold_nm=0.04,
+        tau_hold_nm=0.06,
         use_friction=bool(use_friction),
         use_asymmetric_friction=True,
         unilateral=True,

@@ -127,7 +127,7 @@ def build_web_dashboard(results_json_path: Path, out_dir: Path) -> Path:
         <thead>
           <tr>
             <th>Condition (24 Unseen Episodes = 120 Passes)</th>
-            <th>Pretension &Delta;&theta; / Damping b_s</th>
+            <th>Pretension &Delta;&theta; / ESC k_d</th>
             <th>Total FPK Cost J</th>
             <th>In-Trial Survival (No Spill)</th>
             <th>Arm-Alone Learning Drop</th>
@@ -220,7 +220,7 @@ function initOverview() {{
 
   const kpis = [
     {{ label: "Learned DM Pretension Δθ*", val: tr.dtheta_learned_deg.toFixed(2) + "°", sub: `Started at ${{tr.dtheta_init_deg.toFixed(2)}}° (slack)` }},
-    {{ label: "Learned Cable Damping b_s*", val: tr.bs_learned.toFixed(2) + " N·m·s/rad", sub: `Started at ${{tr.bs_init.toFixed(2)}} (underdamped)` }},
+    {{ label: "Onboard ESC MIT Damping kd*", val: (tr.kd_esc_learned ?? tr.bs_learned).toFixed(2) + " N·m·s/rad", sub: `Paired DM MIT kd=${{(tr.dm_kd_learned ?? 1.8).toFixed(2)}} (pure steel springs!)` }},
     {{ label: "Unseen FPK Cost Change", val: "-" + costDrop + "%", sub: `J: ${{bl.j_total.toFixed(2)}} → ${{sl.j_total.toFixed(2)}}` }},
     {{ label: "Cup Survival (No Ball Spill)", val: sl.in_trial_survival_pct.toFixed(1) + "%", sub: `Up from ${{bl.in_trial_survival_pct.toFixed(1)}}% untuned` }},
     {{ label: "Arm-Alone FEL Learning Speed", val: "+" + sl.probe_learn_drop_pct.toFixed(1) + "%", sub: `Residual drop (vs +${{bl.probe_learn_drop_pct.toFixed(1)}}% untuned)` }},
@@ -236,12 +236,12 @@ function initOverview() {{
   `).join('');
 
   document.getElementById('verdictText').innerHTML =
-    `Starting from a slack, underdamped elbow (<b>&Delta;&theta;<sub>0</sub> = ${{tr.dtheta_init_deg.toFixed(2)}}&deg;, b<sub>s,0</sub> = ${{tr.bs_init.toFixed(2)}}</b>), ` +
-    `Particle-FPK (Algorithm 2) converges in ${{tr.n_outer_iters}} outer updates to <b>&Delta;&theta;* = ${{tr.dtheta_learned_deg.toFixed(2)}}&deg;, b<sub>s</sub>* = ${{tr.bs_learned.toFixed(2)}} N&middot;m&middot;s/rad</b>. ` +
-    `This eliminates unilateral brake-zone slack (<b>${{bl.slack_zone_pct.toFixed(1)}}% &rarr; ${{sl.slack_zone_pct.toFixed(1)}}%</b>), ` +
+    `Starting from a slack, low-damped elbow (<b>&Delta;&theta;<sub>0</sub> = ${{tr.dtheta_init_deg.toFixed(2)}}&deg;, k<sub>d,esc,0</sub> = ${{(tr.kd_esc_init ?? tr.bs_init).toFixed(2)}}</b>), ` +
+    `Particle-FPK (Algorithm 2) converges in ${{tr.n_outer_iters}} outer updates using pure hardware steel springs + real onboard ESC/DM MIT <code>kd</code> damping to <b>&Delta;&theta;* = ${{tr.dtheta_learned_deg.toFixed(2)}}&deg;, k<sub>d,esc</sub>* = ${{(tr.kd_esc_learned ?? tr.bs_learned).toFixed(2)}} N&middot;m&middot;s/rad</b> (DM MIT k<sub>d</sub> = ${{(tr.dm_kd_learned ?? 1.8).toFixed(2)}}). ` +
+    `This cuts brake-zone slack (<b>${{bl.slack_zone_pct.toFixed(1)}}% &rarr; ${{sl.slack_zone_pct.toFixed(1)}}%</b>), ` +
     `raises cup survival from <b>${{bl.in_trial_survival_pct.toFixed(1)}}% &rarr; ${{sl.in_trial_survival_pct.toFixed(1)}}%</b>, and accelerates arm-alone internal-model learning from ` +
     `<b>+${{bl.probe_learn_drop_pct.toFixed(1)}}% &rarr; +${{sl.probe_learn_drop_pct.toFixed(1)}}%</b> residual reduction — whereas in the <b>Unlearnable (redrawn brake)</b> control world, ` +
-    `in-trial stability still holds (${{su.in_trial_survival_pct.toFixed(1)}}%) while retained learning collapses (+${{su.probe_learn_drop_pct.toFixed(1)}}%), yielding Ghost Circuit score <b>&Gamma;<sub>B</sub> = +${{au.gamma_B_learned.toFixed(2)}}</b>.`;
+    `retained learning collapses (+${{su.probe_learn_drop_pct.toFixed(1)}}%), yielding Ghost Circuit score <b>&Gamma;<sub>B</sub> = +${{au.gamma_B_learned.toFixed(2)}}</b>.`;
 
   const rows = [
     ["Untuned θ_0 — Learnable Brake", bl],
@@ -253,7 +253,7 @@ function initOverview() {{
   tbody.innerHTML = rows.map(([name, r]) => `
     <tr>
       <td><b>${{name}}</b></td>
-      <td>${{r.dtheta_deg.toFixed(2)}}° / ${{r.bs_cable.toFixed(2)}}</td>
+      <td>${{r.dtheta_deg.toFixed(2)}}° / ${{(r.kd_esc ?? r.bs_cable).toFixed(2)}}</td>
       <td>${{r.j_total.toFixed(3)}}</td>
       <td>${{r.in_trial_survival_pct.toFixed(1)}}%</td>
       <td>+${{r.probe_learn_drop_pct.toFixed(1)}}%</td>

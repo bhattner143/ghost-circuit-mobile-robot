@@ -60,30 +60,33 @@ def _json_clean(obj):
 
 
 def sweep_pretension_landscape(
-    bs_learned: float,
+    kd_esc_learned: float,
     weights: FpkCostWeights,
     *,
     n_seeds: int = 10,
     n_workers: int = 6,
 ) -> dict:
-    """Evaluate 1D pretension curve with learned cable damping vs zero cable damping."""
+    """Compare hardware MIT software damping (kd_esc*), bench friction only (kd_esc=0), and zero-friction."""
     dth_grid_deg = [0.0, 0.75, 1.5, 2.5, 3.75, 5.0, 6.5, 8.5, 11.0, 13.5]
     seeds = [3000 + r for r in range(n_seeds)]
     damped_rows = []
-    undamped_rows = []
+    friction_only_rows = []
+    zero_damp_rows = []
 
     with ProcessPoolExecutor(max_workers=max(1, n_workers)) as ex:
         for deg in dth_grid_deg:
             rad = float(np.deg2rad(deg))
-            p_d = [(rad, float(bs_learned), s, "learnable", weights, False) for s in seeds]
-            p_u = [(rad, 0.0, s, "learnable", weights, False) for s in seeds]
+            p_d = [(rad, float(kd_esc_learned), s, "learnable", weights, False, 0.045, True) for s in seeds]
+            p_f = [(rad, 0.0, s, "learnable", weights, False, 0.045, True) for s in seeds]
+            p_z = [(rad, 0.0, s, "learnable", weights, False, 0.0, False) for s in seeds]
             res_d = list(ex.map(evaluate_single_episode, p_d))
-            res_u = list(ex.map(evaluate_single_episode, p_u))
+            res_f = list(ex.map(evaluate_single_episode, p_f))
+            res_z = list(ex.map(evaluate_single_episode, p_z))
 
-            def _pack(rs, d_deg, bs_v):
+            def _pack(rs, d_deg, kd_v):
                 return {
                     "dtheta_deg": d_deg,
-                    "bs_cable": bs_v,
+                    "kd_esc": kd_v,
                     "j_total": float(np.mean([r["j_total"] for r in rs])),
                     "j_stability": float(np.mean([r["j_stability"] for r in rs])),
                     "j_learning": float(np.mean([r["j_learning"] for r in rs])),
@@ -98,10 +101,15 @@ def sweep_pretension_landscape(
                     "mean_cable_effort": float(np.mean([r["mean_cable_effort"] for r in rs])),
                 }
 
-            damped_rows.append(_pack(res_d, deg, float(bs_learned)))
-            undamped_rows.append(_pack(res_u, deg, 0.0))
+            damped_rows.append(_pack(res_d, deg, float(kd_esc_learned)))
+            friction_only_rows.append(_pack(res_f, deg, 0.0))
+            zero_damp_rows.append(_pack(res_z, deg, 0.0))
 
-    return {"damped": damped_rows, "undamped": undamped_rows}
+    return {
+        "damped": damped_rows,
+        "friction_only": friction_only_rows,
+        "zero_damping": zero_damp_rows,
+    }
 
 
 def plot_fig1_convergence(train_res: dict, audit_res: dict, out_path: Path) -> None:
@@ -139,16 +147,16 @@ def plot_fig1_convergence(train_res: dict, audit_res: dict, out_path: Path) -> N
     )
     l2 = ax2.plot(
         ms,
-        [h["bs_cable"] for h in hist],
+        [h["kd_esc"] for h in hist],
         "s-",
         color="#dc2626",
         lw=2.0,
-        label="Unilateral Cable Damping b_s [N·m·s/rad]",
+        label="Onboard ESC MIT Damping kd_esc [N·m·s/rad]",
     )
-    ax.set_title("(b) Co-Adapted Damiao Pretension & Cable Damping")
+    ax.set_title("(b) Co-Adapted DM Pretension & Onboard MIT Damping")
     ax.set_xlabel("Slow Morphological Update m")
     ax.set_ylabel("Pretension Wrap Δθ [deg]", color="#2563eb")
-    ax2.set_ylabel("Cable Damping b_s [N·m·s/rad]", color="#dc2626")
+    ax2.set_ylabel("Onboard ESC MIT kd_esc [N·m·s/rad]", color="#dc2626")
     ax.grid(True, alpha=0.3)
     lines = l1 + l2
     ax.legend(lines, [l.get_label() for l in lines], loc="center right", fontsize=8.5)
@@ -209,26 +217,28 @@ def plot_fig1_convergence(train_res: dict, audit_res: dict, out_path: Path) -> N
 
 def plot_fig2_landscape(sweep: dict, dtheta_star_deg: float, out_path: Path) -> None:
     d_rows = sweep["damped"]
-    u_rows = sweep["undamped"]
+    f_rows = sweep["friction_only"]
+    z_rows = sweep["zero_damping"]
     xs = [r["dtheta_deg"] for r in d_rows]
 
     fig, axes = plt.subplots(1, 3, figsize=(14.4, 4.6))
     fig.suptitle(
-        "Physical Mechanism of Unilateral Damiao Series-Spring Pretension on MHP-Exo",
+        "Hardware Mechanism: Pure Steel Springs + Rig Friction + Onboard MIT Software Damping",
         fontsize=12.5,
         fontweight="bold",
     )
 
-    # (a) Total FPK cost damped vs undamped
+    # (a) Total FPK cost: software MIT damping vs friction-only vs undamped/frictionless
     ax = axes[0]
-    ax.plot(xs, [r["j_total"] for r in d_rows], "o-", color="#1d4ed8", lw=2.3, label="With Taut-Cable Damping b_s*")
-    ax.plot(xs, [r["j_total"] for r in u_rows], "s--", color="#dc2626", lw=2.0, label="Undamped Spring Only (b_s = 0)")
-    ax.axvline(dtheta_star_deg, color="#16a34a", ls="-.", lw=1.8, label=f"FPK Learned Δθ* = {dtheta_star_deg:.1f}°")
-    ax.set_title("(a) FPK Cost J(Δθ): Damped vs. Undamped Spring")
+    ax.plot(xs, [r["j_total"] for r in d_rows], "o-", color="#1d4ed8", lw=2.3, label="Hardware SW Damping (kd_esc* + Rig Friction)")
+    ax.plot(xs, [r["j_total"] for r in f_rows], "^-.", color="#d97706", lw=1.9, label="Bench Rig Friction Only (kd_esc = 0)")
+    ax.plot(xs, [r["j_total"] for r in z_rows], "s--", color="#dc2626", lw=1.8, label="Zero Friction & Zero Damping")
+    ax.axvline(dtheta_star_deg, color="#16a34a", ls=":", lw=1.9, label=f"FPK Learned Δθ* = {dtheta_star_deg:.1f}°")
+    ax.set_title("(a) FPK Cost J(Δθ): MIT Software Damping vs. Friction-Only")
     ax.set_xlabel("DM Antagonistic Pretension Δθ [deg]")
     ax.set_ylabel("Total Cost J(Δθ)")
     ax.grid(True, alpha=0.3)
-    ax.legend(fontsize=8.2)
+    ax.legend(fontsize=7.8)
 
     # (b) Slack % & Pass-1 Ball Angle
     ax = axes[1]
@@ -359,8 +369,8 @@ def main() -> int:
         n_workers=args.workers,
     )
 
-    theta_init = (float(np.deg2rad(0.55)), 0.25)
-    print("=== Stage 1: Running 2D Particle-FPK Outer-Loop Synthesis (Learnable Brake) ===")
+    theta_init = (float(np.deg2rad(0.55)), 0.08)
+    print("=== Stage 1: Running 2D Particle-FPK Outer-Loop Synthesis (Pure Hardware Springs + ESC/DM MIT Damping) ===")
     train_2d = learner.run_outer_loop(
         theta_init=theta_init,
         n_outer_iters=args.iters,
@@ -387,10 +397,15 @@ def main() -> int:
         f"{audit_2d['learned_unlearnable']['meaningful_success_pct']:.1f}% "
         f"-> Gamma_B = {audit_2d['gamma_B_learned']:+.3f}"
     )
+    print(
+        f"  Hardware torque check (24-ep Learned*): "
+        f"max |DM MIT| = {audit_2d['learned_learnable']['max_dm_tau_nm']:.2f} N·m (limit 7.0), "
+        f"max |AK60| = {audit_2d['learned_learnable']['max_ak_tau_nm']:.2f} N·m (limit 9.0/24.0)"
+    )
 
-    print("\n=== Stage 3: Sweeping 1D Pretension Landscape (Damped vs Undamped Spring) ===")
+    print("\n=== Stage 3: Sweeping 1D Pretension Landscape (MIT Damping vs Friction-Only vs Zero-Damping) ===")
     sweep = sweep_pretension_landscape(
-        bs_learned=float(theta_learned[1]),
+        kd_esc_learned=float(theta_learned[1]),
         weights=weights,
         n_seeds=10,
         n_workers=args.workers,
@@ -412,7 +427,7 @@ def main() -> int:
         run_meshcat_episode(
             mc_learned,
             dtheta_rad=float(theta_learned[0]),
-            bs_cable=float(theta_learned[1]),
+            kd_esc=float(theta_learned[1]),
             n_passes=3,
             world="learnable",
             seed=5000,
@@ -424,7 +439,7 @@ def main() -> int:
         run_meshcat_episode(
             mc_untuned,
             dtheta_rad=float(theta_init[0]),
-            bs_cable=float(theta_init[1]),
+            kd_esc=float(theta_init[1]),
             n_passes=3,
             world="learnable",
             seed=5000,

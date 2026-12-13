@@ -101,13 +101,17 @@ class MhpRBFFeedforward:
         q2 = q2[active]
         dq2 = dq2[active]
         # Feedback-error learning uses total corrective joint torque (voluntary PD +
-        # sensed unilateral cable restoring torque on elbow) so the internal model
-        # acquires the full brake compensation rather than becoming device-dependent.
+        # hardware unilateral DM spring restoring torque + collocated ESC MIT damping)
+        # so the internal model acquires full brake compensation rather than becoming device-dependent.
+        assist_arr = (
+            np.asarray(log["tau_assist"], dtype=float)
+            if "tau_assist" in log
+            else np.asarray(log["tau_exo"], dtype=float)
+        )
         tau_res = np.vstack(
             [
                 np.asarray(log["tau1_pd"], dtype=float)[active],
-                np.asarray(log["tau2_pd"], dtype=float)[active]
-                + np.asarray(log["tau_exo"], dtype=float)[active],
+                np.asarray(log["tau2_pd"], dtype=float)[active] + assist_arr[active],
             ]
         )
         Phi = np.stack([self._phi(a, b) for a, b in zip(q2, dq2)])  # (n, M)
@@ -123,11 +127,12 @@ class BrakePassSpec:
     """Parameters for a single A -> B reaching pass along the cup-ball rail."""
 
     dtheta_rad: float = 0.0
-    bs_cable_nm_s_per_rad: float = 1.6   # series cable/spool damping (transmitted ONLY when taut!)
-    c2_damper_nm_s_per_rad: float = 0.0  # optional extra motor damper (default 0: cables only!)
+    kd_esc_nm_s_per_rad: float = 1.35  # AK60 onboard ESC MIT kd (--tq-drive-kd, [0, 5] N*m*s/rad)
+    dm_kd_nm_s_per_rad: float | None = None  # DM03/04 onboard MIT kd ([0, 5]); auto-paired if None
+    mu_pulley_wrap: float = 0.045      # Physical guide-pulley capstan friction coeff
+    use_spool_friction: bool = True    # Measured DM spool Karnopp friction
     ks_dm_nm_per_rad: float = 18.0
-    dm_kp: float = 55.0
-    dm_kd: float = 3.8
+    dm_kp: float = 48.0
     y_start: float = 0.18
     y_end: float = 0.36
     move_duration_s: float = 2.80
@@ -147,6 +152,12 @@ class BrakePassSpec:
     motor_noise_sigma: float = 0.16
     ou_force_sigma_N: float = 0.75
     seed: int = 0
+
+    @property
+    def resolved_dm_kd(self) -> float:
+        if self.dm_kd_nm_s_per_rad is not None:
+            return float(np.clip(self.dm_kd_nm_s_per_rad, 0.0, 5.0))
+        return float(np.clip(0.80 + 0.90 * float(self.kd_esc_nm_s_per_rad), 0.30, 4.50))
 
 
 class HeadlessMhpCupRig:
@@ -218,9 +229,9 @@ class HeadlessMhpCupRig:
         dm_exo = make_dm_exo_twin(
             spec.dtheta_rad,
             ks_nm_per_rad=spec.ks_dm_nm_per_rad,
-            bs_cable_nm_s_per_rad=spec.bs_cable_nm_s_per_rad,
             dm_kp=spec.dm_kp,
-            dm_kd=spec.dm_kd,
+            dm_kd=spec.resolved_dm_kd,
+            use_friction=spec.use_spool_friction,
         )
         dm_exo.reset(float(q_init[1]), t0=0.0)
 
@@ -248,10 +259,14 @@ class HeadlessMhpCupRig:
         tau2_pd_log = np.zeros(n_steps)
         tau2_ff_log = np.zeros(n_steps)
         tau_exo_log = np.zeros(n_steps)
+        tau_ak_esc_log = np.zeros(n_steps)
+        tau_assist_log = np.zeros(n_steps)
         t03_log = np.zeros(n_steps)
         t04_log = np.zeros(n_steps)
         slack_any_log = np.zeros(n_steps)
         f_brake_log = np.zeros(n_steps)
+        max_dm_tau_nm = 0.0
+        max_ak_tau_nm = 0.0
 
         aborted = False
         k_end = n_steps
@@ -316,13 +331,24 @@ class HeadlessMhpCupRig:
                 dq_stick=ov.dq_stick,
             )
 
-            # Optional zero-delay control-logic virtual elbow damper (tunable Ghost Circuit c_2)
-            tau_c2 = -float(spec.c2_damper_nm_s_per_rad) * (dq2 - float(dq_d[1]))
+            # Hardware-implementable damping channels:
+            #   1. Physical guide-pulley capstan wrap friction proportional to T03 + T04
+            #   2. CubeMars AK60 onboard ESC MIT rate damping kd_esc (--tq-drive-kd, zero USB delay)
+            tau_wrap_fric = -float(spec.mu_pulley_wrap) * (t03 + t04) * float(np.tanh(dq2 / 0.05))
+            tau_ak_esc = float(spec.kd_esc_nm_s_per_rad) * (float(dq_d[1]) - dq2)
+            tau_ak_cmd = float(tau_ak_raw + tau_ak_esc)
+
+            max_dm_tau_nm = max(
+                max_dm_tau_nm,
+                abs(float(snap["dm03_tau_mit_nm"])),
+                abs(float(snap["dm04_tau_mit_nm"])),
+            )
+            max_ak_tau_nm = max(max_ak_tau_nm, abs(tau_ak_cmd))
 
             u_act = np.zeros(plant.num_actuators(), dtype=float)
             u_act[cp.act_q1_idx] = float(np.clip(tau_vol[0], -28.0, 28.0))
             u_act[cp.act_q2_idx] = float(
-                np.clip(tau_ak_raw - tau_ak_fric + tau_exo + tau_c2, -24.0, 24.0)
+                np.clip(tau_ak_cmd - tau_ak_fric + tau_exo + tau_wrap_fric, -24.0, 24.0)
             )
             plant.get_actuation_input_port().FixValue(pctx, u_act)
 
@@ -363,6 +389,8 @@ class HeadlessMhpCupRig:
             tau2_pd_log[k] = float(tau_pd[1])
             tau2_ff_log[k] = float(tau_ff[1])
             tau_exo_log[k] = float(tau_exo)
+            tau_ak_esc_log[k] = float(tau_ak_esc)
+            tau_assist_log[k] = float(tau_exo + tau_ak_esc)
             t03_log[k] = t03
             t04_log[k] = t04
             slack_any_log[k] = slack_any
@@ -413,6 +441,8 @@ class HeadlessMhpCupRig:
             "cable_effort": cable_effort,
             "slack_zone_frac": slack_zone_frac,
             "slack_total_frac": float(np.mean(slack_any_log[sl])),
+            "max_dm_tau_nm": float(max_dm_tau_nm),
+            "max_ak_tau_nm": float(max_ak_tau_nm),
         }
         if record_traces:
             out.update(
@@ -430,6 +460,8 @@ class HeadlessMhpCupRig:
                     "tau2_pd": tau2_pd_log[sl],
                     "tau2_ff": tau2_ff_log[sl],
                     "tau_exo": tau_exo_log[sl],
+                    "tau_ak_esc": tau_ak_esc_log[sl],
+                    "tau_assist": tau_assist_log[sl],
                     "t03": t03_log[sl],
                     "t04": t04_log[sl],
                     "slack_any": slack_any_log[sl],

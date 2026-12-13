@@ -40,7 +40,14 @@ def main() -> int:
         help="Load learned theta* or untuned theta_0 from outputs/fpk_mhp_results.json.",
     )
     p.add_argument("--dtheta-deg", type=float, default=5.4, help="DM pretension [deg].")
-    p.add_argument("--bs", type=float, default=2.0, help="DM cable damping [N*m*s/rad].")
+    p.add_argument(
+        "--kd-esc",
+        "--bs",
+        dest="kd_esc",
+        type=float,
+        default=1.4,
+        help="AK60 onboard ESC MIT damping kd_esc [N*m*s/rad] (also pairs DM MIT kd).",
+    )
     p.add_argument("--world", choices=["learnable", "unlearnable"], default="learnable")
     p.add_argument("--passes", type=int, default=5)
     p.add_argument("--seed", type=int, default=5000)
@@ -56,17 +63,17 @@ def main() -> int:
     args = p.parse_args()
 
     dth_deg = float(args.dtheta_deg)
-    bs_val = float(args.bs)
+    kd_esc_val = float(args.kd_esc)
     res_json = PKG_ROOT / "outputs" / "fpk_mhp_results.json"
     if args.preset in ("learned", "untuned") and res_json.is_file():
         res = json.loads(res_json.read_text(encoding="utf-8"))
         tr = res["train_2d"]
         if args.preset == "learned":
             dth_deg = float(tr["dtheta_learned_deg"])
-            bs_val = float(tr["bs_learned"])
+            kd_esc_val = float(tr.get("kd_esc_learned", tr["bs_learned"]))
         else:
             dth_deg = float(tr["dtheta_init_deg"])
-            bs_val = float(tr["bs_init"])
+            kd_esc_val = float(tr.get("kd_esc_init", tr["bs_init"]))
 
     if args.port is not None:
         meshcat = Meshcat(MeshcatParams(port=int(args.port)))
@@ -75,7 +82,7 @@ def main() -> int:
 
     print(f"Meshcat 3D HTTP URL: {meshcat.web_url()}")
     print(
-        f"Running preset={args.preset} | dtheta={dth_deg:.2f} deg, bs={bs_val:.2f} N*m*s/rad | "
+        f"Running preset={args.preset} | dtheta={dth_deg:.2f} deg, kd_esc={kd_esc_val:.2f} N*m*s/rad | "
         f"world={args.world} | passes={args.passes}"
     )
 
@@ -84,7 +91,7 @@ def main() -> int:
     summaries = run_meshcat_episode(
         meshcat,
         dtheta_rad=float(np.deg2rad(dth_deg)),
-        bs_cable=bs_val,
+        kd_esc=kd_esc_val,
         n_passes=args.passes,
         world=args.world,
         seed=args.seed,

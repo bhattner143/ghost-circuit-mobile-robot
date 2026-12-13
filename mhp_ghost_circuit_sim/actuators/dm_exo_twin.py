@@ -61,7 +61,6 @@ class DmMotorPlant:
     b_visc: float = 0.0
     dq_stick: float = 0.03
     ks: float = 0.448
-    bs_cable: float = 0.0  # series cable/dashpot damping [N*m*s/rad]; acts ONLY when taut (T >= 0)
     k_follow: float = -1.0
     source: str = "datasheet+cad+inrig"
 
@@ -171,6 +170,7 @@ class DmExoTwin:
         default_factory=lambda: dict(DEFAULT_DM_PLANTS))
     dm_kp: float = 15.0
     dm_kd: float = 1.0
+    tau_mit_max: float = 7.0  # Continuous DM-J4310 CAN MIT torque clamp [N·m]
     fric_nm: float = 0.15
     # Extra constant preload FF (on top of 02 signed tanh). 0 = match 02 command.
     fric_bias_nm: float = 0.0
@@ -256,11 +256,13 @@ class DmExoTwin:
         )
         st.dq_des = p.k_follow * dq_el
         st.tau_ff = self._fric_ff(st)
-        st.tau_mit = (
+        raw_mit = (
             self.dm_kp * (st.q_des - st.q)
             + self.dm_kd * (st.dq_des - st.dq)
             + st.tau_ff
         )
+        lim = float(max(self.tau_mit_max, 0.0))
+        st.tau_mit = float(max(-lim, min(lim, raw_mit)))
 
     def step(
         self,
@@ -298,19 +300,17 @@ class DmExoTwin:
                     0.0, st.handoff - self.handoff_ramp_nm_s * h)
                 self._mit(st, q_ref, dq_ref, t_now)
                 # Stretch vs contact (02 observe): s·(Δq_exo − k·Δq_el); >0 = tighter
+                # Pure steel coil spring: T = ks * max(stretch, 0) (no fictional cable dashpot!)
                 stretch = p.s * (
                     (st.q - st.q_c) - p.k_follow * (q_el - st.q_el_c)
                 )
-                stretch_dot = p.s * (st.dq - p.k_follow * dq_el)
                 st.stretch = float(stretch)
-                raw_tension = float(p.ks) * float(stretch) + float(p.bs_cable) * float(stretch_dot)
                 if self.unilateral:
-                    # Unilateral cable cannot push: slack whenever extension <= 0 or net pull <= 0.
-                    st.slack = (stretch <= 0.0) or (raw_tension <= 0.0)
-                    st.tension = 0.0 if st.slack else raw_tension
+                    st.slack = stretch <= 0.0
+                    st.tension = 0.0 if st.slack else float(p.ks) * float(stretch)
                 else:
                     st.slack = False
-                    st.tension = raw_tension
+                    st.tension = float(p.ks) * float(stretch)
                 # Cable load on spool (02 SimArm: drive -= s·tension)
                 # + s·tau_hold: constant unreeling load → PD stays preload-signed
                 tau_cable = p.s * st.tension

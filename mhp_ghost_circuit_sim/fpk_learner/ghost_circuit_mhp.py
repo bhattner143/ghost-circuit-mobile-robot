@@ -53,10 +53,10 @@ class MorphologyBounds:
 
     dtheta_min_rad: float = float(np.deg2rad(0.30))   # ~0.3 deg (slack/near-zero wrap)
     dtheta_max_rad: float = float(np.deg2rad(13.5))   # 13.5 deg wrap
-    bs_min: float = 0.15                              # underdamped cable [N*m*s/rad]
-    bs_max: float = 3.20                              # well-damped cable [N*m*s/rad]
-    tune_damping: bool = True                         # True: 2D (dtheta, bs); False: 1D (dtheta)
-    fixed_bs: float = 1.80                            # used when tune_damping=False
+    kd_esc_min: float = 0.05                          # min AK60 ESC MIT kd [N*m*s/rad]
+    kd_esc_max: float = 3.00                          # max AK60 ESC MIT kd (HW reg [0, 5.0])
+    tune_damping: bool = True                         # True: 2D (dtheta, kd_esc); False: 1D
+    fixed_kd_esc: float = 1.40                        # used when tune_damping=False
 
     @property
     def dim(self) -> int:
@@ -69,9 +69,11 @@ class MorphologyBounds:
             xi_c[0] * np.log(self.dtheta_max_rad / self.dtheta_min_rad)
         )
         if not self.tune_damping:
-            return np.array([float(dth), float(self.fixed_bs)], dtype=float)
-        bs = self.bs_min * np.exp(xi_c[1] * np.log(self.bs_max / self.bs_min))
-        return np.array([float(dth), float(bs)], dtype=float)
+            return np.array([float(dth), float(self.fixed_kd_esc)], dtype=float)
+        kd_esc = self.kd_esc_min * np.exp(
+            xi_c[1] * np.log(self.kd_esc_max / self.kd_esc_min)
+        )
+        return np.array([float(dth), float(kd_esc)], dtype=float)
 
     def theta_to_xi(self, theta: np.ndarray | tuple[float, ...]) -> np.ndarray:
         """Paper Eq. (77): map physical theta > 0 -> unit log-box xi in [0, 1]^d."""
@@ -81,8 +83,8 @@ class MorphologyBounds:
         )
         if not self.tune_damping:
             return np.array([float(np.clip(x0, 0.0, 1.0))], dtype=float)
-        x1 = np.log(np.clip(th[1], self.bs_min, self.bs_max) / self.bs_min) / np.log(
-            self.bs_max / self.bs_min
+        x1 = np.log(np.clip(th[1], self.kd_esc_min, self.kd_esc_max) / self.kd_esc_min) / np.log(
+            self.kd_esc_max / self.kd_esc_min
         )
         return np.clip(np.array([float(x0), float(x1)], dtype=float), 0.0, 1.0)
 
@@ -114,7 +116,8 @@ def _get_worker_rig(dt: float = 0.002) -> tuple[HeadlessMhpCupRig, dict]:
         _PROC_REF_PROBE0 = _PROC_RIG.run_pass(
             BrakePassSpec(
                 dtheta_rad=0.0,
-                bs_cable_nm_s_per_rad=0.0,
+                kd_esc_nm_s_per_rad=0.0,
+                dm_kd_nm_s_per_rad=0.3,
                 bump_y=0.27,
                 brake_N=13.5,
                 brake_sign=1.0,
@@ -131,7 +134,20 @@ def _get_worker_rig(dt: float = 0.002) -> tuple[HeadlessMhpCupRig, dict]:
 
 def evaluate_single_episode(payload: tuple) -> dict:
     """Simulate one K-pass adaptation episode + arm-alone probe on fixed seed `ep_seed`."""
-    dtheta_rad, bs_cable, ep_seed, world, weights, record_last_trace = payload
+    if len(payload) == 6:
+        dtheta_rad, kd_esc, ep_seed, world, weights, record_last_trace = payload
+        mu_wrap, use_spool_fric = 0.045, True
+    else:
+        (
+            dtheta_rad,
+            kd_esc,
+            ep_seed,
+            world,
+            weights,
+            record_last_trace,
+            mu_wrap,
+            use_spool_fric,
+        ) = payload
     rig, probe0 = _get_worker_rig(dt=0.002)
     rng = np.random.default_rng(int(ep_seed))
 
@@ -150,6 +166,8 @@ def evaluate_single_episode(payload: tuple) -> dict:
     # Fixed brake jitter per episode in learnable world vs redrawn per pass in unlearnable
     learn_brake_N = float(np.clip(13.5 + 0.8 * rng.standard_normal(), 11.0, 16.0))
     learn_bump_y = float(np.clip(0.27 + 0.004 * rng.standard_normal(), 0.255, 0.285))
+    max_dm_tau = 0.0
+    max_ak_tau = 0.0
 
     for k in range(K):
         if world == "learnable":
@@ -166,7 +184,9 @@ def evaluate_single_episode(payload: tuple) -> dict:
         pass_seed = int(ep_seed) * 100 + k + 1
         spec = BrakePassSpec(
             dtheta_rad=float(dtheta_rad),
-            bs_cable_nm_s_per_rad=float(bs_cable),
+            kd_esc_nm_s_per_rad=float(kd_esc),
+            mu_pulley_wrap=float(mu_wrap),
+            use_spool_friction=bool(use_spool_fric),
             bump_y=by,
             brake_N=bN,
             brake_sign=bS,
@@ -184,6 +204,8 @@ def evaluate_single_episode(payload: tuple) -> dict:
         efforts[k] = out["cable_effort"]
         slacks[k] = out["slack_zone_frac"]
         el_errs[k] = out["elbow_err_rms_deg"]
+        max_dm_tau = max(max_dm_tau, float(out.get("max_dm_tau_nm", 0.0)))
+        max_ak_tau = max(max_ak_tau, float(out.get("max_ak_tau_nm", 0.0)))
         if record_last_trace and (k in (0, K - 1)):
             pass_traces.append(
                 {
@@ -211,7 +233,8 @@ def evaluate_single_episode(payload: tuple) -> dict:
     probe = rig.run_pass(
         BrakePassSpec(
             dtheta_rad=0.0,
-            bs_cable_nm_s_per_rad=0.0,
+            kd_esc_nm_s_per_rad=0.0,
+            dm_kd_nm_s_per_rad=0.3,
             bump_y=probe_by,
             brake_N=probe_bN,
             brake_sign=1.0,
@@ -280,6 +303,8 @@ def evaluate_single_episode(payload: tuple) -> dict:
         "meaningful_success": meaningful_success,
         "slack_zone_pct": 100.0 * float(np.mean(slacks)),
         "mean_cable_effort": mean_effort,
+        "max_dm_tau_nm": float(max_dm_tau),
+        "max_ak_tau_nm": float(max_ak_tau),
         "res_curve": res_rms.tolist(),
         "ball_curve": ball_peaks.tolist(),
         "traces": pass_traces,
@@ -321,7 +346,8 @@ class ParticleFpkMhpLearner:
     ) -> dict:
         """Evaluate empirical FPK objective J_hat_N(xi) across N particle episodes (Paper Eq. 81)."""
         theta = self.bounds.xi_to_theta(xi)
-        dtheta_rad, bs_cable = float(theta[0]), float(theta[1])
+        dtheta_rad, kd_esc = float(theta[0]), float(theta[1])
+        dm_kd = float(np.clip(0.80 + 0.90 * kd_esc, 0.30, 4.50))
         w_kind = world or self.world
         ep_seeds = (
             list(seeds)
@@ -331,7 +357,7 @@ class ParticleFpkMhpLearner:
         payloads = [
             (
                 dtheta_rad,
-                bs_cable,
+                kd_esc,
                 s,
                 w_kind,
                 self.weights,
@@ -353,9 +379,11 @@ class ParticleFpkMhpLearner:
 
         return {
             "xi": np.clip(np.asarray(xi, dtype=float), 0.0, 1.0).tolist(),
-            "theta": [dtheta_rad, bs_cable],
+            "theta": [dtheta_rad, kd_esc],
             "dtheta_deg": float(np.degrees(dtheta_rad)),
-            "bs_cable": bs_cable,
+            "kd_esc": kd_esc,
+            "dm_kd": dm_kd,
+            "bs_cable": kd_esc,
             "j_total": _avg("j_total"),
             "j_stability": _avg("j_stability"),
             "j_learning": _avg("j_learning"),
@@ -371,6 +399,8 @@ class ParticleFpkMhpLearner:
             "meaningful_success_pct": 100.0 * _avg("meaningful_success"),
             "slack_zone_pct": _avg("slack_zone_pct"),
             "mean_cable_effort": _avg("mean_cable_effort"),
+            "max_dm_tau_nm": float(np.max([r["max_dm_tau_nm"] for r in results])),
+            "max_ak_tau_nm": float(np.max([r["max_ak_tau_nm"] for r in results])),
             "mean_res_curve": np.mean([r["res_curve"] for r in results], axis=0).tolist(),
             "mean_ball_curve": np.mean([r["ball_curve"] for r in results], axis=0).tolist(),
             "sample_traces": results[0]["traces"] if record_first_trace else [],
@@ -378,7 +408,7 @@ class ParticleFpkMhpLearner:
 
     def run_outer_loop(
         self,
-        theta_init: tuple[float, float] = (float(np.deg2rad(0.60)), 0.28),
+        theta_init: tuple[float, float] = (float(np.deg2rad(0.55)), 0.08),
         *,
         n_outer_iters: int = 12,
         fd_step_a: float = 0.075,
@@ -400,7 +430,7 @@ class ParticleFpkMhpLearner:
             history.append(cur)
             if verbose:
                 print(
-                    f"[m=00] dtheta={cur['dtheta_deg']:5.2f} deg, bs={cur['bs_cable']:4.2f} | "
+                    f"[m=00] dtheta={cur['dtheta_deg']:5.2f} deg, kd_esc={cur['kd_esc']:4.2f} (dm_kd={cur['dm_kd']:4.2f}) | "
                     f"J={cur['j_total']:6.3f} (stab={cur['j_stability']:5.2f}, "
                     f"learn={cur['j_learning']:5.2f}, eff={cur['j_effort']:4.2f}) | "
                     f"surv={cur['in_trial_survival_pct']:5.1f}%, learn_drop={cur['probe_learn_drop_pct']:+5.1f}%, "
@@ -465,7 +495,7 @@ class ParticleFpkMhpLearner:
 
                 if verbose:
                     print(
-                        f"[m={m:02d}] dtheta={cur['dtheta_deg']:5.2f} deg, bs={cur['bs_cable']:4.2f} | "
+                        f"[m={m:02d}] dtheta={cur['dtheta_deg']:5.2f} deg, kd_esc={cur['kd_esc']:4.2f} (dm_kd={cur['dm_kd']:4.2f}) | "
                         f"J={cur['j_total']:6.3f} (stab={cur['j_stability']:5.2f}, "
                         f"learn={cur['j_learning']:5.2f}, eff={cur['j_effort']:4.2f}) | "
                         f"surv={cur['in_trial_survival_pct']:5.1f}%, learn_drop={cur['probe_learn_drop_pct']:+5.1f}%, "
@@ -481,8 +511,12 @@ class ParticleFpkMhpLearner:
             "theta_learned": history[-1]["theta"],
             "dtheta_init_deg": history[0]["dtheta_deg"],
             "dtheta_learned_deg": history[-1]["dtheta_deg"],
-            "bs_init": history[0]["bs_cable"],
-            "bs_learned": history[-1]["bs_cable"],
+            "kd_esc_init": history[0]["kd_esc"],
+            "kd_esc_learned": history[-1]["kd_esc"],
+            "dm_kd_init": history[0]["dm_kd"],
+            "dm_kd_learned": history[-1]["dm_kd"],
+            "bs_init": history[0]["kd_esc"],
+            "bs_learned": history[-1]["kd_esc"],
             "history": history,
         }
 
