@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../mhp_elbow_exo"
+		},
+		{
+			"path": "../royal-sc-urf/tuning-sim"
+		},
+		{
+			"path": "../royal-sc-urf"
+		}
+	],
+	"settings": {}
+}

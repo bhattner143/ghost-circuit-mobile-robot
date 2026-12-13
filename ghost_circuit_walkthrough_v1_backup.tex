@@ -1,0 +1,1735 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.82in, headheight=14pt]{geometry}
+\usepackage{amsmath, amssymb, amsfonts, mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[section]{placeins}
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+\usepackage[colorlinks=true, linkcolor=blue!70!black, urlcolor=blue!70!black, citecolor=blue!70!black]{hyperref}
+
+% --- Color Palette (modeled on fast_gps.pdf) ---
+\definecolor{ideaHdr}{HTML}{2563EB}
+\definecolor{ideaBg}{HTML}{EFF6FF}
+\definecolor{calcHdr}{HTML}{D97706}
+\definecolor{calcBg}{HTML}{FFFBEB}
+\definecolor{codeHdr}{HTML}{1E293B}
+\definecolor{codeBg}{HTML}{F8FAFC}
+\definecolor{codeFrame}{HTML}{475569}
+\definecolor{tealHdr}{HTML}{0F766E}
+\definecolor{tealBg}{HTML}{F0FDFA}
+\definecolor{pyKw}{HTML}{1D4ED8}
+\definecolor{pyCom}{HTML}{64748B}
+\definecolor{pyStr}{HTML}{047857}
+\definecolor{pyNum}{HTML}{B45309}
+
+% --- Running Headers ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Beginner-Friendly Step-by-Step Guide to Fokker--Planck Ghost Circuits}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+% --- Custom Boxes matching fast_gps.pdf ---
+\newtcolorbox{ideabox}[1]{
+  enhanced,
+  breakable,
+  colback=ideaBg,
+  colframe=ideaHdr,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={Plain-English Idea --- #1},
+  boxrule=0.9pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+\newtcolorbox{calcbox}[1]{
+  enhanced,
+  breakable,
+  colback=calcBg,
+  colframe=calcHdr,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={Worked Hand Calculation --- #1},
+  boxrule=0.9pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+\newtcolorbox{takeawaybox}[1]{
+  enhanced,
+  breakable,
+  colback=tealBg,
+  colframe=tealHdr,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.9pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+\definecolor{eqHdr}{HTML}{1E40AF}
+\definecolor{eqBg}{HTML}{F0F7FF}
+\newtcolorbox{keyeqbox}[1]{
+  enhanced,
+  colback=eqBg,
+  colframe=eqHdr,
+  coltitle=white,
+  fonttitle=\bfseries\footnotesize\sffamily,
+  title={#1},
+  boxrule=1.0pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=2pt, bottom=3pt
+}
+
+\definecolor{derivHdr}{HTML}{475569}
+\definecolor{derivBg}{HTML}{F8FAFC}
+\newtcolorbox{derivbox}[1]{
+  enhanced,
+  breakable,
+  colback=derivBg,
+  colframe=derivHdr!70,
+  coltitle=white,
+  fonttitle=\bfseries\footnotesize\sffamily,
+  title={Where Does This Come From? (Step-by-Step Derivation --- #1)},
+  boxrule=0.75pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt
+}
+
+\newcommand{\easyexplain}[1]{%
+  \par\smallskip\noindent\textbf{\color{eqHdr}In Easy Terms (What Goes In \& What We Calculate):}\par\vspace{-2pt}#1\par\smallskip
+}
+
+\lstdefinestyle{pyclean}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{pyKw},
+  commentstyle=\itshape\color{pyCom},
+  stringstyle=\color{pyStr},
+  numbers=left,
+  numberstyle=\tiny\color{pyCom},
+  numbersep=8pt,
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  frame=none,
+  xleftmargin=12pt
+}
+
+\newtcblisting{codebox}[2]{
+  enhanced,
+  breakable,
+  listing only,
+  listing options={style=pyclean},
+  colback=codeBg,
+  colframe=codeFrame,
+  colbacktitle=codeHdr,
+  coltitle=white,
+  fonttitle=\bfseries\footnotesize\sffamily,
+  title={Python Script --- \texttt{\detokenize{#1}} \hfill \normalfont\footnotesize\sffamily #2},
+  boxrule=0.9pt,
+  arc=3pt,
+  left=4pt, right=6pt, top=3pt, bottom=3pt
+}
+
+% Tag macro to display the exact paper equation number on the right while keeping unique hyperref anchors
+\newcommand{\peq}[1]{\stepcounter{equation}\tag{Paper Eq.~#1}}
+
+\begin{document}
+
+% =========================================================================
+% TITLE & ABSTRACT
+% =========================================================================
+\begin{center}
+  {\LARGE\bfseries Understanding \textit{Fokker--Planck Synthesis of Ghost Circuits} from Scratch:\\[4pt]
+  A Slow, Beginner-Friendly Walkthrough of All 100 Equations with\\[3pt]
+  Intuitive Analogies, Hand Calculations, and Runnable Python Scripts}\\[12pt]
+  {\large Companion Tutorial to Thrishantha Nanayakkara's Paper (\texttt{ghost\_circuit\_mobile\_robot.pdf})}\\[6pt]
+  {\normalsize December 12, 2026}
+\end{center}
+
+\vspace{4pt}
+\begin{quote}
+\small
+\textbf{Who this guide is for:} You do \textit{not} need prior background in stochastic differential equations, Fokker--Planck partial differential equations, Lyapunov stability theory, or Lagrangian fluid--body mechanics to read this document. Every technical topic follows the same \textbf{4-step beginner-friendly layout}:
+\textbf{(1)~Signal-Flow Block Diagram \& Boxed Main Equation} (what goes in and what comes out),
+\textbf{(2)~In Easy Terms} (plain-English explanation of every symbol),
+\textbf{(3)~Worked Hand Calculation} (plug-in pocket-calculator numbers), and
+\textbf{(4)~Optional Step-by-Step Derivation} (tucked into slate-grey boxes you can safely skip on your first read!), paired with \textbf{four standalone runnable Python scripts} in \texttt{scripts/}.
+\end{quote}
+
+\tableofcontents
+\newpage
+
+% =========================================================================
+% SECTION 1: START HERE — THE BASICS (ZERO JARGON)
+% =========================================================================
+\section{Start Here: The Basics (Zero Jargon)}
+
+\subsection{What Problem Is the Robot Fish Trying to Solve?}
+
+Imagine standing on a footbridge looking down into a fast-flowing creek. Right behind a round wooden bridge post, the water does not move in straight lines. Instead, alternating whirlpools---called \textbf{vortices} (or a \textit{K\'arm\'an vortex street})---peel off the left and right sides of the post and drift downstream like an invisible slalom course.
+
+If you placed a stiff, rigid toy boat behind that post, the swirling gusts of water would knock it sideways and wash it downstream unless its propeller worked furiously every split second. Yet real \textbf{rainbow trout} do the exact opposite (Refs.~[1--3] in the paper):
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Live trout relax their axial muscles:} By letting their flexible bodies bend in rhythm with the passing vortices (the \textit{K\'arm\'an gait}), they hold their position in the stream while burning far less muscle energy.
+  \item \textbf{Even a completely passive, limp fish body can propel upstream:} When the body's springiness matches the swirling wake, fluid--body forces naturally curve the body into thrust-producing undulations!
+\end{itemize}
+
+This biological puzzle motivates the central engineering question of the paper:
+\begin{quote}
+\textit{``Can we mathematically tune a robot's physical body---its joint springs and shock absorbers---so that when it enters a noisy, uncertain fluid flow, the body and the water automatically team up to hold station with much less motor battery power?''}
+\end{quote}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/beginner_fig1_ghost_circuit_concept.png}
+  \caption{\textbf{The Physical Story in One Picture.} \textbf{(A)} Before body adaptation, a fish with poorly matched joint springs and dampers fights the swirling wake behind a cylinder, wasting motor work and drifting off its target station. \textbf{(B)} After 16 slow body updates---holding the motor controller 100\% unchanged---the adapted body (stiffer front, flexible tail) teams up transiently with the wake, cutting positive motor work by \textbf{31.1\%} and raising station-holding success from \textbf{68.75\% to 87.50\%}.}
+  \label{fig:concept}
+\end{figure}
+
+\subsection{What Exactly Is a ``Ghost Circuit''?}
+
+When engineers say \textbf{circuit}, we normally think of copper wires permanently soldered onto a microchip. The author coins the term \textbf{Ghost Circuit (GC)} for a very different kind of functional circuit:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{It is temporary (\textit{transient}):} There is no permanent wire connecting the fish to the river. When the fish leaves the wake, the circuit vanishes like a ghost. It exists \textit{only} during the temporary dynamical interaction between two physical systems (e.g., deformable fish + swirling river wake).
+  \item \textbf{It is poised by physical parameters ($\bm{\theta}$):} Instead of reprogramming a fast digital brain to micro-manage every swirl, the robot's passive physical parameters---such as torsional joint stiffnesses $k_i$ (rotational springs) and damping coefficients $c_i$ (rotational shock absorbers)---are pre-tuned so favourable interactions happen naturally.
+  \item \textbf{Meaningful behaviour is judged by an external observer:} Efficient flapping by itself is \textit{not} a Ghost Circuit. An outside observer defines what counts as \textbf{meaningful behaviour}---here, staying near a target spot $(x_*, y_*)$ facing upstream ($\psi_* = 0$), keeping joint bends safe ($|\beta_i| \le \beta_{\max}$), and minimizing positive motor work.
+\end{enumerate}
+
+\subsection{Two Clocks Ticking: Fast Time \texorpdfstring{$t$}{t} vs.\ Slow Update Index \texorpdfstring{$m$}{m}}
+
+Before looking at a single equation, keep one golden rule in mind throughout the entire paper: \textbf{two completely separate clocks are ticking}.
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Fast physical clock $t \in [0, T]$ (seconds within one encounter):} The fish swims in noisy water for $T = 4\,\text{s}$. During this entire 4-second swim, \textbf{its physical body parameters $\bm{\theta}$ are frozen (held strictly constant)} and its motor controller is fixed.
+  \item \textbf{Slow learning clock $m = 0, 1, 2, \dots$ (between encounters):} After evaluating the probability distribution of how well body $\bm{\theta}_m$ performed across uncertain encounters, an outer feedback loop nudges the physical springs and dampers to $\bm{\theta}_{m+1}$ for the \textit{next} set of trials.
+\end{itemize}
+
+\begin{ideabox}{Why Must Body Stiffness Stay Frozen During Each Swim?}
+Suppose a robot rapidly stiffened a bent joint from $k = 0.05$ to $k = 0.12\,\text{N}\cdot\text{m/rad}$ while the joint was bent at angle $\beta = 1\,\text{rad}$. Tightening a stretched spring requires an external actuator to pump mechanical energy $\frac{1}{2}\beta^2 \Delta k$ into the joint (``parameter work''), and rapid parameter switching can make even stable systems violently unstable! Freezing $\bm{\theta}$ during fast time $t$ guarantees zero hidden parameter energy and clean stability guarantees.
+\end{ideabox}
+
+\subsection{Decoder Ring: How to Read the Paper's Math Symbols Without Getting Lost}
+
+If stochastic calculus notation looks intimidating, keep this 6-line cheat sheet handy---every equation in the paper is built out of just these six building blocks:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Bold lowercase = Column Vector:} $\mathbf{z} = (z_1, z_2, \dots, z_d)^\top \in \mathbb{R}^d$ is simply a vertical list of $d$ numbers describing the system right now (positions, speeds, wake phase). The $\top$ symbol flips a row into a column (\textit{transpose}).
+  \item \textbf{Gradient $\nabla h(\mathbf{z})$:} The column vector of first derivatives $(\partial_{z_1} h, \dots, \partial_{z_d} h)^\top$, pointing uphill in state space.
+  \item \textbf{Hessian $\nabla^2 h(\mathbf{z})$:} The $d \times d$ square grid of second derivatives (curvatures), where entry $(i, j)$ is $\partial_{z_i}\partial_{z_j} h$.
+  \item \textbf{Double-Dot Product $\mathbf{D} : \nabla^2 h$:} Multiply two same-sized matrices entry-by-entry and add all entries up:
+  \[
+    \mathbf{D} : \nabla^2 h \;=\; \sum_{i=1}^d \sum_{j=1}^d D_{ij}\,\frac{\partial^2 h}{\partial z_i \partial z_j}.
+  \]
+  \textit{Mini example:} If $\mathbf{D} = \begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix}$ and $\nabla^2 h = \begin{bmatrix} 4 & 0 \\ 0 & 5 \end{bmatrix}$, then $\mathbf{D}:\nabla^2 h = (2)(4) + (1)(0) + (1)(0) + (3)(5) = 23$.
+  \item \textbf{Matrix Trace $\mathrm{tr}(\mathbf{M})$:} Simply the sum of the diagonal entries of a square matrix: $\mathrm{tr}\begin{bmatrix} 5 & 9 \\ -2 & 3 \end{bmatrix} = 5 + 3 = 8$.
+  \item \textbf{Positive-Part Bracket $[a]_+$:} Defined as $\max(0, a)$. If $a = +0.4$, $[a]_+ = 0.4$; if $a = -0.4$, $[a]_+ = 0$.
+\end{enumerate}
+
+% =========================================================================
+% SECTION 2: THE 6-PANEL BIG PICTURE
+% =========================================================================
+\section{The 6-Panel Big Picture (Complete Roadmap of All 100 Equations)}
+
+Figure~\ref{fig:arch} maps the entire 11-page paper onto six colour-coded panels so you can see how every equation connects before we dive into the details:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Panel 1 (Rose --- Physical Setup, Eqs.~38--66):} Defines the $n$-link articulated fish body $\mathbf{q}$, its tunable joint springs and dampers $\bm{\theta}$, and the swirling river wake behind a cylinder.
+  \item \textbf{Panel 2 (Blue --- Fast Clock $t$, Eqs.~1--4 \& 67--68):} Combines mechanical Newton/Euler--Lagrange physics with random wake phase jitter into a single continuous Markov stochastic differential equation (It\^o SDE).
+  \item \textbf{Panel 3 (Indigo --- Forward Cloud vs.\ Backward Cost, Eqs.~5--23):} Instead of tracking one lucky swim, the \textbf{Forward Fokker--Planck PDE} pushes a probability cloud $p(\mathbf{z},t)$ forward in time, while the \textbf{Backward Adjoint PDE} sweeps future behavioural cost $h(\mathbf{z},t)$ backward in time. Multiplying them gives the exact physical gradient $\mathrm{d}J/\mathrm{d}\theta_i$.
+  \item \textbf{Panel 4 (Green --- Three Stepping-Stone Benchmarks):} Tests the theory on (4A) two coupled linear oscillators (\texttt{linear\_ghost\_circuit.py}, Eqs.~26--37), (4B) a single resonant fin in a noisy vortex wake (\texttt{wake\_power.py}, Eqs.~83--90), and (4C) a free-swimming 4-link fish (\texttt{fish\_fpk\_simulation.py}, Eqs.~91--98).
+  \item \textbf{Panel 5 (Amber --- Slow Outer Loop $m$, Eqs.~24--25 \& 77--82):} Maps positive stiffnesses and dampings into a $[0,1]^6$ log-box and updates them between trials using common-random-number particles.
+  \item \textbf{Panel 6 (Teal --- Honest Energy Accounting \& Control Tests, Eqs.~99--100):} Separates genuine wake-timing partnership from generic swimming efficiency using a phase-disrupted control wake.
+\end{enumerate}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/pdf_fig1_roadmap_architecture.png}
+  \caption{\textbf{Complete Two-Timescale Architecture and 100-Equation Map of Fokker--Planck Ghost Circuit Synthesis.} Follow the arrows clockwise: frozen body $\bm{\theta}_m$ (Panel~1) drives fast stochastic fluid--body dynamics (Panel~2), whose probability cloud $p$ and adjoint sensitivity $h$ (Panel~3) feed the slow outer-loop parameter update $\bm{\theta}_{m+1}$ (Panel~5), benchmarked across three concrete systems (Panel~4) and audited by disrupted-wake control tests (Panel~6).}
+  \label{fig:arch}
+\end{figure}
+
+% =========================================================================
+% SECTION 3: FUNDAMENTALS OF FPK THEORY (EQS. 1–25)
+% =========================================================================
+\section{Fundamentals of Fokker--Planck--Kolmogorov Theory (Paper Eqs.~1--25)}
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    font=\sffamily\footnotesize, >=Latex,
+    bblue/.style={draw=ideaHdr, line width=0.95pt, rounded corners=3pt, fill=ideaBg, align=center, inner sep=4.5pt},
+    bteal/.style={draw=tealHdr, line width=0.95pt, rounded corners=3pt, fill=tealBg, align=center, inner sep=4.5pt},
+    bamb/.style={draw=calcHdr, line width=0.95pt, rounded corners=3pt, fill=calcBg, align=center, inner sep=4.5pt},
+    bdark/.style={draw=eqHdr, line width=1.1pt, rounded corners=3pt, fill=eqBg, align=center, inner sep=5pt},
+    arr/.style={->, line width=0.95pt, color=codeHdr},
+    lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.2pt}
+  ]
+    \node[bamb, minimum width=3.0cm, minimum height=1.5cm] (th) at (0, 0) {
+      \textbf{Frozen Body $\bm{\theta}_m$}\\
+      {\scriptsize springs $k_i$, dampers $c_i$}
+    };
+    \node[bblue, minimum width=3.5cm, minimum height=1.5cm] (sde) at (5.05, 0) {
+      \textbf{1. Noisy Physics (SDE)}\\
+      {\scriptsize \textbf{(Eqs.~1--4)}}\\
+      $\Delta\mathbf{z} \simeq \mathbf{F}\Delta t + \mathbf{G}\sqrt{\Delta t}\bm{\epsilon}$
+    };
+    \node[bblue, minimum width=3.8cm, minimum height=1.45cm] (fpk) at (11.15, 1.15) {
+      \textbf{2a. Forward Cloud $p(\mathbf{z},t)$}\\
+      {\scriptsize \textbf{(FPK PDE, Eq.~8)}}\\
+      {\scriptsize ``Where does the robot spend time?''}
+    };
+    \node[bteal, minimum width=3.8cm, minimum height=1.45cm] (adj) at (11.15, -1.15) {
+      \textbf{2b. Backward Trouble $h(\mathbf{z},t)$}\\
+      {\scriptsize \textbf{(Adjoint PDE, Eq.~20)}}\\
+      {\scriptsize ``How costly is each state later?''}
+    };
+    \node[bdark, minimum width=4.0cm, minimum height=1.65cm] (grad) at (17.55, 0) {
+      \textbf{3. Physical Gradient}\\
+      {\scriptsize \textbf{(Master Eq.~23)}}\\
+      $\mathrm{d}J/\mathrm{d}\theta_i = \int\!\int p\,(\partial_i\mathbf{F}\cdot\nabla h)\,\mathrm{d}\mathbf{z}\mathrm{d}t$
+    };
+
+    \draw[arr] (th.east) -- node[lbl, above=1.5pt] {sets $\mathbf{F},\mathbf{D}$} (sde.west);
+    \draw[arr] (sde.east) -- ++(0.45,0) |- node[lbl, pos=0.75, above=1.5pt] {$t: 0 \to T$} (fpk.west);
+    \draw[arr] (sde.east) -- ++(0.45,0) |- node[lbl, pos=0.75, below=1.5pt] {$t: T \to 0$} (adj.west);
+    \draw[arr] (fpk.east) -- ++(0.45,0) |- node[lbl, pos=0.75, above=1.5pt] {$p(\mathbf{z},t)$} ([yshift=3.5mm]grad.west);
+    \draw[arr] (adj.east) -- ++(0.45,0) |- node[lbl, pos=0.75, below=1.5pt] {$\nabla h(\mathbf{z},t)$} ([yshift=-3.5mm]grad.west);
+    \draw[arr, line width=1.05pt, color=calcHdr!90!black] (grad.south) -- ++(0,-1.40) -| node[lbl, pos=0.25, above=1.5pt] {Slow update between trials (\textbf{Eq.~25}): $\bm{\xi}_{m+1} = \Pi_{\mathcal{C}}(\bm{\xi}_m - \eta_m \widehat{\nabla J})$} (th.south);
+  \end{tikzpicture}%
+  }
+  \caption{\textbf{Signal Flow of Section~3 (General FPK Ghost Circuit Loop, Paper Eqs.~1--25).} Forward probability density $p$ and backward future-cost sensitivity $h$ meet inside Eq.~(23) to tell each spring/damper $\theta_i$ whether to stiffen or soften before the next trial.}
+  \label{fig:sec3_flow}
+\end{figure}
+
+\subsection{From Individual Trajectories to Probability Evolution (Paper Eqs.~1--4)}
+
+In a real river wake, random vortex jitter means ten identical launches produce ten different paths! Therefore, Paper Section~II.A models the state $\mathbf{z}(t) \in \mathbb{R}^d$ (with frozen body parameters $\bm{\theta}$) as a noisy step-by-step system:
+
+\begin{keyeqbox}{Main Equation --- Continuous It\^o SDE \& Discrete Computer Step (Paper Eqs.~1--2)}
+\begin{align}
+  \mathrm{d}\mathbf{z} &\;=\; \mathbf{F}(\mathbf{z}, \bm{\theta}, t)\,\mathrm{d}t \;+\; \mathbf{G}(\mathbf{z}, \bm{\theta}, t)\,\mathrm{d}\mathbf{W}_t, \peq{1} \\
+  \Delta \mathbf{z} &\;\simeq\; \underbrace{\mathbf{F}\,\Delta t}_{\text{predictable push}} \;+\; \underbrace{\mathbf{G}\sqrt{\Delta t}\,\bm{\epsilon}}_{\text{random kick}}, \qquad \bm{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_r). \peq{2}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Input:} Current state $\mathbf{z} \in \mathbb{R}^d$ (positions, speeds, wake phase), frozen body knobs $\bm{\theta}$, and a small time step $\Delta t$.
+  \item \textbf{Drift $\mathbf{F}(\mathbf{z},\bm{\theta},t)$:} The ordinary, predictable physics velocity if randomness were turned off.
+  \item \textbf{Noise kick $\mathbf{G}\sqrt{\Delta t}\,\bm{\epsilon}$:} $\bm{\epsilon}$ is a fresh draw of standard bell-curve random numbers $\mathcal{N}(0,1)$, scaled by noise matrix $\mathbf{G}$ and $\sqrt{\Delta t}$.
+  \item \textbf{Output:} Next-instant state $\mathbf{z}(t+\Delta t) = \mathbf{z}(t) + \Delta\mathbf{z}$.
+\end{itemize}}
+
+\begin{calcbox}{Why Does Noise Multiply $\sqrt{\Delta t}$ Instead of $\Delta t$ in Paper Eq.~(2)?}
+Suppose $\Delta t = 0.01\,\text{s}$ (10 ms), drift is $F = -3.0\,\text{m/s}^2$, noise strength is $G = 0.8\,\text{m/s}^{3/2}$, and our random generator draws $\epsilon = +1.25$:
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Predictable drift push:} $F\,\Delta t = (-3.0)(0.01) = \mathbf{-0.030\,\text{m/s}}$.
+  \item \textbf{Random noise kick:} Since $\sqrt{0.01} = \mathbf{0.10}$ (10$\times$ larger than $0.01$!), $G\sqrt{\Delta t}\,\epsilon = 0.8 \times 0.10 \times 1.25 = \mathbf{+0.100\,\text{m/s}}$, giving net change $\Delta z = -0.030 + 0.100 = \mathbf{+0.070\,\text{m/s}}$.
+  \item \textbf{Why $\sqrt{\Delta t}$ is essential:} Over $100$ steps of $0.01\,\text{s}$ ($= 1\,\text{s}$ total), independent variances \textit{add}: $100 \times G^2(\sqrt{0.01})^2 = G^2 \times 1\,\text{s}$. Using $\Delta t$ instead of $\sqrt{\Delta t}$ would give variance $100 \times G^2(0.01)^2 = 0.01 G^2 \to 0$, accidentally erasing the noise!
+\end{itemize}
+\end{calcbox}
+
+\begin{derivbox}{Infinitesimal Mean \& Diffusion Matrix $\mathbf{D}$ (Paper Eqs.~3--4)}
+Taking the conditional average ($\mathbb{E}$, using $\mathbb{E}[\bm{\epsilon}]=\mathbf{0}$) and covariance ($\mathrm{Cov}$, using $\mathrm{Cov}[\bm{\epsilon}]=\mathbf{I}_r$) of Paper Eq.~(2) defines the local drift rate $\mathbf{F}$ and symmetric \textbf{diffusion matrix} $\mathbf{D} = \mathbf{G}\mathbf{G}^\top \in \mathbb{R}^{d\times d}$:
+\begin{align}
+  \mathbb{E}[\Delta \mathbf{z} \mid \mathbf{z}(t) = \mathbf{z}] &\;=\; \mathbf{F}\,\Delta t + o(\Delta t), \peq{3} \\
+  \mathrm{Cov}[\Delta \mathbf{z} \mid \mathbf{z}(t) = \mathbf{z}] &\;=\; \mathbf{D}\,\Delta t + o(\Delta t), \qquad \mathbf{D} = \mathbf{G}\mathbf{G}^\top, \peq{4}
+\end{align}
+where $o(\Delta t)$ denotes negligible higher-order terms that vanish faster than $\Delta t$ as $\Delta t \to 0$.
+\end{derivbox}
+
+\subsection{Forward FPK Equation and Probability Current (Paper Eqs.~5--9)}
+
+Instead of simulating just one random swim, we track the \textbf{entire probability cloud} $p(\mathbf{z}, t; \bm{\theta})$ showing where the robot is most likely to be at time $t$:
+
+\begin{keyeqbox}{Main Equation --- Forward Fokker--Planck--Kolmogorov (FPK) PDE (Paper Eqs.~8--9)}
+\begin{align}
+  \partial_t p &\;=\; \underbrace{-\sum_i \partial_{z_i}(F_i p)}_{\text{drift carries cloud}} \;+\; \underbrace{\frac{1}{2}\sum_{ij} \partial_{z_i}\partial_{z_j}(D_{ij} p)}_{\text{noise spreads cloud}} \;\equiv\; \mathcal{L}_{\bm{\theta}}^* p, \peq{8} \\
+  j_i &\;=\; F_i p \;-\; \frac{1}{2}\sum_j \partial_{z_j}(D_{ij} p), \qquad \partial_t p \;=\; -\nabla \cdot \mathbf{j}. \peq{9}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Input:} Initial probability cloud $p(\mathbf{z},0)$, drift $\mathbf{F}(\mathbf{z},\bm{\theta})$, and noise spread matrix $\mathbf{D} = \mathbf{G}\mathbf{G}^\top$.
+  \item \textbf{Picture a drop of blue ink in a creek:} $\mathbf{F}p$ carries the ink drop downstream (\textit{advection}), while $-\frac{1}{2}\partial(Dp)$ spreads the ink outward from dense peaks to thin edges (\textit{diffusion}).
+  \item \textbf{Probability current $\mathbf{j}$ (Eq.~9):} Total probability $\int p\,\mathrm{d}\mathbf{z} = 1$ is conserved (100\% of the ink stays accounted for).
+  \item \textbf{Output:} The density $p(\mathbf{z}, t; \bm{\theta})$ at every future time $t \in [0, T]$.
+\end{itemize}}
+
+\begin{derivbox}{From It\^o's Generator $\mathcal{L}_{\bm{\theta}}$ to the FPK Equation via Integration by Parts (Paper Eqs.~5--7)}
+For any smooth test function $h(\mathbf{z})$, Taylor-expanding $h(\mathbf{z}+\Delta\mathbf{z})$ to second order keeps $\frac{1}{2}\Delta\mathbf{z}^\top(\nabla^2 h)\Delta\mathbf{z}$ because $(\sqrt{\Delta t})^2 = \Delta t$! Taking expectations defines the \textbf{generator $\mathcal{L}_{\bm{\theta}}$}:
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}t}\mathbb{E}[h(\mathbf{z}(t))] &\;=\; \mathbb{E}[\mathcal{L}_{\bm{\theta}} h], \peq{5} \\
+  \mathcal{L}_{\bm{\theta}} h &\;=\; \mathbf{F} \cdot \nabla h \;+\; \frac{1}{2}\mathbf{D} : \nabla^2 h. \peq{6}
+\end{align}
+Writing $\mathbb{E}[h] = \int h(\mathbf{z})p(\mathbf{z},t)\,\mathrm{d}\mathbf{z}$ and integrating by parts once on $\partial_{z_i}h$ (flips sign to $-\partial_{z_i}(F_i p)$) and twice on $\partial_{z_i z_j}h$ (flips sign twice to $+\partial_{z_i z_j}(D_{ij}p)$, assuming vanishing boundary flux) gives:
+\begin{equation}
+  \int h\,\partial_t p\,\mathrm{d}\mathbf{z}
+  \;=\; \int p\left(\sum_i F_i\partial_{z_i}h + \frac{1}{2}\sum_{ij} D_{ij}\partial_{z_i z_j}h\right)\mathrm{d}\mathbf{z}
+  \;=\; \int h\left[-\sum_i \partial_{z_i}(F_i p) + \frac{1}{2}\sum_{ij} \partial_{z_i z_j}(D_{ij}p)\right]\mathrm{d}\mathbf{z}.
+  \peq{7}
+\end{equation}
+Because Eq.~(7) holds for every smooth test function $h(\mathbf{z})$, the bracketed expression must equal $\partial_t p$, proving Eq.~(8).
+\end{derivbox}
+
+\subsection{Illustrative Scalar Example: Velocity Relaxation (Paper Eqs.~10--14)}
+
+To see Eqs.~(1)--(9) in action on the simplest possible 1D system, take a scalar speed $v(t)$ pulled toward zero at physical relaxation rate $a > 0$ ($\text{s}^{-1}$) under white noise $\sigma$:
+
+\begin{keyeqbox}{Main Equation --- 1D Noisy Velocity \& Its Exact FPK Cloud Mean/Variance (Paper Eqs.~10, 13--14)}
+\begin{align}
+  \mathrm{d}v &\;=\; -a v\,\mathrm{d}t \;+\; \sigma\,\mathrm{d}W_t, \qquad a > 0, \peq{10} \\
+  \mathbb{E}[v(t)] &\;=\; v_0\,e^{-at}, \qquad
+  \mathrm{Var}[v(t)] \;=\; \frac{\sigma^2}{2a}\left(1 - e^{-2at}\right). \peq{14}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Input:} Starting speed $v_0$, physical damping/relaxation rate $a$, and noise level $\sigma$.
+  \item \textbf{Output:} Exact bell-curve centre $v_0 e^{-at}$ (decays to $0$) and bell-curve width $\mathrm{Var}[v(t)]$ (settles to $\sigma^2/(2a)$).
+  \item \textbf{Core Ghost Circuit lesson:} Increasing a passive physical parameter ($a$) directly shrinks the width $\sigma^2/(2a)$ of the probability cloud without adding any computer feedback controller!
+\end{itemize}}
+
+\begin{calcbox}{Plug-In Numbers for Paper Eqs.~(10)--(14) ($a = 1.5\,\text{s}^{-1}$, $\sigma = 0.8$, $v_0 = 2.0\,\text{m/s}$)}
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{At $t = 0.50\,\text{s}$:} $\mathbb{E}[v(0.5)] = 2.0\,e^{-0.75} = \mathbf{+0.9447\,\text{m/s}}$; $\mathrm{Var}[v(0.5)] = \frac{0.64}{3.0}(1 - e^{-1.5}) = \mathbf{0.1657\,(\text{m/s})^2}$ (std $\mathbf{0.407\,\text{m/s}}$).
+  \item \textbf{At steady state ($t \to \infty$):} $\mathbb{E}[v] = 0$, $\mathrm{Var}[v] = \frac{0.64}{3.0} = \mathbf{0.2133\,(\text{m/s})^2}$.
+  \item \textbf{Doubling $a$ to $3.0\,\text{s}^{-1}$:} Stationary variance drops in half to $0.64/6.0 = \mathbf{0.1067\,(\text{m/s})^2}$ purely from body tuning!
+\end{itemize}
+\end{calcbox}
+
+\begin{derivbox}{Solving Moment ODEs Using Generator Eq.~(6) (Paper Eqs.~11--13)}
+Here $F(v) = -av$ and $D = \sigma^2$, so $\mathcal{L}_a h = -av h'(v) + \frac{\sigma^2}{2}h''(v)$. Plugging $h(v)=v$ ($h'=1, h''=0$) and $h(v)=v^2$ ($h'=2v, h''=2$) into Eq.~(5) yields two elementary linear ODEs:
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}t}\mathbb{E}[v] &\;=\; -a\,\mathbb{E}[v], \peq{11} \\
+  \frac{\mathrm{d}}{\mathrm{d}t}\mathbb{E}[v^2] &\;=\; -2a\,\mathbb{E}[v^2] + \sigma^2, \peq{12} \\
+  \mathbb{E}[v(t)] &\;=\; v_0\,e^{-at}, \peq{13}
+\end{align}
+and solving Eq.~(12) with $\mathrm{Var}[v] = \mathbb{E}[v^2] - \mathbb{E}[v]^2$ gives $\mathrm{Var}[v(t)] = \frac{\sigma^2}{2a}(1-e^{-2at})$ in Eq.~(14).
+\end{derivbox}
+
+\begin{codebox}{scripts/fpk_scalar_ou.py}{Simulating 4,000 Euler--Maruyama Paths vs.\ Exact Eqs.~(13)--(14)}
+def simulate_ou_ensemble(a=1.5, sigma=0.8, v0=2.0, T=3.0, dt=0.01, n_paths=4000, seed=42):
+    rng = np.random.default_rng(seed)
+    n_steps = int(round(T / dt))
+    t = np.linspace(0.0, T, n_steps + 1)
+    v = np.zeros((n_paths, n_steps + 1))
+    v[:, 0] = v0
+
+    # Paper Eq. (2): Euler-Maruyama step dv ~= -a*v*dt + sigma*sqrt(dt)*eps
+    sqrt_dt = np.sqrt(dt)
+    for k in range(n_steps):
+        eps = rng.standard_normal(n_paths)
+        v[:, k + 1] = v[:, k] - a * v[:, k] * dt + sigma * sqrt_dt * eps
+
+    # Paper Eqs. (13)-(14): Exact FPK analytical mean and variance
+    mean_exact = v0 * np.exp(-a * t)
+    var_exact = (sigma ** 2) / (2.0 * a) * (1.0 - np.exp(-2.0 * a * t))
+    return t, v, mean_exact, var_exact
+\end{codebox}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/pdf_fig2_ou_probability_cloud.png}
+  \caption{\textbf{Output of \texttt{scripts/fpk\_scalar\_ou.py} (Paper Eqs.~10--14).} \textbf{(a)} Individual Euler--Maruyama sample paths wiggle erratically, yet their 68\% and 95\% ensemble envelopes match the smooth analytical FPK cloud. \textbf{(b)} Empirical variance across 4,000 simulated particles (black dots) lands squarely on Eq.~(14).}
+  \label{fig:ou}
+\end{figure}
+
+\subsection{Meaningful Behaviour, Backward Adjoint Cost, and Physical Gradients (Paper Eqs.~15--25)}
+
+How does the outer loop score a body design $\bm{\theta}$ across the whole probability cloud, and how does it know whether to make each spring stiffer or softer?
+
+\begin{keyeqbox}{Main Equations --- Behavioural Cost $J(\bm{\theta})$, Master Gradient, \& Slow Update (Paper Eqs.~17, 20, 23, 25)}
+\begin{align}
+  J(\bm{\theta}) &\;=\; \int_0^T \!\int_{\mathcal{Z}} \ell(\mathbf{z},t;\bm{\theta})\,p(\mathbf{z},t;\bm{\theta})\,\mathrm{d}\mathbf{z}\,\mathrm{d}t \;+\; \int_{\mathcal{Z}} \Phi(\mathbf{z};\bm{\theta})\,p(\mathbf{z}, T)\,\mathrm{d}\mathbf{z} \;+\; \lambda R(\bm{\theta}), \peq{17} \\
+  -\partial_t h &\;=\; \mathcal{L}_{\bm{\theta}} h + \ell, \qquad h(\mathbf{z}, T) \;=\; \Phi(\mathbf{z}; \bm{\theta}), \peq{20} \\
+  \frac{\mathrm{d}J}{\mathrm{d}\theta_i}
+  &\;=\; \int_0^T \!\int_{\mathcal{Z}} p \left[
+    \underbrace{\partial_i \ell}_{\substack{\text{direct cost}\\\text{change}}}
+    \;+\; \underbrace{\partial_i \mathbf{F} \cdot \nabla h}_{\substack{\text{how }\theta_i\text{ steers}\\\text{drift on }h}}
+    \;+\; \underbrace{\frac{1}{2}\partial_i \mathbf{D} : \nabla^2 h}_{\substack{\text{how }\theta_i\text{ alters}\\\text{noise spread}}}
+  \right]\mathrm{d}\mathbf{z}\,\mathrm{d}t
+  \;+\; \int_{\mathcal{Z}} p(\mathbf{z}, T)\,\partial_i \Phi\,\mathrm{d}\mathbf{z}
+  \;+\; \lambda\,\partial_i R, \peq{23} \\
+  \bm{\xi}_{m+1} &\;=\; \Pi_{\mathcal{C}}\!\left(\bm{\xi}_m - \eta_m\,\widehat{\nabla_{\bm{\xi}} J}\right). \peq{25}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Total Score $J(\bm{\theta})$ (Eq.~17):} Average running penalty rate $\ell$ (e.g., drift + motor Watts) over $[0,T]$ $+$ end-of-trial penalty $\Phi$ $+$ hardware regulariser $\lambda R(\bm{\theta})$. Lower $J$ = better body!
+  \item \textbf{Backward Trouble Map $h(\mathbf{z},t)$ (Eq.~20):} Sweeps \textit{backward} from $t=T$ to $t=0$, answering: \textit{``If the robot is at state $\mathbf{z}$ right now, how much more penalty will it rack up before the trial ends?''}
+  \item \textbf{Physical Gradient $\mathrm{d}J/\mathrm{d}\theta_i$ (Eq.~23):} Multiplies \textbf{where the robot actually spends time ($p$)} by \textbf{whether nudging $\theta_i$ pushes the physics drift $\mathbf{F}$ uphill or downhill on future trouble ($\partial_i\mathbf{F}\cdot\nabla h$)}.
+  \item \textbf{Slow Update (Eq.~25):} Between trials $m \to m+1$, step normalized body parameters $\bm{\xi}_m$ opposite the gradient by step size $\eta_m$, and clip ($\Pi_{\mathcal{C}}$) to safe physical bounds.
+\end{itemize}}
+
+\begin{calcbox}{Tiny Numerical Example of the Gradient Signal $\partial_i \mathbf{F}\cdot\nabla h$ in Eq.~(23)}
+Suppose at hinge angle $\beta_1 = +0.4\,\text{rad}$ (where the fish spends high probability $p$), future trouble increases with positive bending velocity ($\partial_{v_1} h = +2.5$), and stiffening spring $k_1$ pulls acceleration backward ($\partial_{k_1} F_{v_1} = -\beta_1 / I = -0.4 / 0.002 = -200$).
+Then $\partial_{k_1}\mathbf{F}\cdot\nabla h = (-200)(+2.5) = \mathbf{-500 < 0}$! Because $\mathrm{d}J/\mathrm{d}k_1 < 0$, Eq.~(25) subtracts a negative number---automatically \textbf{increasing} spring stiffness $k_1$ for the next trial!
+\end{calcbox}
+
+\begin{derivbox}{Occupancy Probability, Bellman Split of $h$, Adjoint Duality \& Continuous Gradient Flow (Paper Eqs.~15--16, 18--19, 21--22, 24)}
+An observer can define success either by target-set occupancy probability $\mathcal{B}_t$ or unregularised cumulative expectation $J_0$:
+\begin{align}
+  \Pr(\mathbf{z}(t) \in \mathcal{B}_t) &\;=\; \int_{\mathcal{B}_t} p(\mathbf{z}, t; \bm{\theta})\,\mathrm{d}\mathbf{z}, \peq{15} \\
+  J_0(\bm{\theta}) &\;=\; \mathbb{E}\!\left[ \int_0^T \ell(\mathbf{z}(t), t; \bm{\theta})\,\mathrm{d}t \;+\; \Phi(\mathbf{z}(T); \bm{\theta}) \right]. \peq{16}
+\end{align}
+Defining cost-to-go $h(\mathbf{z},t)$ and splitting $[t, T]$ at $t + \Delta t$ by the Markov property gives:
+\begin{align}
+  h(\mathbf{z}, t) &\;=\; \mathbb{E}\!\left[ \int_t^T \ell(\mathbf{z}_s, s; \bm{\theta})\,\mathrm{d}s \;+\; \Phi(\mathbf{z}_T; \bm{\theta}) \;\middle|\; \mathbf{z}_t = \mathbf{z} \right], \peq{18} \\
+  h(\mathbf{z}, t) &\;=\; \ell(\mathbf{z}, t; \bm{\theta})\,\Delta t \;+\; \mathbb{E}\big[h(\mathbf{z}_{t+\Delta t}, t + \Delta t) \mid \mathbf{z}_t = \mathbf{z}\big] \;+\; o(\Delta t), \peq{19}
+\end{align}
+whose It\^o expansion yields $-\partial_t h = \mathcal{L}_{\bm{\theta}}h + \ell$ (Eq.~20). Letting $p_i = \partial_{\theta_i} p$ be the unknown density sensitivity:
+\begin{align}
+  \partial_t p_i &\;=\; \mathcal{L}_{\bm{\theta}}^* p_i \;+\; (\partial_i \mathcal{L}_{\bm{\theta}}^*)\,p, \qquad p_i(\mathbf{z}, 0) = 0, \peq{21} \\
+  \frac{\mathrm{d}}{\mathrm{d}t}\int h\,p_i\,\mathrm{d}\mathbf{z}
+  &\;=\; \int [-\mathcal{L}h - \ell]\,p_i\,\mathrm{d}\mathbf{z} \;+\; \int h\,[\mathcal{L}^* p_i + (\partial_i \mathcal{L}^*)p]\,\mathrm{d}\mathbf{z}
+  \;=\; -\int \ell\,p_i\,\mathrm{d}\mathbf{z} \;+\; \int p\,(\partial_i \mathcal{L})h\,\mathrm{d}\mathbf{z}. \peq{22}
+\end{align}
+Integrating Eq.~(22) from $0$ to $T$ eliminates $p_i$ in favour of $p$ and $h$, producing Eq.~(23) with just \textbf{one} forward and \textbf{one} backward PDE regardless of how many parameters $n_\theta$ we tune! On continuous slow learning time $s$, unconstrained gradient descent reads:
+\begin{equation}
+  \frac{\mathrm{d}\bm{\xi}}{\mathrm{d}s} \;=\; -\eta\,\nabla_{\bm{\xi}} J, \peq{24}
+\end{equation}
+whose projected discrete counterpart is Eq.~(25).
+\end{derivbox}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/beginner_fig2_fpk_intuition.png}
+  \caption{\textbf{Visual Summary of Paper Eqs.~(8), (20), and (23).} \textbf{Left:} The Forward FPK equation tracks the drifting, diffusing probability cloud $p(\mathbf{z}, t)$. \textbf{Right:} Where the blue forward density $p$ overlaps steep regions of the red backward future-cost curve $h$, Eq.~(23) produces a feedback gradient nudging physical springs/dampers to shift the cloud into low-cost states.}
+  \label{fig:fpk_int}
+\end{figure}
+
+% =========================================================================
+% SECTION 4: LINEAR GHOST CIRCUIT (EQS. 26–37)
+% =========================================================================
+\section{Linear Ghost Circuit: Coupling Two Stable Systems (Paper Eqs.~26--37)}
+\noindent\textit{(Note: This section is \textbf{Standalone Toy Example \#1}, implemented in \texttt{scripts/linear\_ghost\_circuit.py}. It shows how the FPK forward cloud and backward adjoint reduce to two exact matrix equations before we build the 4-link fish in Sections~5--10.)}
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    font=\sffamily\footnotesize, >=Latex,
+    bblue/.style={draw=ideaHdr, line width=0.95pt, rounded corners=3pt, fill=ideaBg, align=center, inner sep=4.5pt},
+    bteal/.style={draw=tealHdr, line width=0.95pt, rounded corners=3pt, fill=tealBg, align=center, inner sep=4.5pt},
+    bamb/.style={draw=calcHdr, line width=0.95pt, rounded corners=3pt, fill=calcBg, align=center, inner sep=4.5pt},
+    bdark/.style={draw=eqHdr, line width=1.1pt, rounded corners=3pt, fill=eqBg, align=center, inner sep=5pt},
+    arr/.style={->, line width=0.95pt, color=codeHdr},
+    lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.2pt}
+  ]
+    \node[bamb, minimum width=3.2cm, minimum height=1.55cm] (coup) at (0, 0) {
+      \textbf{Cross-Couplings $\bm{\theta}_m$}\\
+      {\scriptsize $(a_{12}, a_{21}, b_{12}, b_{21})$}\\
+      {\scriptsize Box~1 $\leftrightarrow$ Box~2}
+    };
+    \node[bblue, minimum width=3.4cm, minimum height=1.55cm] (drift) at (4.7, 0) {
+      \textbf{1. Closed-Loop Drift}\\
+      {\scriptsize \textbf{(Eqs.~26--29)}}\\
+      $\mathbf{F}(\bm{\theta}) = \mathbf{A}(\bm{\theta}) - \mathbf{B}(\bm{\theta})\mathbf{K}_0$
+    };
+    \node[bblue, minimum width=3.8cm, minimum height=1.4cm] (lyapf) at (9.7, 1.1) {
+      \textbf{2a. Cloud Covariance $\bm{\Sigma}$}\\
+      {\scriptsize \textbf{(Forward Lyapunov, Eq.~32)}}\\
+      $\mathbf{F}\bm{\Sigma} + \bm{\Sigma}\mathbf{F}^\top + \mathbf{D} = \mathbf{0}$
+    };
+    \node[bteal, minimum width=3.8cm, minimum height=1.4cm] (lyapb) at (9.7, -1.1) {
+      \textbf{2b. Sensitivity Matrix $\mathbf{P}$}\\
+      {\scriptsize \textbf{(Adjoint Lyapunov, Eq.~33)}}\\
+      $\mathbf{F}^\top\mathbf{P} + \mathbf{P}\mathbf{F} = -\mathbf{L}$
+    };
+    \node[bdark, minimum width=3.9cm, minimum height=1.65cm] (grad) at (15.2, 0) {
+      \textbf{3. Exact Cost \& Gradient}\\
+      {\scriptsize \textbf{(Eqs.~32, 36)}}\\
+      $J_{\mathrm{lin}} = \mathrm{tr}(\mathbf{L}\bm{\Sigma}) + \lambda\|\bm{\theta}\|^2$\\
+      $g_i = \mathrm{tr}[\mathbf{P}(\mathbf{F}_i\bm{\Sigma}+\bm{\Sigma}\mathbf{F}_i^\top)]+2\lambda\theta_i$
+    };
+
+    \draw[arr] (coup.east) -- node[lbl, above=1.5pt] {off-diag.} (drift.west);
+    \draw[arr] (drift.east) -- ++(0.45,0) |- (lyapf.west);
+    \draw[arr] (drift.east) -- ++(0.45,0) |- (lyapb.west);
+    \draw[arr] (lyapf.east) -- ++(0.45,0) |- node[lbl, pos=0.72, above=1.5pt] {$\bm{\Sigma}$} ([yshift=3.5mm]grad.west);
+    \draw[arr] (lyapb.east) -- ++(0.45,0) |- node[lbl, pos=0.72, below=1.5pt] {$\mathbf{P}$} ([yshift=-3.5mm]grad.west);
+    \draw[arr, line width=1.05pt, color=calcHdr!90!black] (grad.south) -- ++(0,-1.40) -| node[lbl, pos=0.25, above=1.5pt] {Alg.~1 line search: accept $\bm{\theta}_{m+1}$ only if stable ($\alpha(\mathbf{A}),\alpha(\mathbf{F}) \le -\delta$) and $J' < J$} (coup.south);
+  \end{tikzpicture}%
+  }
+  \caption{\textbf{Signal Flow of Section~4 (Exact Linear Ghost Circuit, Paper Eqs.~26--37).} No PDE grid is needed: solving two $2\times 2$ matrix equations ($\bm{\Sigma}$ and $\mathbf{P}$) yields exact coupling gradients.}
+  \label{fig:sec4_flow}
+\end{figure}
+
+\subsection{Coupled Linear Boxes, Stationary Cost, and Exact Lyapunov Gradient (Paper Eqs.~26--37)}
+
+Imagine two separate shock-mounted boxes shaking under correlated random ground vibration $\mathbf{D}$. Each box has its own fixed internal physics ($A_1, A_2$) and fixed local controller ($K_0$), and initially \textbf{zero connection} ($\bm{\theta}_0 = \mathbf{0}$). Can FPK invent cross-connections $\bm{\theta} = (a_{12}, a_{21}, b_{12}, b_{21})^\top$ between Box~1 and Box~2 so they quiet each other down without going unstable?
+
+\begin{keyeqbox}{Main Equations --- Coupled Linear SDE, Two Lyapunov Equations \& Exact Gradient (Paper Eqs.~29, 32--33, 36)}
+\begin{align}
+  \mathrm{d}\mathbf{x} &\;=\; \mathbf{F}(\bm{\theta})\,\mathbf{x}\,\mathrm{d}t \;+\; \mathbf{G}\,\mathrm{d}\mathbf{W}_t,
+  \qquad \mathbf{F} = \mathbf{A}(\bm{\theta}) - \mathbf{B}(\bm{\theta})\mathbf{K}_0,
+  \qquad \mathbf{D} = \mathbf{G}\mathbf{G}^\top, \peq{29} \\
+  \mathbf{F}\bm{\Sigma} + \bm{\Sigma}\mathbf{F}^\top + \mathbf{D} &\;=\; \mathbf{0},
+  \qquad
+  J_{\text{lin}}(\bm{\theta}) \;=\; \mathrm{tr}(\mathbf{L}\bm{\Sigma}) + \lambda\|\bm{\theta}\|^2, \peq{32} \\
+  \mathbf{F}^\top\mathbf{P} + \mathbf{P}\mathbf{F} &\;=\; -\mathbf{L}, \qquad \text{where }\mathbf{L} = \mathbf{R} + \mathbf{K}_0^\top\mathbf{Q}\mathbf{K}_0, \peq{33} \\
+  g_i &\;=\; \frac{\partial J_{\text{lin}}}{\partial \theta_i} \;=\; \mathrm{tr}\big[\mathbf{P}(\mathbf{F}_i\bm{\Sigma} + \bm{\Sigma}\mathbf{F}_i^\top)\big] + 2\lambda\theta_i,
+  \qquad \mathbf{F}_i = \partial_{\theta_i}\mathbf{A} - (\partial_{\theta_i}\mathbf{B})\mathbf{K}_0. \peq{36}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Inputs:} Coupled system matrices $\mathbf{A}(\bm{\theta}), \mathbf{B}(\bm{\theta})$, fixed local controller $\mathbf{K}_0$, noise covariance $\mathbf{D}$, state penalty $\mathbf{R}$, effort penalty $\mathbf{Q}$, and coupling regulariser $\lambda$.
+  \item \textbf{Forward Lyapunov (Eq.~32):} Directly solves for the steady-state bell-curve covariance matrix $\bm{\Sigma} = \mathbb{E}[\mathbf{x}\mathbf{x}^\top]$ and total vibration-plus-effort cost $J_{\text{lin}}$.
+  \item \textbf{Backward Lyapunov (Eq.~33):} Solves for the cost-sensitivity matrix $\mathbf{P}$.
+  \item \textbf{Output Gradient $g_i$ (Eq.~36):} Tells each cross-coupling $\theta_i$ which direction reduces $J_{\text{lin}}$. Algorithm~1 backtracks step size $\eta$ until both open-loop $\alpha(\mathbf{A}) \le -\delta$ and closed-loop $\alpha(\mathbf{F}) \le -\delta$ stay safely stable!
+\end{itemize}}
+
+\begin{ideabox}{Stability Warning: Naive Symmetric Connections Make Stable Boxes Explode!}
+A matrix $\mathbf{M}$ is stable (\textit{Hurwitz}) iff its largest eigenvalue real part $\alpha(\mathbf{M}) = \max_j \operatorname{Re}\lambda_j(\mathbf{M}) < 0$. Even though $A_1 = -0.35$ and $A_2 = -1.20$ are both stable alone, setting symmetric coupling $a_{12} = a_{21} = +1$ gives $\mathbf{A}$ an unstable eigenvalue $\mathbf{+0.31 > 0}$! Algorithm~1 instead discovers \textbf{asymmetric} couplings $(-1.312, +0.864, +0.328, -0.561)$ that cut cost by \textbf{26.2\%} while keeping $\alpha(\mathbf{A})=-0.775$ and $\alpha(\mathbf{F})=-1.225$.
+\end{ideabox}
+
+The paper's $2\times 2$ benchmark matrices ($\lambda = 0.04$, $\delta = 0.05$, $\theta_i \in [-1.5, 1.5]$) are:
+\begin{equation}
+  \begin{aligned}
+    \mathbf{A} &= \begin{bmatrix} -0.35 & a_{12} \\ a_{21} & -1.20 \end{bmatrix}, &
+    \mathbf{B} &= \begin{bmatrix} 1 & b_{12} \\ b_{21} & 1 \end{bmatrix}, &
+    \mathbf{K}_0 &= \begin{bmatrix} 0.65 & 0 \\ 0 & 0.25 \end{bmatrix}, \\
+    \mathbf{D} &= \begin{bmatrix} 0.60 & 0.18 \\ 0.18 & 0.20 \end{bmatrix}, &
+    \mathbf{R} &= \begin{bmatrix} 4 & 0 \\ 0 & 0.5 \end{bmatrix}, &
+    \mathbf{Q} &= 0.2\mathbf{I}_2.
+  \end{aligned}
+  \peq{37}
+\end{equation}
+
+\begin{calcbox}{Verifying Update $m=0$ of Paper Eq.~(37) Completely by Hand!}
+Start at zero coupling $\bm{\theta}_0 = (0, 0, 0, 0)^\top$:
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{Closed-loop drift $\mathbf{F}$ (Eq.~29) \& cost matrix $\mathbf{L}$:}
+  \[
+    \begin{aligned}
+      \mathbf{F} &= \begin{bmatrix} -0.35 & 0 \\ 0 & -1.20 \end{bmatrix} - \begin{bmatrix} 0.65 & 0 \\ 0 & 0.25 \end{bmatrix}
+      = \begin{bmatrix} \mathbf{-1.00} & 0 \\ 0 & \mathbf{-1.45} \end{bmatrix}, \\
+      \mathbf{L} &= \begin{bmatrix} 4 + 0.2(0.65)^2 & 0 \\ 0 & 0.5 + 0.2(0.25)^2 \end{bmatrix}
+      = \begin{bmatrix} \mathbf{4.0845} & 0 \\ 0 & \mathbf{0.5125} \end{bmatrix}.
+    \end{aligned}
+  \]
+  \item \textbf{Forward Lyapunov (Eq.~32):} For diagonal $\mathbf{F}$, $(F_{ii}+F_{jj})\Sigma_{ij} = -D_{ij}$, so:
+  \[
+    \Sigma_{11} = \frac{0.60}{2.0} = \mathbf{0.3000},\quad
+    \Sigma_{12} = \frac{0.18}{2.45} = \mathbf{0.073469},\quad
+    \Sigma_{22} = \frac{0.20}{2.90} = \mathbf{0.068966},
+  \]
+  giving initial cost $J_{\text{lin}}(0) = 4.0845(0.3000) + 0.5125(0.068966) = \mathbf{1.2607}$ (exact match to Paper p.~4!).
+  \item \textbf{Adjoint Lyapunov (Eq.~33) \& Gradient $g_1 = \partial J/\partial a_{12}$ (Eq.~36):}
+  $P_{11} = \frac{4.0845}{2(1.0)} = \mathbf{2.04225}$, $P_{12}=0$, $P_{22} = \frac{0.5125}{2(1.45)} = \mathbf{0.176724}$. With $\mathbf{F}_1 = \begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$, $g_1 = 2 P_{11}\Sigma_{12} = 2(2.04225)(0.073469) = \mathbf{+0.300086}$, pushing $a_{12}$ negative to cancel correlated noise $D_{12}=0.18$!
+\end{enumerate}
+\end{calcbox}
+
+\begin{derivbox}{Block Stacking, Linear FPK Density \& Trace Rotation Proof of Eq.~(36) (Paper Eqs.~26--28, 30--31, 34--35)}
+Stacking two subsystems $\dot{\mathbf{x}}_i = \mathbf{A}_i\mathbf{x}_i + \mathbf{B}_i\mathbf{u}_i$ with tunable off-diagonal cross-couplings defines:
+\begin{align}
+  \mathbf{x} &\;=\; (\mathbf{x}_1^\top, \mathbf{x}_2^\top)^\top, \qquad \mathbf{u} \;=\; (\mathbf{u}_1^\top, \mathbf{u}_2^\top)^\top, \peq{26} \\
+  \mathbf{A}(\bm{\theta}) &\;=\; \begin{bmatrix} \mathbf{A}_1 & \mathbf{A}_{12}(\bm{\theta}) \\ \mathbf{A}_{21}(\bm{\theta}) & \mathbf{A}_2 \end{bmatrix}, \peq{27} \\
+  \mathbf{B}(\bm{\theta}) &\;=\; \begin{bmatrix} \mathbf{B}_1 & \mathbf{B}_{12}(\bm{\theta}) \\ \mathbf{B}_{21}(\bm{\theta}) & \mathbf{B}_2 \end{bmatrix}, \peq{28}
+\end{align}
+where the stationary quadratic cost rate and linear FPK PDE are:
+\begin{align}
+  \mathbf{L} &\;=\; \mathbf{R} + \mathbf{K}_0^\top \mathbf{Q}\mathbf{K}_0,
+  \qquad
+  J_{\text{lin}}(\bm{\theta}) \;=\; \int \mathbf{x}^\top \mathbf{L}\mathbf{x}\,p_\infty(\mathbf{x}; \bm{\theta})\,\mathrm{d}\mathbf{x} \;+\; \lambda\|\bm{\theta}\|^2, \peq{30} \\
+  \partial_t p &\;=\; -\nabla \cdot (\mathbf{F}\mathbf{x}\,p) \;+\; \frac{1}{2}\mathbf{D} : \nabla^2 p. \peq{31}
+\end{align}
+Differentiating $\mathbf{F}\bm{\Sigma}+\bm{\Sigma}\mathbf{F}^\top + \mathbf{D} = \mathbf{0}$ with respect to $\theta_i$ ($\bm{\Sigma}_i = \partial_{\theta_i}\bm{\Sigma}$) and substituting $\mathbf{L} = -(\mathbf{F}^\top\mathbf{P}+\mathbf{P}\mathbf{F})$ with cyclic trace invariance $\mathrm{tr}(\mathbf{X}\mathbf{Y}\mathbf{Z}) = \mathrm{tr}(\mathbf{Y}\mathbf{Z}\mathbf{X})$ eliminates $\bm{\Sigma}_i$:
+\begin{align}
+  \mathbf{F}\bm{\Sigma}_i + \bm{\Sigma}_i\mathbf{F}^\top &\;=\; -(\mathbf{F}_i\bm{\Sigma} + \bm{\Sigma}\mathbf{F}_i^\top), \peq{34} \\
+  \mathrm{tr}(\mathbf{L}\bm{\Sigma}_i)
+  &\;=\; -\mathrm{tr}\big[\mathbf{P}(\mathbf{F}\bm{\Sigma}_i + \bm{\Sigma}_i\mathbf{F}^\top)\big]
+  \;=\; \mathrm{tr}\big[\mathbf{P}(\mathbf{F}_i\bm{\Sigma} + \bm{\Sigma}\mathbf{F}_i^\top)\big], \peq{35}
+\end{align}
+directly yielding Eq.~(36).
+\end{derivbox}
+
+\begin{codebox}{scripts/linear_ghost_circuit.py}{Exact Stationary FPK Lyapunov Synthesis (Algorithm~1)}
+def evaluate_cost_and_grad(theta, D, R, Q, lam=0.04):
+    A, B, K0, F = assemble_system(theta)
+    L = R + K0.T @ Q @ K0
+    Sigma = solve_lyapunov(F, D)        # Paper Eq. (32): F Sigma + Sigma F^T + D = 0
+    P = solve_lyapunov(F.T, L)          # Paper Eq. (33): F^T P + P F + L = 0
+    J = float(np.trace(L @ Sigma) + lam * np.dot(theta, theta))
+
+    # Paper Eq. (36): gi = tr(P (Fi Sigma + Sigma Fi^T)) + 2 * lam * theta_i
+    grad = np.zeros(4)
+    for i, (dA, dB) in enumerate(zip(DA_LIST, DB_LIST)):
+        Fi = dA - dB @ K0
+        grad[i] = np.trace(P @ (Fi @ Sigma + Sigma @ Fi.T)) + 2.0 * lam * theta[i]
+    return J, grad, Sigma, P
+\end{codebox}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/pdf_fig3_linear_gc_benchmark.png}
+  \caption{\textbf{Exact Linear Ghost Circuit Reproduction from \texttt{scripts/linear\_ghost\_circuit.py} (Paper Fig.~1, Eqs.~26--37).} Over 80 updates, Algorithm~1 reduces stationary cost from \textbf{1.2607 to 0.9310 ($-26.2\%$)} while keeping $\alpha(\mathbf{A})$ and $\alpha(\mathbf{F})$ safely below $-0.05$.}
+  \label{fig:lin_gc}
+\end{figure}
+
+% =========================================================================
+% SECTION 5: MECHANICAL MODEL OF THE FISH (EQS. 38–48) + MASTER FISH DIAGRAM
+% =========================================================================
+\section{Mechanical Model of the Articulated Fish (Paper Eqs.~38--48)}
+
+\subsection*{Master Overview: How Sections~5, 6, 7, 9, and 10 Fit Into One Machine}
+
+Before looking at any fish equations, pause and study Figure~\ref{fig:master_fish_pipeline}. \textbf{Sections~5, 6, 7, 9, and 10 are NOT separate problems}---they are the seven connected stations of \textbf{one single 4-link robot fish experiment} (\texttt{scripts/fish\_fpk\_simulation.py}):
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    font=\sffamily\footnotesize, >=Latex,
+    fastarena/.style={draw=ideaHdr!65, line width=1.2pt, dashed, rounded corners=6pt, fill=ideaBg!45},
+    bbody/.style={draw=eqHdr, line width=1.1pt, rounded corners=3pt, fill=eqBg, align=center, inner sep=5pt},
+    bwake/.style={draw=ideaHdr, line width=0.95pt, rounded corners=3pt, fill=white, align=center, inner sep=4.5pt},
+    bctrl/.style={draw=tealHdr, line width=0.95pt, rounded corners=3pt, fill=tealBg, align=center, inner sep=4.5pt},
+    bcost/.style={draw=calcHdr, line width=1.0pt, rounded corners=3pt, fill=calcBg, align=center, inner sep=4.5pt},
+    bslow/.style={draw=codeHdr, line width=1.1pt, rounded corners=3pt, fill=codeBg, align=center, inner sep=5pt},
+    arr/.style={->, line width=0.95pt, color=codeHdr},
+    warr/.style={->, line width=0.95pt, color=ideaHdr},
+    sarr/.style={->, line width=1.15pt, color=calcHdr!90!black},
+    lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.3pt}
+  ]
+
+    % --- Shaded Arena for the Fast Inner Loop (t = 0 to 4s) ---
+    \draw[fastarena] (3.40, -2.55) rectangle (17.75, 3.85);
+    \node[font=\sffamily\scriptsize\bfseries, color=ideaHdr!90!black, anchor=north] at (10.575, 3.72) {
+      FAST INNER SWIM LOOP: $t = 0 \to 4.0\,\text{s}$ ($\Delta t = 0.008\,\text{s}$, 500 steps) --- Run in Parallel for $N = 12$ Clone Fish
+    };
+
+    % --- Station 1: Frozen Body Knobs (Top-Left, Outside Fast Loop) ---
+    \node[bcost, minimum width=3.25cm, minimum height=2.05cm] (knobs) at (-0.45, 0.75) {
+      \textbf{\large \textcircled{\small 1} Body Knobs $\bm{\theta}_m$}\\
+      {\scriptsize \textbf{Sec.~5 (Eq.~48) \& Sec.~7}}\\
+      3 springs: $k_1, k_2, k_3$\\
+      3 dampers: $c_1, c_2, c_3$\\
+      {\scriptsize \textit{100\% FROZEN during swim!}}
+    };
+
+    % --- Station 2: Fixed Swimming Brain (Bottom-Left inside Fast Arena) ---
+    \node[bctrl, minimum width=3.55cm, minimum height=1.75cm] (brain) at (5.85, -0.95) {
+      \textbf{\textcircled{\small 2} Fixed Swimming Brain}\\
+      {\scriptsize \textbf{Sec.~9 (Eqs.~91--92)}}\\
+      $1.3\,\text{Hz}$ sine wave + rudder\\
+      {\scriptsize \textit{Never retrained!}}
+    };
+
+    % --- Station 3: Swirling River Wake (Top-Middle inside Fast Arena) ---
+    \node[bwake, minimum width=3.85cm, minimum height=1.80cm] (wake) at (10.35, 2.20) {
+      \textbf{\textcircled{\small 3} Swirling River Wake}\\
+      {\scriptsize \textbf{Sec.~6 (Eqs.~63--66, 94--95)}}\\
+      Noisy vortex phase $\gamma(t)$\\
+      Water speed $\mathbf{u}_w \to$ drag push $\mathbf{Q}_f$
+    };
+
+    % --- Station 4: 4-Link Fish Body Physics (Center-Right inside Fast Arena) ---
+    \node[bbody, minimum width=4.15cm, minimum height=2.15cm] (fish) at (14.45, -0.45) {
+      \textbf{\textcircled{\small 4} 4-Link Fish Body}\\
+      {\scriptsize \textbf{Sec.~5 (Eqs.~38--47) \& Sec.~9}}\\
+      $\mathbf{M}(\mathbf{q})\dot{\mathbf{v}} + \mathbf{H} = \mathbf{Q}_{\mathrm{int}} + \mathbf{Q}_f$\\
+      {\scriptsize Steps pose $\mathbf{q}$ \& speed $\mathbf{v}$ by $8\,\text{ms}$}
+    };
+
+    % --- Station 5: Observer Scoreboard (Right, outside Fast Arena) ---
+    \node[bcost, minimum width=3.55cm, minimum height=2.15cm] (score) at (22.15, 0.75) {
+      \textbf{\textcircled{\small 5} Observer Scoreboard}\\
+      {\scriptsize \textbf{Sec.~7 (Eqs.~69--71) \& Eq.~93}}\\
+      Adds up over $4\,\text{s}$:\\
+      Motor work $P_{\mathrm{act}}$ + drift $r^2$\\
+      + over-bending penalty
+    };
+
+    % --- Station 6: Slow Outer-Loop Learner (Bottom Center) ---
+    \node[bslow, text width=7.9cm, minimum height=1.90cm] (learner) at (10.35, -4.65) {
+      \textbf{\textcircled{\small 6} SLOW OUTER-LOOP LEARNER ($m = 0 \to 16$)}\\[1pt]
+      {\scriptsize \textbf{Sec.~7 (Eqs.~77--82) \& Alg.~2:} Averages $\widehat{J}_N$ across 12 clone fish, tests $+a/-a$ tweaks on \textbf{same 12 river seeds}, updates $\bm{\theta}_m \to \bm{\theta}_{m+1}$}
+    };
+
+    % --- Station 7: Final Validation & Control Test (Bottom Right) ---
+    \node[bctrl, minimum width=3.55cm, minimum height=1.90cm] (audit) at (22.15, -4.65) {
+      \textbf{\textcircled{\small 7} Honest Control Test}\\
+      {\scriptsize \textbf{Sec.~10 (Eqs.~99--100)}}\\
+      64 coherent vs.\ 64 scrambled\\
+      wakes ($\Gamma_{\mathcal{B}}$ score)
+    };
+
+    % --- Fast Loop Connections ---
+    \draw[sarr] (knobs.east) -- node[lbl, above=1.5pt] {frozen $\mathbf{K},\mathbf{C}$} (3.40, 0.75) -| ([xshift=-1.1cm]fish.north);
+    \draw[arr] (brain.east) -- node[lbl, above=1.5pt] {3 motor torques $\bm{\tau}$} ([yshift=-5mm]fish.west);
+    \draw[warr] (wake.east) -| node[lbl, pos=0.25, above=1.5pt] {water push $\mathbf{Q}_f \in \mathbb{R}^6$} ([xshift=6mm]fish.north);
+    \draw[warr] ([xshift=-3mm]fish.north) |- node[lbl, pos=0.72, below=1.5pt] {link poses $\mathbf{r}_i$ \& speeds $\mathbf{J}_i\mathbf{v}$} (wake.south);
+
+    % Internal 8ms feedback wire inside Fast Arena
+    \draw[arr] (fish.south) -- ++(0, -0.65) -| node[lbl, pos=0.25, below=1pt] {8\,ms feedback: updated pose $\mathbf{q} = (x,y,\psi,\bm{\beta})$ \& speed $\mathbf{v}$} (brain.south);
+
+    % Fast Arena -> Scoreboard -> Slow Learner -> Back to Body Knobs
+    \draw[arr, line width=1.05pt] (fish.east) -- (18.05, -0.45) |- node[lbl, pos=0.75, above=1.5pt] {12 paths $\mathbf{z}^{(r)}(t)$} (score.west);
+    \draw[sarr] (score.south) -- (22.15, -3.05) -| node[lbl, pos=0.25, above=1.5pt] {12 trial scores $\to \widehat{J}_N$} ([xshift=2.2cm]learner.north);
+    \draw[sarr] (learner.west) -| node[lbl, pos=0.25, above=1.5pt] {improved springs \& dampers $\bm{\theta}_{m+1}$} (knobs.south);
+    \draw[arr, dashed] (learner.east) -- node[lbl, above=1.5pt] {after $m=16$} (audit.west);
+
+  \end{tikzpicture}%
+  }
+  \caption{\textbf{Master End-to-End Block Diagram of the Entire 4-Link Robot Fish Example (Connecting Sections~5, 6, 7, 9, and 10).} Everything inside the dashed blue box happens \textbf{500 times inside one 4-second swim} with fixed springs/dampers. Everything outside happens \textbf{between swims} ($m = 0 \dots 16$) to tune the body.}
+  \label{fig:master_fish_pipeline}
+\end{figure}
+
+\begin{ideabox}{What Is Actually Happening in Plain English? (Follow \textcircled{\small 1} $\to$ \textcircled{\small 7} Above!)}
+If you ever feel lost in the symbols, come back to these seven plain-English steps:
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item[\textbf{\textcircled{\small 1}}] \textbf{Pick 6 body numbers and freeze them:} Before a swim begins, we set the stiffness of the 3 hinge springs ($k_1, k_2, k_3$) and the thickness of the 3 hinge shock-absorbers ($c_1, c_2, c_3$). \textbf{We lock them with a padlock for the entire 4-second swim.}
+  \item[\textbf{\textcircled{\small 2}}] \textbf{A simple ``dumb'' swimming rhythm runs on the motors (Sec.~9):} The 3 tiny motors run a basic $1.3\,\text{Hz}$ sine-wave wiggle plus a gentle left/right nose rudder if the fish drifts sideways. \textbf{This motor code never gets smarter or changes.}
+  \item[\textbf{\textcircled{\small 3}}] \textbf{Swirling river gusts hit the 4 links (Sec.~6):} Behind an imaginary rock, water vortices sweep downstream at $\sim 1.3\,\text{Hz}$ with random timing jitter $\gamma(t)$, slapping each of the 4 links with quadratic drag force $\mathbf{Q}_f$.
+  \item[\textbf{\textcircled{\small 4}}] \textbf{Newton's $F = ma$ moves the linked body every 8 milliseconds (Sec.~5):} Combining motor twists $\bm{\tau}$ + passive spring/damper pulls $(-\mathbf{K}\bm{\beta}-\mathbf{C}\dot{\bm{\beta}})$ + water push $\mathbf{Q}_f$ tells us how the 4-link fish accelerates and bends at the next $0.008\,\text{s}$ tick.
+  \item[\textbf{\textcircled{\small 5}}] \textbf{An outside referee keeps a penalty scorecard (Sec.~7):} Over the 4 seconds, the referee adds up three penalties: \textit{how much battery energy the motors spent} $+$ \textit{how far the fish drifted away from $(0,0)$} $+$ \textit{whether any hinge bent past $69^\circ$}.
+  \item[\textbf{\textcircled{\small 6}}] \textbf{12 ``clone fish'' test tiny spring tweaks between swims (Sec.~7 \& Sec.~9):} Because one river run could just get lucky, we launch \textbf{12 clone fish} in 12 random rivers. Then we replay those \textbf{exact same 12 rivers} with Spring~1 slightly stiffer ($+a$) and slightly softer ($-a$), repeat for all 6 knobs, and nudge the springs and dampers in whichever direction lowered the 12-fish average penalty! After just \textbf{16 updates}, the fish evolves a stiff head/waist and a soft, whippy tail.
+  \item[\textbf{\textcircled{\small 7}}] \textbf{The honesty check (Sec.~10):} Finally, we test the learned body in 64 brand-new rhythmic wakes versus 64 ``scrambled'' wakes to verify how much of the gain truly came from riding the vortex rhythm.
+\end{enumerate}
+\end{ideabox}
+
+\subsection*{Zooming Into Station \textcircled{\small 4}: Signal Flow Inside Section~5 (Fish Body Mechanics)}
+
+Now Figure~\ref{fig:sec5_block_diagram} zooms inside \textbf{Station~\textcircled{\small 4} (Section~5, Eqs.~38--48)}, explicitly showing the wires going out to \textbf{Station~\textcircled{\small 3} (Section~6 Water Drag)} and coming in from \textbf{Station~\textcircled{\small 6} (Section~7 Slow Learner)}.
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    >=Latex,
+    stateblk/.style={draw=codeHdr, line width=1.1pt, rounded corners=3pt, fill=codeBg, align=center, inner sep=5pt},
+    kinblk/.style={draw=ideaHdr, line width=0.95pt, rounded corners=3pt, fill=ideaBg, align=center, inner sep=4.5pt},
+    actblk/.style={draw=tealHdr, line width=0.95pt, rounded corners=3pt, fill=tealBg, align=center, inner sep=4.5pt},
+    extblk/.style={draw=calcHdr, line width=0.95pt, rounded corners=3pt, fill=calcBg, align=center, inner sep=4pt},
+    solblk/.style={draw=eqHdr, line width=1.2pt, rounded corners=3pt, fill=eqBg, align=center, inner sep=5pt},
+    sig/.style={->, line width=0.9pt, color=codeHdr},
+    kinsig/.style={->, line width=0.9pt, color=ideaHdr},
+    actsig/.style={->, line width=0.9pt, color=tealHdr},
+    extsig/.style={->, line width=0.9pt, color=calcHdr!90!black},
+    lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.2pt}
+  ]
+
+    % --- Column 0: Current State (x = 0) ---
+    \node[stateblk, minimum width=2.55cm, minimum height=2.35cm] (state) at (0, 0.35) {
+      \textbf{Current State}\\[2pt]
+      $\mathbf{q} \in \mathbb{R}^{6}$ \textit{(pose)}\\
+      $\mathbf{v} \in \mathbb{R}^{6}$ \textit{(speeds)}\\[2pt]
+      {\scriptsize $(x,y,\psi,\beta_1,\beta_2,\beta_3)^\top$}
+    };
+
+    % --- Upper Track: Kinematics & Inertia (x = 4.15, 9.00, 14.25) ---
+    \node[kinblk, minimum width=2.95cm, minimum height=1.85cm] (fk) at (4.15, 2.45) {
+      \textbf{1. Spine Kinematics}\\
+      {\scriptsize \textbf{(Paper Eqs.~38--40)}}\\[2pt]
+      $\phi_i = \psi + \sum_{j<i}\beta_j$\\
+      $\mathbf{t}_i,\; \mathbf{r}_i(\mathbf{q})$
+    };
+
+    \node[kinblk, minimum width=2.95cm, minimum height=1.85cm] (jac) at (9.00, 2.45) {
+      \textbf{2. Link Jacobians}\\
+      {\scriptsize \textbf{(Chain Rule)}}\\[2pt]
+      $\mathbf{J}_i = \partial\mathbf{r}_i/\partial\mathbf{q}$\\
+      $\mathbf{h}_i = \nabla_{\mathbf{q}}\phi_i$
+    };
+
+    \node[kinblk, minimum width=3.45cm, minimum height=1.55cm] (mass) at (14.25, 3.35) {
+      \textbf{3a. Mass Matrix $\mathbf{M}(\mathbf{q})$}\\
+      {\scriptsize \textbf{(Paper Eqs.~41--42)}}\\[1pt]
+      $\sum_i (m_i\mathbf{J}_i^\top\mathbf{J}_i + I_i\mathbf{h}_i\mathbf{h}_i^\top)$
+    };
+
+    \node[kinblk, minimum width=3.45cm, minimum height=1.55cm] (cor) at (14.25, 1.30) {
+      \textbf{3b. Coriolis Bias $\mathbf{H}(\mathbf{q},\mathbf{v})$}\\
+      {\scriptsize \textbf{(Paper Eq.~47)}}\\[1pt]
+      $H_i = \sum_{j,k}\Gamma_{ijk}(\partial_{\mathbf{q}}\mathbf{M})v_j v_k$
+    };
+
+    % --- Lower Track: Hinge Selector, Springs/Dampers & Motors (y = -1.75) ---
+    \node[actblk, minimum width=2.95cm, minimum height=1.75cm] (sel) at (4.15, -1.75) {
+      \textbf{4. Hinge Selector $\mathbf{S}$}\\
+      {\scriptsize $\mathbf{S}=[\mathbf{0}_{3\times 3}\;\mathbf{I}_3]$}\\[2pt]
+      $\bm{\beta} = \mathbf{S}\mathbf{q} \in \mathbb{R}^3$\\
+      $\dot{\bm{\beta}} = \mathbf{S}\mathbf{v} \in \mathbb{R}^3$
+    };
+
+    \node[actblk, minimum width=2.95cm, minimum height=1.75cm] (pass) at (9.00, -1.75) {
+      \textbf{5. Springs \& Dampers}\\
+      {\scriptsize \textbf{(Paper Eq.~43)}}\\[2pt]
+      $\bm{\tau}_{\mathrm{pass}} = -\mathbf{K}\bm{\beta} - \mathbf{C}\dot{\bm{\beta}}$\\
+      {\scriptsize (restoring + viscous)}
+    };
+
+    \node[actblk, minimum width=3.45cm, minimum height=1.75cm] (lift) at (14.25, -1.75) {
+      \textbf{6. Torque Sum \& $\mathbf{S}^\top$ Lift}\\
+      {\scriptsize \textbf{(Paper Eqs.~43, 46)}}\\[2pt]
+      $\mathbf{Q}_{\mathrm{int}} = \mathbf{S}^\top(\bm{\tau} + \bm{\tau}_{\mathrm{pass}})$\\
+      {\scriptsize ($0$ on $x,y,\psi$; torques on $\bm{\beta}$)}
+    };
+
+    % --- External / Parameter Inputs (Morphology, Controller, Water) ---
+    \node[extblk, minimum width=3.15cm] (morph) at (9.00, -3.70) {
+      \textbf{Frozen Morphology $\bm{\theta}_m$}\\
+      {\scriptsize \textbf{(Eq.~48; tuned by Sec.~7)}}
+    };
+
+    \node[extblk, minimum width=3.05cm] (ctrl) at (14.25, -3.70) {
+      \textbf{Fixed Motor Policy}\\
+      {\scriptsize $\bm{\tau} \in \mathbb{R}^3$ \textbf{(Sec.~9, Eq.~92)}}
+    };
+
+    \node[extblk, minimum width=3.45cm] (water) at (20.20, 3.35) {
+      \textbf{To/From Sec.~6 Water}\\
+      {\scriptsize $\mathbf{Q}_f(\mathbf{r}_i,\mathbf{J}_i\mathbf{v},\gamma) \in \mathbb{R}^6$}
+    };
+
+    % --- Column 4: Dynamics Solver & Time Integrator (x = 20.20) ---
+    \node[solblk, minimum width=3.45cm, minimum height=2.10cm] (eom) at (20.20, 0.90) {
+      \textbf{7. Euler--Lagrange Solve}\\
+      {\scriptsize \textbf{(Paper Eq.~46)}}\\[2pt]
+      $\mathbf{M}(\mathbf{q})\dot{\mathbf{v}} = \mathbf{Q}_{\mathrm{int}} + \mathbf{Q}_f - \mathbf{H}$\\[2pt]
+      {\scriptsize solves $6\times 6$ system for $\dot{\mathbf{v}}$}
+    };
+
+    \node[solblk, minimum width=3.45cm, minimum height=1.55cm] (integ) at (20.20, -1.75) {
+      \textbf{8. Time Integrator}\\
+      {\scriptsize \textbf{(Eq.~45 / Eqs.~96--98)}}\\[1pt]
+      $\dot{\mathbf{q}}=\mathbf{v},\;\; (\mathbf{q},\mathbf{v}) \xrightarrow{\Delta t} (\mathbf{q}^+,\mathbf{v}^+)$
+    };
+
+    % --- Signal Connections & Clean Open-Corridor Wire Labels ---
+    \draw[kinsig] (state.north) |- node[lbl, pos=0.74, above=1.5pt] {$\mathbf{q} \in \mathbb{R}^6,\; l_i$} (fk.west);
+    \draw[actsig] ([xshift=4mm]state.south) |- node[lbl, pos=0.74, below=1.5pt] {$\mathbf{q},\,\mathbf{v} \in \mathbb{R}^6$} (sel.west);
+
+    % Dedicated central velocity corridor at y = -0.25
+    \coordinate (vbus_start) at (1.85, -0.25);
+    \coordinate (vbus_cor)   at (11.85, -0.25);
+    \coordinate (vbus_int)   at (16.35, -0.25);
+    \draw[line width=0.9pt, color=codeHdr] ([yshift=-6mm]state.east) -- (vbus_start) -- node[lbl, pos=0.38, above=1.5pt] {velocity bus $\mathbf{v} \in \mathbb{R}^6$} (vbus_int);
+    \draw[sig] (vbus_cor) |- ([yshift=-3.5mm]cor.west);
+    \draw[sig] (vbus_int) |- ([yshift=4.0mm]integ.west);
+
+    % Upper track wires + FULL connection to Section 6 Water Box
+    \draw[kinsig] (fk.east) -- node[lbl, above=1.5pt] {$\phi_i,\mathbf{t}_i,\mathbf{r}_i$} (jac.west);
+    \draw[extsig, dashed] (fk.north) -- ++(0, 1.00) -| node[lbl, pos=0.28, above=1.5pt] {sends $\mathbf{r}_i, \mathbf{t}_i$ (Block~1), $\mathbf{J}_i$ (Block~2) \& $\mathbf{v}$ into \textbf{Section~6}} (water.north);
+    \draw[extsig, dashed] (jac.north) -- ++(0, 1.00);
+    \draw[kinsig] (jac.east) -- ++(0.45,0) |- node[lbl, pos=0.74, above=1.5pt] {$\mathbf{J}_i,\mathbf{h}_i$} (mass.west);
+    \draw[kinsig] (jac.east) -- ++(0.45,0) |- node[lbl, pos=0.74, above=1.5pt] {$\partial_{\mathbf{q}}\mathbf{M}$} ([yshift=2mm]cor.west);
+    \draw[kinsig] (mass.east) -- ++(0.55,0) |- node[lbl, pos=0.74, above=1.5pt] {$\mathbf{M}\,(6{\times}6)$} ([yshift=6.5mm]eom.west);
+    \draw[kinsig] ([yshift=-2mm]cor.east) -- node[lbl, above=1.5pt] {$\mathbf{H}\,(6{\times}1)$} ([yshift=2.0mm]eom.west);
+
+    % Lower track wires
+    \draw[actsig] (sel.east) -- node[lbl, above=1.5pt] {$\bm{\beta},\dot{\bm{\beta}} \in \mathbb{R}^3$} (pass.west);
+    \draw[extsig] (morph.north) -- node[lbl, right=2pt] {$\mathbf{K},\mathbf{C}$} (pass.south);
+    \draw[actsig] (pass.east) -- node[lbl, above=1.5pt] {$\bm{\tau}_{\mathrm{pass}} \in \mathbb{R}^3$} (lift.west);
+    \draw[extsig] (ctrl.north) -- node[lbl, right=2pt] {$\bm{\tau}$} (lift.south);
+    \draw[actsig] ([yshift=3.5mm]lift.east) -- (16.80, -1.40) |- node[lbl, pos=0.75, below=1.5pt] {$\mathbf{Q}_{\mathrm{int}}\,(6{\times}1)$} ([yshift=-6.0mm]eom.west);
+
+    % Water & EOM -> Integrator -> Bottom Feedback Bus + Outgoing tap to Section 7
+    \draw[extsig] (water.south) -- node[lbl, right=2pt] {$\mathbf{Q}_f\,(6{\times}1)$} (eom.north);
+    \draw[sig] (eom.south) -- node[lbl, right=2pt] {accel.\ $\dot{\mathbf{v}} \in \mathbb{R}^6$} (integ.north);
+    \draw[sig, line width=1.1pt] (integ.south) -- (20.20, -4.85) -| node[lbl, pos=0.25, above=1.5pt] {next-step state feedback $(\mathbf{q}^+,\mathbf{v}^+) \to (\mathbf{q},\mathbf{v})$ (also logged by \textbf{Section~7} scoreboard)} ([xshift=-4mm]state.south);
+
+  \end{tikzpicture}%
+  }
+  \caption{\textbf{Zoomed-In Signal Flow of Section~5 (Fish Body Mechanics, Paper Eqs.~38--48).} Notice the two handshakes with the rest of the pipeline: Blocks~1--2 send $(\mathbf{r}_i,\mathbf{t}_i,\mathbf{J}_i,\mathbf{v})$ up to \textbf{Section~6} to compute water push $\mathbf{Q}_f$, while the trajectory $(\mathbf{q},\mathbf{v},\bm{\tau})$ is scored by \textbf{Section~7} to update $\bm{\theta}_m$ between swims.}
+  \label{fig:sec5_block_diagram}
+\end{figure}
+
+\begin{table}[!htb]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.22}
+  \caption{\textbf{What Each Block Gets and What It Calculates in Section~5} (for the 4-link fish, $n=4 \implies 6$ coordinates and $3$ hinges).}
+  \vspace{3pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+    \toprule
+    Block \& Paper Eqs. & Inputs (What It Gets) & Calculation Inside Block & Outputs (What We Get) \\
+    \midrule
+    1. Spine Kinematics \newline {\normalfont\scriptsize (Eqs.~38--40)} & Pose $\mathbf{q} \in \mathbb{R}^6$, link lengths $l_1..l_4$ & Sums angles head-to-tail; places link midpoints along unit vectors $\mathbf{t}_i$ & Link angles $\phi_i$, axes $\mathbf{t}_i \in \mathbb{R}^2$, centres $\mathbf{r}_i \in \mathbb{R}^2$ ($i=1..4$) \\
+    2. Link Jacobians \newline {\normalfont\scriptsize (Chain Rule)} & Pose $\mathbf{q}$, link angles $\phi_i$ & Differentiates $\mathbf{r}_i(\mathbf{q})$ and $\phi_i(\mathbf{q})$ with respect to all 6 coordinates & $\mathbf{J}_i \in \mathbb{R}^{2\times 6}$ ($\dot{\mathbf{r}}_i = \mathbf{J}_i\mathbf{v}$) and $\mathbf{h}_i \in \mathbb{R}^6$ ($\dot{\phi}_i = \mathbf{h}_i^\top\mathbf{v}$) \\
+    3a. Mass Matrix \newline {\normalfont\scriptsize (Eqs.~41--42)} & $\mathbf{J}_i, \mathbf{h}_i$, masses $m_i$, inertias $I_i$ & Sums translational ($m_i\mathbf{J}_i^\top\mathbf{J}_i$) + rotational ($I_i\mathbf{h}_i\mathbf{h}_i^\top$) inertia & Symmetric mass matrix $\mathbf{M}(\mathbf{q}) \in \mathbb{R}^{6\times 6}$ \\
+    3b. Coriolis Bias \newline {\normalfont\scriptsize (Eq.~47)} & Derivatives $\partial_{q_k}\mathbf{M}(\mathbf{q})$, velocity $\mathbf{v} \in \mathbb{R}^6$ & Evaluates Christoffel symbols $\Gamma_{ijk}$ and quadratic products $v_j v_k$ & Centrifugal/Coriolis bias $\mathbf{H}(\mathbf{q},\mathbf{v}) \in \mathbb{R}^6$ \\
+    4. Hinge Selector \newline {\normalfont\scriptsize ($\mathbf{S}=[\mathbf{0}\;\mathbf{I}_3]$)} & Full state $\mathbf{q} \in \mathbb{R}^6$, $\mathbf{v} \in \mathbb{R}^6$ & Drops $(x,y,\psi)$ and keeps only the 3 internal hinge coordinates & Hinge angles $\bm{\beta} \in \mathbb{R}^3$ and angular speeds $\dot{\bm{\beta}} \in \mathbb{R}^3$ \\
+    5. Springs \& Dampers \newline {\normalfont\scriptsize (Eqs.~43, 48)} & $\bm{\beta}, \dot{\bm{\beta}} \in \mathbb{R}^3$ + frozen $\bm{\theta} \mapsto \mathbf{K},\mathbf{C} \in \mathbb{R}^{3\times 3}$ & Multiplies bend by stiffness ($-\mathbf{K}\bm{\beta}$) and bend rate by damping ($-\mathbf{C}\dot{\bm{\beta}}$) & Passive hinge restoring torque $\bm{\tau}_{\mathrm{pass}} \in \mathbb{R}^3$ \\
+    6. Torque Lift $\mathbf{S}^\top$ \newline {\normalfont\scriptsize (Eqs.~43, 46)} & Active motor $\bm{\tau} \in \mathbb{R}^3$ + passive $\bm{\tau}_{\mathrm{pass}} \in \mathbb{R}^3$ & Adds motor + spring + damper torques and pads zeros on $(x,y,\psi)$ & Internal generalized force $\mathbf{Q}_{\mathrm{int}} \in \mathbb{R}^6$ \\
+    7--8. EOM \& Step \newline {\normalfont\scriptsize (Eqs.~45--46)} & $\mathbf{M}$, $\mathbf{H}$, $\mathbf{Q}_{\mathrm{int}}$, and water push $\mathbf{Q}_f \in \mathbb{R}^6$ & Solves $\mathbf{M}\dot{\mathbf{v}} = \mathbf{Q}_{\mathrm{int}} + \mathbf{Q}_f - \mathbf{H}$ for $\dot{\mathbf{v}}$, then integrates $\dot{\mathbf{q}}=\mathbf{v},\,\dot{\mathbf{v}}$ over $\Delta t$ & Next-step state $(\mathbf{q}^+, \mathbf{v}^+) \in \mathbb{R}^6 \times \mathbb{R}^6$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Planar Link Positions, Angles, and Mass Matrix (Paper Eqs.~38--42)}
+
+\begin{keyeqbox}{Main Equations --- Forward Spine Kinematics \& Mass Matrix $\mathbf{M}(\mathbf{q})$ (Paper Eqs.~38--40, 42)}
+\begin{align}
+  \phi_i &\;=\; \psi + \sum_{j < i} \beta_j, \qquad
+  \mathbf{t}_i \;=\; (\cos\phi_i,\; \sin\phi_i)^\top, \peq{39} \\
+  \mathbf{r}_i &\;=\; (x, y)^\top + \sum_{j < i} l_j \mathbf{t}_j + \frac{1}{2}l_i \mathbf{t}_i, \peq{40} \\
+  \mathbf{M}(\mathbf{q}) &\;=\; \sum_{i=1}^n \left( m_i \mathbf{J}_i^\top \mathbf{J}_i + I_i \mathbf{h}_i \mathbf{h}_i^\top \right). \peq{42}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Input Pose $\mathbf{q} = (x, y, \psi, \beta_1, \dots, \beta_{n-1})^\top$:} $(x,y)$ is nose position ($+x$ points downstream, so $\psi = 0$ faces straight upstream), $\psi$ is head angle, and $\beta_j$ are hinge bends ($0$ = straight).
+  \item \textbf{Link Angle $\phi_i$ \& Arrow $\mathbf{t}_i$ (Eqs.~38--39):} Add up all hinge bends ahead of link~$i$ to get its compass angle $\phi_i$ and length-1 direction vector $\mathbf{t}_i$.
+  \item \textbf{Link Midpoint $\mathbf{r}_i$ (Eq.~40):} Walk from the nose $(x,y)$ along all earlier links $l_j\mathbf{t}_j$, plus half of link~$i$.
+  \item \textbf{Mass Matrix $\mathbf{M}(\mathbf{q})$ (Eq.~42):} Uses conversion tables $\mathbf{J}_i = \partial\mathbf{r}_i/\partial\mathbf{q}$ and $\mathbf{h}_i = \nabla_{\mathbf{q}}\phi_i$ to pack every link's mass $m_i$ and spin inertia $I_i$ into one $6\times 6$ inertia matrix (which changes as the fish curls!).
+\end{itemize}}
+
+\begin{calcbox}{Tracing Link~2's Centre by Hand Using Paper Eqs.~(38)--(40)}
+For the 4-link fish ($l_i = 0.075\,\text{m}$), place the nose at $(0, 0)$ facing upstream ($\psi = 0$), and bend Hinge~1 by $\beta_1 = +30^\circ$:
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Link~1 (Head):} $\phi_1 = 0^\circ$, $\mathbf{t}_1 = (1, 0)^\top$, midpoint $\mathbf{r}_1 = (0,0)^\top + 0.0375(1,0)^\top = \mathbf{(0.0375,\; 0.0000)^\top\,\text{m}}$.
+  \item \textbf{Link~2 (Mid-Front):} $\phi_2 = 0^\circ + 30^\circ = 30^\circ$, $\mathbf{t}_2 = (\cos 30^\circ, \sin 30^\circ)^\top = (0.8660, 0.5000)^\top$, midpoint:
+  \[
+    \mathbf{r}_2 = \begin{bmatrix}0\\0\end{bmatrix} + 0.075\begin{bmatrix}1\\0\end{bmatrix} + 0.0375\begin{bmatrix}0.8660\\0.5000\end{bmatrix}
+    = \mathbf{\begin{bmatrix} 0.1075\,\text{m} \\ 0.0188\,\text{m} \end{bmatrix}}.
+  \]
+\end{itemize}
+\end{calcbox}
+
+\begin{derivbox}{Angle Summation \& Kinetic Energy Quadratic Form $\mathcal{T}$ (Paper Eqs.~38, 41)}
+Separating Eq.~(38) and writing out the total translational plus rotational kinetic energy $\mathcal{T}$ across all $n$ links (using $\dot{\mathbf{r}}_i = \mathbf{J}_i\mathbf{v}$ and $\dot{\phi}_i = \mathbf{h}_i^\top\mathbf{v}$):
+\begin{align}
+  \phi_i &\;=\; \psi + \sum_{j < i} \beta_j, \peq{38} \\
+  \mathcal{T} &\;=\; \frac{1}{2}\sum_{i=1}^n \left[ m_i \dot{\mathbf{r}}_i^\top \dot{\mathbf{r}}_i + I_i \dot{\phi}_i^2 \right]
+  \;=\; \frac{1}{2}\mathbf{v}^\top \!\left[\sum_{i=1}^n \left(m_i\mathbf{J}_i^\top\mathbf{J}_i + I_i\mathbf{h}_i\mathbf{h}_i^\top\right)\right]\!\mathbf{v}
+  \;=\; \frac{1}{2}\mathbf{v}^\top \mathbf{M}(\mathbf{q})\,\mathbf{v}, \peq{41}
+\end{align}
+which proves why $\mathbf{M}(\mathbf{q})$ takes the symmetric positive-definite form in Eq.~(42).
+\end{derivbox}
+
+\subsection{Springs, Dampers, and Master Equations of Motion (Paper Eqs.~43--48)}
+
+\begin{keyeqbox}{Main Equations --- Passive Hinge Torques, Master Equations of Motion \& Design Knobs (Paper Eqs.~43, 45--46, 48)}
+\begin{align}
+  -\nabla_{\mathbf{q}} V_s &\;=\; -\mathbf{S}^\top \mathbf{K}\bm{\beta},
+  \qquad
+  -\nabla_{\mathbf{v}} \mathcal{R}_d \;=\; -\mathbf{S}^\top \mathbf{C}\dot{\bm{\beta}}, \peq{43} \\
+  \dot{\mathbf{q}} &\;=\; \mathbf{v}, \peq{45} \\
+  \underbrace{\mathbf{M}(\mathbf{q})\,\dot{\mathbf{v}}}_{\substack{\text{mass }\times\\\text{acceleration}}}
+  \;+\; \underbrace{\mathbf{H}(\mathbf{q}, \mathbf{v})}_{\substack{\text{Coriolis /}\\\text{centrifugal bias}}}
+  &\;=\; \underbrace{\mathbf{S}^\top\big(\bm{\tau} - \mathbf{K}\mathbf{S}\mathbf{q} - \mathbf{C}\mathbf{S}\mathbf{v}\big)}_{\substack{\text{net internal hinge torques } \mathbf{Q}_{\mathrm{int}}\\\text{(motor } - \text{ spring } - \text{ damper)}}}
+  \;+\; \underbrace{\mathbf{Q}_f}_{\substack{\text{external water}\\\text{push (Sec.~6)}}}, \peq{46} \\
+  \bm{\theta} &\;=\; (k_1, \dots, k_{n-1},\; c_1, \dots, c_{n-1})^\top. \peq{48}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Picker Matrix $\mathbf{S} = [\mathbf{0}_{3\times 3}\;\mathbf{I}_3]$:} Grabs just the 3 hinge bends $\bm{\beta} = \mathbf{S}\mathbf{q}$ and bend speeds $\dot{\bm{\beta}} = \mathbf{S}\mathbf{v}$.
+  \item \textbf{Springs $\mathbf{K} = \mathrm{diag}(k_i)$ \& Dampers $\mathbf{C} = \mathrm{diag}(c_i)$ (Eq.~43):} Pull bent hinges back toward straight ($-k_i\beta_i$) and resist rapid bending ($-c_i\dot{\beta}_i$).
+  \item \textbf{Why $\mathbf{S}^\top$ pads three zeros on $(x,y,\psi)$:} Wiggling your own spine in empty outer space cannot move your centre of mass! Internal motors and springs have \textbf{zero} entry on $(x,y,\psi)$---only the water push $\mathbf{Q}_f$ moves the fish through space.
+  \item \textbf{Master Equation (46):} Simply $\text{Mass}\times\text{Acceleration} + \text{Swing-Around Bias} = \text{Internal Hinge Torques} + \text{Water Push}$.
+\end{itemize}}
+
+\begin{calcbox}{Computing Net Internal Force $\mathbf{Q}_{\mathrm{int}}$ by Hand Using Paper Eqs.~(43) \& (46)}
+Take initial fish springs $k_1 = 0.065\,\text{N}\cdot\text{m/rad}$ and dampers $c_1 = 0.010\,\text{N}\cdot\text{m}\cdot\text{s/rad}$. Suppose Hinge~1 is bent at $\beta_1 = +0.20\,\text{rad}$, bending faster at $\dot{\beta}_1 = +1.5\,\text{rad/s}$, while Motor~1 applies $\tau_1 = +0.030\,\text{N}\cdot\text{m}$ (with Hinges 2 and 3 temporarily at rest, $\beta_2=\beta_3=0, \tau_2=\tau_3=0$):
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Spring pull + Damper drag on Hinge~1:} $-k_1\beta_1 - c_1\dot{\beta}_1 = -0.065(0.20) - 0.010(1.5) = -0.013 - 0.015 = \mathbf{-0.028\,\text{N}\cdot\text{m}}$.
+  \item \textbf{Net Hinge~1 torque:} $\tau_1 - k_1\beta_1 - c_1\dot{\beta}_1 = +0.030 - 0.028 = \mathbf{+0.002\,\text{N}\cdot\text{m}}$.
+  \item \textbf{Lifted 6D vector $\mathbf{Q}_{\mathrm{int}} = \mathbf{S}^\top(\bm{\tau}-\mathbf{K}\bm{\beta}-\mathbf{C}\dot{\bm{\beta}})$:} $\mathbf{(0,\; 0,\; 0,\; +0.002,\; 0,\; 0)^\top}$ (zero direct push on $x, y, \psi$!).
+\end{itemize}
+\end{calcbox}
+
+\begin{derivbox}{Euler--Lagrange Energy Recipe \& Christoffel Coriolis Symbols (Paper Eqs.~44, 47)}
+Storing elastic spring energy $V_s = \frac{1}{2}\bm{\beta}^\top\mathbf{K}\bm{\beta}$ and Rayleigh damper dissipation $\mathcal{R}_d = \frac{1}{2}\dot{\bm{\beta}}^\top\mathbf{C}\dot{\bm{\beta}}$, the Euler--Lagrange equation is:
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t}\nabla_{\mathbf{v}}\mathcal{T} - \nabla_{\mathbf{q}}\mathcal{T} + \nabla_{\mathbf{q}} V_s \;=\; \mathbf{S}^\top\bm{\tau} - \nabla_{\mathbf{v}}\mathcal{R}_d + \mathbf{Q}_f. \peq{44}
+\end{equation}
+Because $\nabla_{\mathbf{v}}\mathcal{T} = \mathbf{M}(\mathbf{q})\mathbf{v}$, differentiating $\mathbf{M}(\mathbf{q})\mathbf{v}$ in time by the product rule generates $\mathbf{M}\dot{\mathbf{v}}$ plus velocity-squared terms $\dot{\mathbf{M}}\mathbf{v} - \nabla_{\mathbf{q}}(\frac{1}{2}\mathbf{v}^\top\mathbf{M}\mathbf{v}) \equiv \mathbf{H}(\mathbf{q},\mathbf{v})$, where $H_i = \sum_{j,k}\Gamma_{ijk}v_j v_k$ uses the \textbf{Christoffel symbols}:
+\begin{equation}
+  \Gamma_{ijk} \;=\; \frac{1}{2}\left( \partial_{q_k} M_{ij} + \partial_{q_j} M_{ik} - \partial_{q_i} M_{jk} \right). \peq{47}
+\end{equation}
+\end{derivbox}
+
+% =========================================================================
+% SECTION 6: HYDRODYNAMICS AND WAKE MODEL (EQS. 49–68)
+% =========================================================================
+\section{How the Swirling River Pushes the Fish (Paper Eqs.~49--68)}
+
+Section~5 left \textbf{one blank input slot}: the generalized water push $\mathbf{Q}_f \in \mathbb{R}^6$ in Eq.~(46). Section~6 fills that slot! Figure~\ref{fig:sec6_flow} shows the exact 5-step signal flow used in \texttt{scripts/fish\_fpk\_simulation.py} to turn random vortex timing into $\mathbf{Q}_f$ and package the whole fish-and-river system into one joint SDE.
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    font=\sffamily\footnotesize, >=Latex,
+    bwake/.style={draw=ideaHdr, line width=0.95pt, rounded corners=3pt, fill=ideaBg, align=center, inner sep=4.5pt},
+    bdrag/.style={draw=tealHdr, line width=0.95pt, rounded corners=3pt, fill=tealBg, align=center, inner sep=4.5pt},
+    bfrom5/.style={draw=calcHdr, line width=0.95pt, rounded corners=3pt, fill=calcBg, align=center, inner sep=4pt},
+    bsde/.style={draw=eqHdr, line width=1.15pt, rounded corners=3pt, fill=eqBg, align=center, inner sep=5pt},
+    arr/.style={->, line width=0.95pt, color=codeHdr},
+    lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.2pt}
+  ]
+    \node[bwake, minimum width=3.1cm, minimum height=1.65cm] (phase) at (0, 0) {
+      \textbf{1. Noisy Wake Phase}\\
+      {\scriptsize \textbf{(Paper Eq.~63)}}\\
+      $\mathrm{d}\gamma = \Omega_s\mathrm{d}t + \sqrt{2D_\gamma}\mathrm{d}W_\gamma$
+    };
+    \node[bwake, minimum width=3.4cm, minimum height=1.65cm] (uwater) at (4.55, 0) {
+      \textbf{2. Water Velocity $\mathbf{u}_w$}\\
+      {\scriptsize \textbf{(Paper Eqs.~64--65)}}\\
+      Stream speed $U_0$ +\\
+      sideways vortex gusts
+    };
+    \node[bdrag, minimum width=3.55cm, minimum height=1.65cm] (fdrag) at (9.45, 0) {
+      \textbf{3. Link Paddle Drag $\mathbf{F}_i$}\\
+      {\scriptsize \textbf{(Paper Eq.~66)}}\\
+      $\mathbf{w}_i = \mathbf{u}_w(\mathbf{r}_i) - \mathbf{J}_i\mathbf{v}$\\
+      $\mathbf{F}_i \propto |w_t|w_t\mathbf{t}_i + |w_n|w_n\mathbf{n}_i$
+    };
+    \node[bdrag, minimum width=3.2cm, minimum height=1.65cm] (qf) at (14.25, 0) {
+      \textbf{4. Virtual-Work Lift}\\
+      {\scriptsize \textbf{(Paper Eq.~55)}}\\
+      $\mathbf{Q}_f = \sum_i \mathbf{J}_i^\top \mathbf{F}_i \in \mathbb{R}^6$
+    };
+    \node[bsde, minimum width=3.65cm, minimum height=1.85cm] (sde) at (19.45, 0) {
+      \textbf{5. Joint Fish--Water SDE}\\
+      {\scriptsize \textbf{(Paper Eqs.~67--68)}}\\
+      Plugs $\mathbf{Q}_f$ into \textbf{Sec.~5 Eq.~46}\\
+      State $\mathbf{z}=(\mathbf{q},\mathbf{v},\gamma) \to$ \textbf{Sec.~7}
+    };
+
+    % Handshake from Section 5
+    \node[bfrom5, minimum width=5.6cm] (sec5in) at (9.45, 2.15) {
+      \textbf{From Section~5 Body Blocks 1--2:} link poses $\mathbf{r}_i, \mathbf{t}_i$, Jacobians $\mathbf{J}_i$, and speed $\mathbf{v}$
+    };
+
+    \draw[arr] (phase.east) -- node[lbl, above=1.5pt] {$\gamma(t)$} (uwater.west);
+    \draw[arr] (uwater.east) -- node[lbl, above=1.5pt] {$\mathbf{u}_w(\mathbf{r}_i)$} (fdrag.west);
+    \draw[arr] (fdrag.east) -- node[lbl, above=1.5pt] {$\mathbf{F}_i$ (N)} (qf.west);
+    \draw[arr] (qf.east) -- node[lbl, above=1.5pt] {$\mathbf{Q}_f\,(6{\times}1)$} (sde.west);
+
+    \draw[arr, color=calcHdr!90!black] ([xshift=-1.8cm]sec5in.south) |- ([yshift=4mm]uwater.east);
+    \draw[arr, color=calcHdr!90!black] (sec5in.south) -- (fdrag.north);
+    \draw[arr, color=calcHdr!90!black] ([xshift=2.1cm]sec5in.south) -| (qf.north);
+  \end{tikzpicture}%
+  }
+  \caption{\textbf{Signal Flow of Section~6 (How Water Velocity Becomes Generalized Push $\mathbf{Q}_f$ and Forms the Joint SDE).} Notice the direct bridge from \textbf{Section~5} (amber top bar) into \textbf{Section~7} (rightmost output).}
+  \label{fig:sec6_flow}
+\end{figure}
+
+\subsection{Fast Travelling-Wave Vortex Wake, Quadratic Drag, and Joint SDE (Paper Eqs.~55, 63--68)}
+
+Running a 3D fluid supercomputer grid inside a learning loop would take weeks. Instead, the fish benchmark models the river behind a boulder using a \textbf{noisy travelling vortex wave} plus \textbf{paddle drag} on each link:
+
+\begin{keyeqbox}{Main Equations Used in the Fish Simulation --- Wake, Drag, $\mathbf{Q}_f$ \& Joint SDE (Paper Eqs.~55, 63--68)}
+\begin{align}
+  \mathrm{d}\gamma &\;=\; \Omega_s\,\mathrm{d}t + \sqrt{2 D_\gamma}\,\mathrm{d}W_\gamma, \peq{63} \\
+  u_{w,x}(x,y,\gamma) &\;=\; U_0 + A_w f'(y)\cos(\kappa x - \gamma), \qquad
+  u_{w,y}(x,y,\gamma) \;=\; A_w \kappa f(y)\sin(\kappa x - \gamma), \peq{65} \\
+  \mathbf{F}_i &\;=\; \frac{1}{2}\rho\Big( C_{t,i} A_{t,i}\,|w_{t,i}|\,w_{t,i}\,\mathbf{t}_i \;+\; C_{n,i} A_{n,i}\,|w_{n,i}|\,w_{n,i}\,\mathbf{n}_i \Big), \peq{66} \\
+  \mathbf{Q}_f &\;=\; \sum_{i=1}^n \left(\mathbf{J}_i^\top \mathbf{F}_i + \mathbf{h}_i T_i\right), \peq{55} \\
+  \mathrm{d}\mathbf{q} &\;=\; \mathbf{v}\,\mathrm{d}t, \qquad
+  \mathrm{d}\mathbf{v} \;=\; \mathbf{M}^{-1}\big[\mathbf{S}^\top(\bm{\tau} - \mathbf{K}\mathbf{S}\mathbf{q} - \mathbf{C}\mathbf{S}\mathbf{v}) + \mathbf{Q}_f - \mathbf{H}\big]\mathrm{d}t \;+\; \mathbf{M}^{-1}\mathbf{G}_F\,\mathrm{d}\mathbf{W}_F. \peq{68}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{1. Vortex Metronome $\gamma(t)$ (Eq.~63):} Ticks forward at average vortex-shedding speed $\Omega_s = 2\pi f_s$ ($1.3\,\text{Hz}$), while $D_\gamma$ adds random timing jitter ($D_\gamma = 0$ is a perfect clock; large $D_\gamma$ scrambles vortex arrival times).
+  \item \textbf{2. Swirling Water Speed $(u_{w,x}, u_{w,y})$ (Eqs.~64--65):} Mean downstream current $U_0 = 0.08\,\text{m/s}$ plus alternating left/right vortex gusts ($0.22\,\text{m/s}$) concentrated inside wake width $f(y) = e^{-y^2/(2w^2)}$.
+  \item \textbf{3. Paddle Drag $\mathbf{F}_i$ (Eq.~66):} Compute water speed \textit{relative} to moving link~$i$: $\mathbf{w}_i = \mathbf{u}_w(\mathbf{r}_i) - \mathbf{J}_i\mathbf{v}$. Split into lengthwise slip $w_{t,i} = \mathbf{t}_i^\top\mathbf{w}_i$ (low skin drag $C_t A_t$) and broadside slap $w_{n,i} = \mathbf{n}_i^\top\mathbf{w}_i$ ($5.3\times$ stronger paddle drag $C_n A_n$!).
+  \item \textbf{4. Generalized Push $\mathbf{Q}_f$ \& Joint SDE (Eqs.~55, 67--68):} Multiplying each link's force $\mathbf{F}_i$ by $\mathbf{J}_i^\top$ converts Newtons into the 6-number push $\mathbf{Q}_f$ needed by Section~5's Eq.~(46), completing the Markov state $\mathbf{z} = (\mathbf{q}, \mathbf{v}, \gamma)$!
+\end{itemize}}
+
+\begin{calcbox}{Computing Quadratic Fluid Drag in Newtons Using Paper Eqs.~(64)--(66)}
+Use the Section~IX fish numbers: $\rho = 1000\,\text{kg/m}^3$, lengthwise drag area $C_t A_t = 0.0015\,\text{m}^2$, broadside paddle area $C_n A_n = 0.0080\,\text{m}^2$. Suppose Link~1 sits still ($\mathbf{v}=\mathbf{0}$) at $(x, y) = (0.07\,\text{m}, 0\,\text{m})$ facing upstream ($\phi_1 = 0 \implies \mathbf{t}_1=(1,0)^\top, \mathbf{n}_1=(0,1)^\top$) at wake phase $\gamma = 0$:
+\begin{itemize}[leftmargin=1.4em]
+  \item At $y=0$, $f(0) = 1$ and $f'(0) = 0$. With $\kappa = 2\pi / 0.28\,\text{m}^{-1}$ and $A_w \kappa = 0.22\,\text{m/s}$, Eqs.~(64)--(65) give $u_{w,x} = \mathbf{0.08\,\text{m/s}}$ and $u_{w,y} = 0.22 \sin(\frac{2\pi}{0.28}\times 0.07) = 0.22\sin(\frac{\pi}{2}) = \mathbf{+0.22\,\text{m/s}}$.
+  \item Plugging $w_t = 0.08$ and $w_n = 0.22$ into Eq.~(66):
+  \[
+    \begin{aligned}
+      F_{1,x} &= \tfrac{1}{2}(1000)(0.0015)(0.08)^2 = \mathbf{+0.0048\,\text{N}}, \\
+      F_{1,y} &= \tfrac{1}{2}(1000)(0.0080)(0.22)^2 = \mathbf{+0.1936\,\text{N}} \quad\text{(40$\times$ stronger sideways push!)}.
+    \end{aligned}
+  \]
+\end{itemize}
+\end{calcbox}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/pdf_fig4_fish_kinematics_wake.png}
+  \caption{\textbf{4-Link Kinematics, Gauss Quadrature Points, and Travelling-Wave Vortex Wake.} \textbf{(a)} Planar fish coordinates $(x,y,\psi,\beta_1,\beta_2,\beta_3)$, frame $(\mathbf{t}_i, \mathbf{n}_i)$, and two drag evaluation points per link. \textbf{(b)} Incompressible wake velocity field $\mathbf{u}_w(x,y,\gamma)$ from Eqs.~(61)--(65).}
+  \label{fig:kin_wake}
+\end{figure}
+
+\begin{derivbox}{Full Two-Way Navier--Stokes Theory, Bernoulli Caveat \& Streamfunction Proof (Paper Eqs.~49--54, 56--62, 64, 67)}
+\textit{(Optional theoretical background: Sections~V.A--V.C also record the exact 3D fluid PDEs needed if you later upgrade from quadratic drag to full CFD.)}
+For an incompressible fluid of density $\rho$ and viscosity $\mu_f$, Navier--Stokes momentum/continuity and the no-slip link boundary $\partial B_i$ are:
+\begin{align}
+  \rho(\partial_t \mathbf{u} + \mathbf{u}\cdot\nabla\mathbf{u}) &\;=\; -\nabla p_f + \mu_f \nabla^2 \mathbf{u} + \rho\mathbf{g}, \peq{49} \\
+  \nabla \cdot \mathbf{u} &\;=\; 0, \peq{50} \\
+  \mathbf{u}(\mathbf{r}, t) &\;=\; \mathbf{J}_i \mathbf{v} + \dot{\phi}_i\,\mathbf{e}_z \times (\mathbf{r} - \mathbf{r}_i), \qquad \mathbf{r} \in \partial B_i. \peq{51}
+\end{align}
+Integrating the Cauchy stress tensor $\bm{\Sigma}_f$ around each link's wetted surface $\partial B_i$ and equating virtual work $\delta W_f = \mathbf{Q}_f^\top\delta\mathbf{q}$ proves Eq.~(55):
+\begin{align}
+  \bm{\Sigma}_f &\;=\; -p_f \mathbf{I} + \mu_f(\nabla\mathbf{u} + \nabla\mathbf{u}^\top), \peq{52} \\
+  \mathbf{F}_i &\;=\; \int_{\partial B_i} \bm{\Sigma}_f \mathbf{n}\,\mathrm{d}A, \qquad
+  T_i \;=\; \int_{\partial B_i} \big[(\mathbf{r} - \mathbf{r}_i) \times (\bm{\Sigma}_f \mathbf{n})\big]_z\,\mathrm{d}A, \peq{54} \\
+  \delta W_f &\;=\; \sum_{i=1}^n \left(\mathbf{F}_i^\top \delta\mathbf{r}_i + T_i\,\delta\phi_i\right)
+  \;=\; \left[ \sum_{i=1}^n \left(\mathbf{J}_i^\top \mathbf{F}_i + \mathbf{h}_i T_i\right) \right]^\top \delta\mathbf{q}. \peq{56}
+\end{align}
+\addtocounter{equation}{-3}\refstepcounter{equation}\addtocounter{equation}{2}% keep Paper Eq. count aligned with combined 53-54
+Steady/unsteady inviscid Bernoulli relations along streamlines ($\mathbf{u}=\nabla\varphi$):
+\begin{align}
+  p_f + \frac{1}{2}\rho\|\mathbf{u}\|^2 + \rho g z_h &\;=\; B, \qquad
+  \partial_t \varphi + \frac{1}{2}\|\nabla\varphi\|^2 + p_f/\rho + g z_h \;=\; B(t), \peq{58}
+\end{align}
+are already implied by Eq.~(49) in inviscid regions and must \textbf{never} be added on top of $\bm{\Sigma}_f$ (double-counting!). To reduce fluid dimensions, one either projects onto $r$ divergence-free CFD/PIV modes $\bm{\chi}_j(\mathbf{r})$ or differentiates the kinematic streamfunction $\Psi(x,y,\gamma)$ (which guarantees $\partial_x u_{w,x} + \partial_y u_{w,y} = \partial_{xy}\Psi - \partial_{yx}\Psi = 0$):
+\begin{align}
+  \mathbf{u}(\mathbf{r}, t) &\;=\; \bar{\mathbf{u}}(\mathbf{r}) + \sum_{j=1}^r a_j(t)\,\bm{\chi}_j(\mathbf{r}), \peq{59} \\
+  \mathrm{d}\mathbf{a} &\;=\; \big[\mathbf{b} + \mathbf{A}\mathbf{a} + \mathcal{N}(\mathbf{a}, \mathbf{a}) + \mathbf{g}_c(\mathbf{q}, \mathbf{v}, \mathbf{a})\big]\mathrm{d}t + \mathbf{G}_a\,\mathrm{d}\mathbf{W}_a, \peq{60} \\
+  \Psi(x, y, \gamma) &\;=\; U_0 y + A_w f(y)\cos(\kappa x - \gamma), \qquad
+  \mathbf{u}_w \;=\; (\partial_y \Psi,\; -\partial_x \Psi)^\top, \peq{62} \\
+  u_{w,x} &\;=\; U_0 + A_w f'(y)\cos(\kappa x - \gamma), \qquad
+  \mathrm{d}\mathbf{q} \;=\; \mathbf{v}\,\mathrm{d}t, \peq{67}
+\end{align}
+yielding Eqs.~(64)--(65) and (67)--(68).
+\end{derivbox}
+
+% =========================================================================
+% SECTION 7: BEHAVIOURAL COST & MORPHOLOGICAL SENSITIVITY (EQS. 69–82)
+% =========================================================================
+\section{Scoring the Fish \& Tuning Its Springs With 12 Clone Particles (Paper Eqs.~69--82)}
+
+Now that Sections~5 and~6 can simulate any 4-second swim, \textbf{Section~7 closes the outer learning loop} (Stations~\textcircled{\small 5} and~\textcircled{\small 6} in our Master Diagram). Figure~\ref{fig:sec7_flow} shows how 12 parallel swims turn into a physical spring-and-damper update.
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    font=\sffamily\footnotesize, >=Latex,
+    bblue/.style={draw=ideaHdr, line width=0.95pt, rounded corners=3pt, fill=ideaBg, align=center, inner sep=4.5pt},
+    bamb/.style={draw=calcHdr, line width=0.95pt, rounded corners=3pt, fill=calcBg, align=center, inner sep=4.5pt},
+    bteal/.style={draw=tealHdr, line width=0.95pt, rounded corners=3pt, fill=tealBg, align=center, inner sep=4.5pt},
+    bdark/.style={draw=eqHdr, line width=1.15pt, rounded corners=3pt, fill=eqBg, align=center, inner sep=5pt},
+    arr/.style={->, line width=0.95pt, color=codeHdr},
+    lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.2pt}
+  ]
+    \node[bamb, minimum width=3.1cm, minimum height=1.65cm] (boxin) at (0, 0) {
+      \textbf{1. Unit Log-Box $\bm{\xi}_m$}\\
+      {\scriptsize \textbf{(Paper Eqs.~77--78)}}\\
+      $\bm{\xi}_m \in [0,1]^6 \mapsto (k_i, c_i)$
+    };
+    \node[bblue, minimum width=3.55cm, minimum height=1.65cm] (clones) at (4.95, 0) {
+      \textbf{2. 12 Clone Fish Swims}\\
+      {\scriptsize \textbf{(Paper Eqs.~79--80)}}\\
+      Run \textbf{Sec.~5+6} on 12 fixed\\
+      river seeds $r=1..12$
+    };
+    \node[bamb, minimum width=3.55cm, minimum height=1.65cm] (score) at (10.15, 0) {
+      \textbf{3. Average Penalty $\widehat{J}_N$}\\
+      {\scriptsize \textbf{(Paper Eqs.~69--71, 81)}}\\
+      Mean of (motor Watts +\\
+      drift error + over-bend)
+    };
+    \node[bteal, minimum width=3.65cm, minimum height=1.65cm] (grad) at (15.50, 0) {
+      \textbf{4. $+a/-a$ Nudge Test}\\
+      {\scriptsize \textbf{(Paper Eq.~82)}}\\
+      $\widehat{g}_i = \frac{\widehat{J}(\bm{\xi}+a\mathbf{e}_i)-\widehat{J}(\bm{\xi}-a\mathbf{e}_i)}{2a}$\\
+      {\scriptsize \textit{(same 12 river seeds!)}}
+    };
+    \node[bdark, minimum width=3.35cm, minimum height=1.65cm] (upd) at (20.60, 0) {
+      \textbf{5. Update Body}\\
+      {\scriptsize \textbf{(Eq.~25 \& Alg.~2)}}\\
+      $\bm{\xi}_{m+1} = \mathrm{clip}(\bm{\xi}_m - \eta\mathbf{d})$\\
+      {\scriptsize $\to$ sends $\bm{\theta}_{m+1}$ to \textbf{Sec.~5}}
+    };
+
+    \draw[arr] (boxin.east) -- node[lbl, above=1.5pt] {$(k_i,c_i)$} (clones.west);
+    \draw[arr] (clones.east) -- node[lbl, above=1.5pt] {12 paths} (score.west);
+    \draw[arr] (score.east) -- node[lbl, above=1.5pt] {$\widehat{J}_N(\bm{\xi})$} (grad.west);
+    \draw[arr] (grad.east) -- node[lbl, above=1.5pt] {$\widehat{\mathbf{g}}$} (upd.west);
+    \draw[arr, line width=1.05pt, color=calcHdr!90!black] (upd.south) -- ++(0,-1.25) -| node[lbl, pos=0.25, above=1.5pt] {next slow trial $m \to m+1$ (16 outer updates total)} (boxin.south);
+  \end{tikzpicture}%
+  }
+  \caption{\textbf{Signal Flow of Section~7 (Observer Scorecard \& 12-Clone-Fish Outer Learning Loop, Paper Eqs.~69--82).}}
+  \label{fig:sec7_flow}
+\end{figure}
+
+\subsection{Observer-Defined Meaningful Station-Holding Cost (Paper Eqs.~69--71)}
+
+\begin{keyeqbox}{Main Equations --- Instantaneous Running Penalty Rate $\ell$ in Watts (Paper Eqs.~69--71)}
+\begin{align}
+  e_b^2 &\;=\; w_x(x - x_*)^2 + w_y(y - y_*)^2 + w_\psi\big[1 - \cos(\psi - \psi_*)\big] + w_v\|(\dot{x}, \dot{y})\|^2, \peq{69} \\
+  P_{\text{act}} &\;=\; \sum_{i=1}^{n-1} \big[\tau_i\,\dot{\beta}_i\big]_+, \peq{70} \\
+  \ell &\;=\; \underbrace{P_{\text{act}}}_{\text{motor battery power}} \;+\; \underbrace{e_b^2}_{\text{station drift penalty}} \;+\; \underbrace{w_\beta \sum_{i=1}^{n-1} \big[|\beta_i| - \beta_{\max}\big]_+^2}_{\text{hinge over-bending penalty}}. \peq{71}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Inputs at each $8\,\text{ms}$ tick:} Fish nose position $(x,y)$, heading $\psi$, drift speed $(\dot{x},\dot{y})$, hinge bends $\beta_i$, hinge speeds $\dot{\beta}_i$, and motor torques $\tau_i$.
+  \item \textbf{Drift error $e_b^2$ (Eq.~69):} Penalises drifting away from target spot $(x_*,y_*)=(0,0)$ or turning away from upstream $\psi_*=0$ (using $1-\cos\Delta\psi$ so $360^\circ$ wrap-around never blows up!).
+  \item \textbf{Positive motor power $P_{\text{act}}$ (Eq.~70):} $[\tau_i\dot{\beta}_i]_+ = \max(0, \tau_i\dot{\beta}_i)$ charges for active motor pushing, while clipping negative braking power to $0$ (small hobby servos cannot recharge the battery!).
+  \item \textbf{Output $\ell$ (Eq.~71):} Total penalty rate in Watts; integrating $\int_0^T \ell\,\mathrm{d}t$ gives Joules-equivalent cost.
+\end{itemize}}
+
+\begin{calcbox}{Scoring One Instant of Fish Swimming Using Paper Eqs.~(69)--(71)}
+With Section~IX weights ($w_x = w_y = 1.5$, $w_\psi = 0.04$, $w_v = 0.015$, $w_\beta = 0.12$, $\beta_{\max} = 1.2\,\text{rad}$), suppose at $t = 1.0\,\text{s}$ the fish is at $(x, y) = (0.06, -0.08)\,\text{m}$ ($r^2 = 0.010\,\text{m}^2$), $\psi = 0.20\,\text{rad}$, $(\dot{x}, \dot{y}) = (0.05, -0.10)\,\text{m/s}$, $\bm{\beta} = (0.5, 0.8, 1.30)\,\text{rad}$, $\dot{\bm{\beta}} = (+2.0, -1.5, +3.0)\,\text{rad/s}$, and $\bm{\tau} = (+0.020, +0.015, +0.010)\,\text{N}\cdot\text{m}$:
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{Station drift $e_b^2$:} $1.5(0.010) + 0.04(1 - \cos 0.20) + 0.015(0.05^2 + 0.10^2) = 0.0150 + 0.0008 + 0.00019 = \mathbf{0.0160\,\text{W}}$.
+  \item \textbf{Positive motor power $P_{\text{act}}$:} $[+0.040]_+ + [-0.0225]_+ + [+0.030]_+ = 0.040 + 0 + 0.030 = \mathbf{0.0700\,\text{W}}$.
+  \item \textbf{Over-bending \& total $\ell$:} Joint~3 exceeds $1.2\,\text{rad}$ by $0.10\,\text{rad} \implies 0.12(0.10)^2 = \mathbf{0.0012\,\text{W}}$, so $\ell = \mathbf{0.0872\,\text{W}}$!
+\end{enumerate}
+\end{calcbox}
+
+\subsection{Log-Box Scaling \& 12-Clone-Fish Particle Learning (Paper Eqs.~72--82)}
+
+Because solving a 16-dimensional FPK PDE grid on a computer is impossible ($20^{16} \approx 6.5\times 10^{20}$ grid points!), the fish algorithm scales all 6 positive springs/dampers into a clean $[0,1]^6$ box and estimates the FPK cost and gradient using \textbf{$N = 12$ parallel clone fish sharing the same random river seeds}:
+
+\begin{keyeqbox}{Main Equations --- $[0,1]$ Log-Box, $N$-Particle Cost \& Common-Random-Number Gradient (Paper Eqs.~77--78, 81--82)}
+\begin{align}
+  \xi_i &\;=\; \frac{\log(\theta_i / \theta_{i,\min})}{\log(\theta_{i,\max} / \theta_{i,\min})} \in [0, 1], \qquad
+  \theta_i \;=\; \theta_{i,\min}\exp\!\left[\xi_i \log\frac{\theta_{i,\max}}{\theta_{i,\min}}\right], \peq{78} \\
+  \widehat{J}_N(\bm{\xi}) &\;=\; \frac{1}{N}\sum_{r=1}^N \left[ \int_0^T \ell(\mathbf{z}^{(r)}(t), t; \bm{\theta})\,\mathrm{d}t + \Phi(\mathbf{z}^{(r)}(T); \bm{\theta}) \right] + \lambda R(\bm{\theta}), \peq{81} \\
+  \widehat{g}_i &\;=\; \frac{\widehat{J}_N(\bm{\xi} + a\mathbf{e}_i) - \widehat{J}_N(\bm{\xi} - a\mathbf{e}_i)}{2a}. \peq{82}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Log-Box $\xi_i \in [0,1]$ (Eqs.~77--78):} Converts tiny damping numbers ($0.0008$--$0.018$) and larger spring numbers ($0.006$--$0.120$) onto the exact same $0$-to-$1$ slider, and guarantees stiffness/damping can \textbf{never} go negative!
+  \item \textbf{12-Clone-Fish Average $\widehat{J}_N$ (Eq.~81):} Simulate $N=12$ fish under 12 fixed random seeds and average their total penalties.
+  \item \textbf{Shared-Seed Nudge Gradient $\widehat{g}_i$ (Eq.~82):} Nudge knob~$i$ up ($+0.035$) and down ($-0.035$) on the \textbf{exact same 12 river seeds}. Because the random river gusts match identically in both runs, random weather cancels out and 12 particles give a clean downhill direction!
+\end{itemize}}
+
+\begin{calcbox}{Hand Calculation: Log-Box Slider \& Shared-Seed Gradient (Paper Eqs.~77--82)}
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{Map initial spring $k_1 = 0.065$ ($[0.006, 0.120]$) to $[0,1]$:}
+  $\xi_1 = \frac{\ln(0.065 / 0.006)}{\ln(0.120 / 0.006)} = \frac{2.3826}{2.9957} = \mathbf{0.7953}$.
+  \item \textbf{Nudge $\xi_1$ by $a = \pm 0.035$ on the same 12 river seeds:} Suppose stiffer $\xi_1 + 0.035 = 0.8303$ scores $\widehat{J}_{12} = \mathbf{0.2360}$, while softer $\xi_1 - 0.035 = 0.7603$ scores $\widehat{J}_{12} = \mathbf{0.2430}$.
+  \item \textbf{Gradient (Eq.~82):} $\widehat{g}_1 = \frac{0.2360 - 0.2430}{2(0.035)} = \frac{-0.0070}{0.070} = \mathbf{-0.100 < 0}$. Because $\widehat{g}_1$ is negative, stepping $-\eta \widehat{g}_1$ pushes $\xi_1$ \textbf{upward}---making the front neck spring stiffer against incoming current!
+\end{enumerate}
+\end{calcbox}
+
+\begin{derivbox}{Theoretical Adjoint Spring/Damper Sensitivities \& Empirical Dirac Cloud (Paper Eqs.~72--77, 79--80)}
+Analytically, differentiating velocity drift $\mathbf{F}_v$ in Eq.~(68) with respect to $k_i$ or $c_i$ ($\mathbf{e}_i$ = joint-$i$ unit vector) and substituting into Master Gradient Eq.~(23) shows that spring/damper gradients measure the correlation between bend $\beta_i$ (or $\dot{\beta}_i$) and backward future-trouble sensitivity $\nabla_{\mathbf{v}}h$:
+\begin{align}
+  \mathbf{F}_v &\;=\; \mathbf{M}^{-1}\big[\mathbf{S}^\top(\bm{\tau} - \mathbf{K}\bm{\beta} - \mathbf{C}\dot{\bm{\beta}}) + \mathbf{Q}_f - \mathbf{H}\big], \peq{72} \\
+  \partial_{k_i}\mathbf{F}_v &\;=\; -\mathbf{M}^{-1}\mathbf{S}^\top \mathbf{e}_i\,\beta_i, \qquad
+  \partial_{c_i}\mathbf{F}_v \;=\; -\mathbf{M}^{-1}\mathbf{S}^\top \mathbf{e}_i\,\dot{\beta}_i, \peq{74} \\
+  \partial_{k_i} J_0 &\;=\; -\int_0^T \mathbb{E}_p\!\left[\beta_i\,\mathbf{e}_i^\top \mathbf{S}\mathbf{M}^{-\top}\nabla_{\mathbf{v}} h\right]\mathrm{d}t, \qquad
+  \partial_{c_i} J_0 \;=\; -\int_0^T \mathbb{E}_p\!\left[\dot{\beta}_i\,\mathbf{e}_i^\top \mathbf{S}\mathbf{M}^{-\top}\nabla_{\mathbf{v}} h\right]\mathrm{d}t, \peq{76} \\
+  \xi_i &\;=\; \frac{\log(\theta_i / \theta_{i,\min})}{\log(\theta_{i,\max} / \theta_{i,\min})}. \peq{77}
+\end{align}
+Numerically, stepping $N$ Euler--Maruyama trajectories and placing $1/N$ Dirac point masses on them approximates $p(\mathbf{z},t)$ by $\widehat{p}_N$:
+\begin{align}
+  \mathbf{z}_{j+1}^{(r)} &\;=\; \mathbf{z}_j^{(r)} + \mathbf{F}_j^{(r)}\,\Delta t + \mathbf{G}_j^{(r)}\sqrt{\Delta t}\,\bm{\epsilon}_j^{(r)}, \peq{79} \\
+  \widehat{p}_N(\mathbf{z}, t) &\;=\; \frac{1}{N}\sum_{r=1}^N \delta\!\left(\mathbf{z} - \mathbf{z}^{(r)}(t)\right), \peq{80}
+\end{align}
+which turns Eq.~(17) into Eq.~(81), while paired finite differences in Eq.~(82) estimate Eqs.~(75)--(76) without solving the 16D adjoint PDE!
+\end{derivbox}
+
+% =========================================================================
+% SECTION 8: ANALYTIC SINGLE-JOINT WAKE RESONANCE (EQS. 83–90)
+% =========================================================================
+\section{Analytic Mini-Example: One Hinged Joint in a Noisy Wake (Paper Eqs.~83--90)}
+\noindent\textit{(Note: This section is \textbf{Standalone Toy Example \#2}, implemented in \texttt{scripts/wake\_power.py}. It isolates \textbf{just one passive hinge} in a vortex wake to show analytically how spring stiffness matches vortex rhythm before Section~9 runs the full 4-link fish.)}
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{0.92\textwidth}{!}{%
+  \begin{tikzpicture}[
+    font=\sffamily\footnotesize, >=Latex,
+    bblue/.style={draw=ideaHdr, line width=0.95pt, rounded corners=3pt, fill=ideaBg, align=center, inner sep=5pt},
+    bteal/.style={draw=tealHdr, line width=0.95pt, rounded corners=3pt, fill=tealBg, align=center, inner sep=5pt},
+    bdark/.style={draw=eqHdr, line width=1.1pt, rounded corners=3pt, fill=eqBg, align=center, inner sep=5pt},
+    arr/.style={->, line width=0.95pt, color=codeHdr},
+    lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.2pt}
+  ]
+    \node[bblue, minimum width=4.2cm, minimum height=1.55cm] (w) at (0, 0) {
+      \textbf{1. Noisy Vortex Rhythm}\\
+      $\mathrm{d}\gamma = \Omega_s\mathrm{d}t + \sqrt{2D_\gamma}\mathrm{d}W_\gamma$\\
+      {\scriptsize Wake torque $T_w\cos\gamma(t)$}
+    };
+    \node[bteal, minimum width=4.4cm, minimum height=1.55cm] (fin) at (6.15, 0) {
+      \textbf{2. Single Hinged Fin (Eq.~83)}\\
+      Inertia $I$, spring $k$, damper $c$\\
+      $I\dot{u} = -k\beta - cu + T_w\cos\gamma$
+    };
+    \node[bdark, minimum width=4.9cm, minimum height=1.55cm] (pwr) at (13.15, 0) {
+      \textbf{3. Exact Absorbed Power (Eqs.~89--90)}\\
+      $\overline{P}_w = \frac{T_w^2}{2}\operatorname{Re}\frac{s}{k + cs + Is^2}$\\
+      {\scriptsize Peaks at resonance $k = I\Omega_s^2$!}
+    };
+    \draw[arr] (w.east) -- node[lbl, above=1.5pt] {$T_w\cos\gamma$} (fin.west);
+    \draw[arr] (fin.east) -- node[lbl, above=1.5pt] {$\mathbb{E}[u\cos\gamma]$} (pwr.west);
+  \end{tikzpicture}%
+  }
+  \caption{\textbf{Signal Flow of Section~8 (Single Hinged Fin Catching the Wake's Rhythm, Paper Eqs.~83--90).}}
+  \label{fig:sec8_flow}
+\end{figure}
+
+\begin{keyeqbox}{Main Equations --- Single-Hinge Oscillator \& Exact FPK Absorbed Wake Power (Paper Eqs.~83, 89--90)}
+\begin{align}
+  I\,\mathrm{d}u &\;=\; (-k\beta - cu + T_w\cos\gamma)\,\mathrm{d}t, \qquad \mathrm{d}\beta \;=\; u\,\mathrm{d}t, \peq{83} \\
+  \overline{P}_w &\;=\; \frac{T_w^2}{2}\operatorname{Re}\frac{s}{k + c s + I s^2}, \qquad \text{where } s = D_\gamma - \mathrm{i}\Omega_s, \peq{89} \\
+  \overline{P}_w\big|_{D_\gamma = 0} &\;=\; \frac{T_w^2}{2}\frac{c\,\Omega_s^2}{(k - I\Omega_s^2)^2 + c^2\Omega_s^2}. \peq{90}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Playground swing analogy:} Push a swing (inertia $I$, spring $k$, damper $c$) with swirling water gusts pulsing at $\Omega_s = 2\pi f_s$.
+  \item \textbf{Resonant spring stiffness $k = I\Omega_s^2$ (Eq.~90):} When vortex timing is steady ($D_\gamma = 0$), matching springiness to $I\Omega_s^2$ absorbs the maximum power from the wake!
+  \item \textbf{Effect of noisy timing $D_\gamma > 0$ (Eq.~89):} As vortex arrival times jitter more erratically, the resonance peak becomes lower and broader (you cannot rely on sharp frequency tuning in erratic turbulence).
+\end{itemize}}
+
+\begin{calcbox}{Plug-In Numbers for Paper Eqs.~(89)--(90) ($I=0.002$, $c=0.012$, $T_w=0.025$, $f_s=1.5\,\text{Hz}$)}
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{Sweet-spot stiffness:} $\Omega_s = 2\pi(1.5) = 9.4248\,\text{rad/s} \implies k_{\text{res}} = I\Omega_s^2 = 0.002(88.8264) = \mathbf{0.1777\,\text{N}\cdot\text{m/rad}}$.
+  \item \textbf{Steady wake ($D_\gamma = 0$):} Peak absorbed power $\overline{P}_w = \frac{0.025^2}{2(0.012)} = \mathbf{26.04\,\text{mW}}$.
+  \item \textbf{Noisy wake ($D_\gamma = 2.0\,\text{rad}^2/\text{s}$):} Plugging $s = 2 - 9.4248\mathrm{i}$ into Eq.~(89) drops peak power to $\mathbf{15.73\,\text{mW}}$. \textit{(Caveat: in a stationary 1-hinge model, absorbed wake power simply dissipates as damper heat $c\,\mathbb{E}[u^2]$, not forward thrust!)}
+\end{enumerate}
+\end{calcbox}
+
+\begin{derivbox}{3D FPK Equation \& Exact Complex-Moment Solution (Paper Eqs.~84--88)}
+Applying Forward FPK Eq.~(8) to $(\beta, u, \gamma)$ yields the 3D PDE:
+\begin{equation}
+  \partial_t p \;=\; -\partial_\beta(u\,p) \;-\; \partial_u\!\left(\frac{-k\beta - cu + T_w\cos\gamma}{I}\,p\right) \;-\; \Omega_s\,\partial_\gamma p \;+\; D_\gamma\,\partial_{\gamma\gamma}p. \peq{84}
+\end{equation}
+Applying generator $\mathcal{L}$ to $\beta e^{\mathrm{i}\gamma}$ and $u e^{\mathrm{i}\gamma}$ at stationarity (using $(\Omega_s\partial_\gamma + D_\gamma\partial_{\gamma\gamma})e^{\mathrm{i}\gamma} = -s e^{\mathrm{i}\gamma}$ with $s = D_\gamma - \mathrm{i}\Omega_s$ and $\mathbb{E}[\cos\gamma\,e^{\mathrm{i}\gamma}] = 1/2$) gives two linear equations for $B = \mathbb{E}[\beta e^{\mathrm{i}\gamma}]$ and $U = \mathbb{E}[u e^{\mathrm{i}\gamma}]$:
+\begin{align}
+  0 &\;=\; U - s B, \qquad
+  0 \;=\; -k B - c U + T_w / 2 - I s U, \peq{86} \\
+  B &\;=\; \frac{T_w}{2(k + c s + I s^2)}, \qquad
+  U \;=\; s B, \peq{88}
+\end{align}
+and $\overline{P}_w = \mathbb{E}[(T_w\cos\gamma)u] = T_w\operatorname{Re}U$ immediately produces Eq.~(89).
+\end{derivbox}
+
+\begin{codebox}{scripts/wake_power.py}{Exact Eq.~(89) Complex-Moment Formula vs.\ Monte Carlo SDE}
+def analytic_wake_power(k, I=0.002, c=0.012, Tw=0.025, fs=1.5, D_gamma=0.0):
+    """Paper Eq. (89): Exact stationary mean absorbed wake power Pw (Watts)."""
+    Omega_s = 2.0 * np.pi * fs
+    s = D_gamma - 1j * Omega_s
+    return 0.5 * (Tw ** 2) * np.real(s / (k + c * s + I * (s ** 2)))
+\end{codebox}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/pdf_fig5_wake_resonance_mc.png}
+  \caption{\textbf{Reconstructed Paper Fig.~4 + Monte Carlo Verification from \texttt{scripts/wake\_power.py} (Paper Eqs.~83--90).}}
+  \label{fig:resonance}
+\end{figure}
+
+% =========================================================================
+% SECTION 9: 4-LINK ARTICULATED FISH SIMULATION (EQS. 91–98)
+% =========================================================================
+\section{Putting Sections~5, 6, and~7 Together: Running the 4-Link Fish (Paper Eqs.~91--98)}
+
+Now we plug \textbf{Section~5 (Fish Body)} + \textbf{Section~6 (Swirling River)} + \textbf{Section~7 (12-Clone-Fish Learner)} together in \texttt{scripts/fish\_fpk\_simulation.py}! Figure~\ref{fig:sec9_flow} shows the remaining two simulation blocks: the \textbf{Fixed Swimming Brain} (Station~\textcircled{\small 2}) and the \textbf{Semi-Implicit $8\,\text{ms}$ Solver}.
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    font=\sffamily\footnotesize, >=Latex,
+    bteal/.style={draw=tealHdr, line width=0.95pt, rounded corners=3pt, fill=tealBg, align=center, inner sep=4.5pt},
+    bblue/.style={draw=ideaHdr, line width=0.95pt, rounded corners=3pt, fill=ideaBg, align=center, inner sep=4.5pt},
+    bamb/.style={draw=calcHdr, line width=0.95pt, rounded corners=3pt, fill=calcBg, align=center, inner sep=4.5pt},
+    bdark/.style={draw=eqHdr, line width=1.15pt, rounded corners=3pt, fill=eqBg, align=center, inner sep=5pt},
+    arr/.style={->, line width=0.95pt, color=codeHdr},
+    lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.2pt}
+  ]
+    \node[bteal, minimum width=3.55cm, minimum height=1.65cm] (gait) at (0, 0) {
+      \textbf{1. Target Wave $\beta_i^d(t)$}\\
+      {\scriptsize \textbf{(Paper Eq.~91)}}\\
+      Amp $a(x)$ + rudder $d_1(y,\psi)$\\
+      $1.3\,\text{Hz}$ head-to-tail sine
+    };
+    \node[bteal, minimum width=3.55cm, minimum height=1.65cm] (pd) at (4.95, 0) {
+      \textbf{2. Clipped Servo $\tau_i$}\\
+      {\scriptsize \textbf{(Paper Eq.~92)}}\\
+      $0.055(\beta_i^d-\beta_i)-0.004\dot{\beta}_i$\\
+      clipped to $\pm 0.035\,\text{N}\cdot\text{m}$
+    };
+    \node[bdark, minimum width=4.25cm, minimum height=1.65cm] (step) at (10.35, 0) {
+      \textbf{3. Semi-Implicit $8\,\text{ms}$ Step}\\
+      {\scriptsize \textbf{(Paper Eqs.~94--98)}}\\
+      $\mathbf{M}_{\mathrm{step}}\mathbf{v}^+ = \mathrm{rhs}$\\
+      $\mathbf{q}^+ = \mathbf{q} + \Delta t\,\mathbf{v}^+$
+    };
+    \node[bamb, minimum width=4.05cm, minimum height=1.65cm] (jfish) at (16.05, 0) {
+      \textbf{4. 4-Second Trial Score $J_{\mathrm{fish}}$}\\
+      {\scriptsize \textbf{(Paper Eq.~93)}}\\
+      $\int_0^4 \ell\,\mathrm{d}t + \Phi(r(T), r_m, b_m)$\\
+      Success iff $r_m\le 0.25, b_m\le 1.2$
+    };
+
+    \draw[arr] (gait.east) -- node[lbl, above=1.5pt] {$\beta_i^d$} (pd.west);
+    \draw[arr] (pd.east) -- node[lbl, above=1.5pt] {$\bm{\tau} \in \mathbb{R}^3$} (step.west);
+    \draw[arr] (step.east) -- node[lbl, above=1.5pt] {500 steps} (jfish.west);
+    \draw[arr] (step.south) -- ++(0,-0.95) -| node[lbl, pos=0.25, above=1pt] {next $8\,\text{ms}$ state $(x,y,\psi,\bm{\beta},\dot{\bm{\beta}})$} (gait.south);
+  \end{tikzpicture}%
+  }
+  \caption{\textbf{Signal Flow of Section~9 (Fixed Swimming Controller, Semi-Implicit Solver \& 4-Second Trial Score, Paper Eqs.~91--98).}}
+  \label{fig:sec9_flow}
+\end{figure}
+
+\subsection{Fixed Active Controller and Complete 4-Second Trial Score (Paper Eqs.~91--93)}
+
+\begin{keyeqbox}{Main Equations --- Fixed Swimming Controller \& Full 4-Second Fish Cost $J_{\text{fish}}$ (Paper Eqs.~91--93)}
+\begin{align}
+  a(x) &= \mathrm{clip}(0.28 + 1.3x,\; 0.12,\; 0.75), \qquad
+  d_1 = \mathrm{clip}(-1.2y - 0.45\sin\psi,\; -0.4,\; 0.4), \quad d_2 = d_3 = 0, \nonumber\\
+  \beta_i^d &= a(x)\sin\!\big(2\pi(1.3)t - 0.9(i - 1)\big) + d_i, \peq{91} \\
+  \tau_i &= \mathrm{clip}\!\big(0.055(\beta_i^d - \beta_i) - 0.004\dot{\beta}_i,\; -0.035,\; 0.035\big), \peq{92} \\
+  J_{\text{fish}} &= \mathbb{E}\!\Bigg[
+    \int_0^T \!\Big(P_{\text{act}} + 1.5 r^2 + 0.04(1 - \cos\psi) + 0.015(\dot{x}^2 + \dot{y}^2) + 0.12\sum_{i=1}^3 [|\beta_i| - 1.2]_+^2\Big)\mathrm{d}t \nonumber\\
+  &\qquad\quad +\; 1.5\,r(T)^2 + 3\big[r_m - 0.25\big]_+^2 + \big[b_m - 1.2\big]_+^2
+  \Bigg]. \peq{93}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Throttle $a(x)$ \& Rudder $d_1$ (Eq.~91):} Washed downstream ($x > 0$) $\implies$ flap wider; drifted sideways ($y \neq 0$) $\implies$ angle neck Hinge~1 back toward centreline $y=0$.
+  \item \textbf{Clipped Servo $\tau_i$ (Eq.~92):} Simple PD motor law capped at $\pm 0.035\,\text{N}\cdot\text{m}$. \textbf{Never modified during learning!}
+  \item \textbf{4-Second Score $J_{\text{fish}}$ (Eq.~93):} Running integral of Section~7's Watt penalty $\ell$, plus end-of-swim penalties on final distance $r(T)$, worst peak drift $r_m = \max_t r(t) > 0.25\,\text{m}$, and worst peak bend $b_m = \max_{i,t}|\beta_i(t)| > 1.2\,\text{rad}$.
+\end{itemize}}
+
+\begin{calcbox}{Computing the Fixed Swimming Gait \& Clipped Servo Torque (Paper Eqs.~91--92)}
+At $t = 0.25\,\text{s}$, suppose $(x, y) = (+0.05, +0.10)\,\text{m}$, $\psi = +0.10\,\text{rad}$, $\beta_1 = -0.10\,\text{rad}$, and $\dot{\beta}_1 = +1.0\,\text{rad/s}$:
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{Amplitude \& rudder:} $a(x) = 0.28 + 1.3(0.05) = \mathbf{0.345\,\text{rad}}$; $d_1 = -1.2(0.10) - 0.45\sin(0.10) = \mathbf{-0.1649\,\text{rad}}$.
+  \item \textbf{Target Neck angle $\beta_1^d$:} $2\pi(1.3)(0.25) = 2.0420\,\text{rad} \implies \beta_1^d = 0.345\sin(2.0420) - 0.1649 = \mathbf{+0.1425\,\text{rad}}$.
+  \item \textbf{Motor~1 torque $\tau_1$:} $0.055(0.1425 - (-0.10)) - 0.004(1.0) = \mathbf{+0.00934\,\text{N}\cdot\text{m}}$ (inside $[-0.035, +0.035]$).
+\end{enumerate}
+\end{calcbox}
+
+\subsection{Stable Semi-Implicit Time Stepping \& What the Fish Learned (Paper Eqs.~94--98)}
+
+\begin{keyeqbox}{Main Equations --- One $8\,\text{ms}$ Semi-Implicit Physics Step (Paper Eqs.~96--98)}
+\begin{align}
+  \mathbf{M}_{\text{step}} &\;=\; \mathbf{M} + \Delta t\big(\mathbf{S}^\top\mathbf{C}\mathbf{S} + \mathbf{D}_f\big) + \Delta t^2\,\mathbf{S}^\top\mathbf{K}\mathbf{S}, \peq{96} \\
+  \mathbf{M}_{\text{step}}\,\mathbf{v}^+ &\;=\; \mathbf{M}\mathbf{v} + \Delta t\big(\mathbf{S}^\top\bm{\tau} - \mathbf{S}^\top\mathbf{K}\mathbf{S}\mathbf{q} + \mathbf{Q}_w - \mathbf{H}\big), \peq{97} \\
+  \mathbf{q}^+ &\;=\; \mathbf{q} + \Delta t\,\mathbf{v}^+. \peq{98}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Why ``semi-implicit''?} If you step stiff springs forward naively using \textit{old} velocity $\mathbf{v}$, numerical overshoot makes the simulation blow up. Evaluating spring/damper/water resistance at the \textit{new} velocity $\mathbf{v}^+$ puts $+\Delta t\,\mathbf{C} + \Delta t^2\mathbf{K}$ inside $\mathbf{M}_{\text{step}}$, keeping every $8\,\text{ms}$ step rock-solid!
+\end{itemize}}
+
+\begin{derivbox}{Splitting Quadratic Drag Into Wake Push $\mathbf{Q}_w$ and Fluid Damping $\mathbf{D}_f$ (Paper Eqs.~94--95)}
+Freezing local relative speeds $|w_{t}|, |w_{n}|$ at the start of the $8\,\text{ms}$ step writes each quadrature point's drag (Eq.~66) linearly in $\mathbf{v}$ as $\mathbf{R}_{i,a}(\mathbf{u}_w - \mathbf{J}_{i,a}\mathbf{v})$ with $\mathbf{R}_{i,a} \succeq 0$. Summing over the $4\times 2 = 8$ Gauss points splits $\mathbf{Q}_f = \mathbf{Q}_w - \mathbf{D}_f\mathbf{v}^+$ into:
+\begin{align}
+  \mathbf{Q}_w &\;=\; \sum_{i,a} \mathbf{J}_{i,a}^\top \mathbf{R}_{i,a}\,\mathbf{u}_w, \qquad
+  \mathbf{D}_f \;=\; \sum_{i,a} \mathbf{J}_{i,a}^\top \mathbf{R}_{i,a}\,\mathbf{J}_{i,a}. \peq{95}
+\end{align}
+Substituting $\mathbf{q}^+ = \mathbf{q} + \Delta t\,\mathbf{v}^+$ and $\mathbf{Q}_f = \mathbf{Q}_w - \mathbf{D}_f\mathbf{v}^+$ into Section~5's Eq.~(46) rearranges directly into Eqs.~(96)--(98).
+\end{derivbox}
+
+\begin{codebox}{scripts/fish_fpk_simulation.py}{Semi-Implicit Step (Eqs.~94--98) Inside Our Runnable Fish Simulator}
+for i in range(N_LINKS):
+    ti, ni = t_vecs[i], n_vecs[i]
+    for alpha in GAUSS_S:
+        pos_a, Ja = pt_jac(i, alpha)
+        uw = wake_velocity(pos_a, gamma)
+        w_rel = uw - Ja @ v
+        wt, wn = abs(float(ti @ w_rel)), abs(float(ni @ w_rel))
+        R_ia = 0.25 * RHO * (CT_AT * wt * np.outer(ti, ti) + CN_AN * wn * np.outer(ni, ni))
+        Qw += Ja.T @ (R_ia @ uw)                        # Paper Eq. (94)
+        Df += Ja.T @ R_ia @ Ja                          # Paper Eq. (95)
+
+M_step = M + dt*(S_MAT.T @ C_mat @ S_MAT + Df) + (dt**2)*(S_MAT.T @ K_mat @ S_MAT) # Eq.(96)
+rhs = M @ v + dt * (S_MAT.T @ tau - S_MAT.T @ K_mat @ beta + Qw - H)               # Eq.(97)
+v = np.linalg.solve(M_step, rhs)
+q = q + dt * v                                                                     # Eq.(98)
+\end{codebox}
+
+\subsection{What the 4-Link Fish Learned \& 64-Trial Validation}
+
+Starting from uniform joints ($k_i = 0.065\,\text{N}\cdot\text{m/rad}$, $c_i = 0.010\,\text{N}\cdot\text{m}\cdot\text{s/rad}$), 16 outer-loop updates with 12 clone fish automatically discover a \textbf{trout-like front-to-back body plan} (Figure~\ref{fig:fish_res}):
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Stiff front \& waist ($k_1 = 0.120$, $k_2 = 0.120$), damped waist ($c_2 = 0.018$):} Anchors the head into incoming gusts.
+  \item \textbf{Soft, low-damping tail ($k_3 = 0.0439$, $c_3 = 0.00147$):} Lets the tail whip freely with minimal internal friction!
+\end{itemize}
+
+\begin{table}[!htb]
+  \centering
+  \small
+  \caption{\textbf{Independent 64-Trial Validation from Paper Table~I} (Baseline Uniform Body $\to$ Learned Body).}
+  \vspace{4pt}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Metric (64 Unseen Trials)} & \textbf{Coherent Wake ($D_\gamma = 0.15\,\text{rad}^2/\text{s}$)} & \textbf{Disrupted Control ($D_\gamma = 30\,\text{rad}^2/\text{s}$)} \\
+    \midrule
+    Behavioural Cost (J-equivalent) & $0.2516 \;\to\; \mathbf{0.2018}$ (\textbf{$-19.8\%$}) & $0.2067 \;\to\; 0.1844$ ($-10.8\%$) \\
+    Positive Actuator Work (J)      & $0.0851 \;\to\; \mathbf{0.0587}$ (\textbf{$-31.1\%$}) & $0.0745 \;\to\; 0.0514$ ($-31.0\%$) \\
+    Mean Peak Station Error $r_m$ (m) & $0.2149 \;\to\; \mathbf{0.2005}$ & $0.1951 \;\to\; 0.1970$ \\
+    Station-Holding Success (\%)    & $68.75\% \;\to\; \mathbf{87.50\%}$ (\textbf{$+18.75$ pts}) & $92.19\% \;\to\; 92.19\%$ ($+0.0$ pts) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/beginner_fig4_fish_anatomy_results.png}\\[8pt]
+  \includegraphics[width=0.47\textwidth]{figures/paper_fig5_fish_learning.png}\hfill
+  \includegraphics[width=0.49\textwidth]{figures/paper_fig6_validation_bars.png}
+  \caption{\textbf{4-Link Robot Fish Adaptation \& Validation (Section~IX.B).}}
+  \label{fig:fish_res}
+\end{figure}
+
+% =========================================================================
+% SECTION 10: ENERGY ACCOUNTING & GHOST CIRCUIT TESTS (EQS. 99–100)
+% =========================================================================
+\section{Honest Bookkeeping: Energy Audit \& Ghost Circuit Score (Paper Eqs.~99--100)}
+
+How do we test whether the learned body $\bm{\theta}^*$ truly formed a \textbf{Ghost Circuit} with the coherent vortex street, rather than just becoming generically easier for the motors to wiggle? Figure~\ref{fig:sec10_flow} shows the paper's controlled contrast test.
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{0.94\textwidth}{!}{%
+  \begin{tikzpicture}[
+    font=\sffamily\footnotesize, >=Latex,
+    bamb/.style={draw=calcHdr, line width=0.95pt, rounded corners=3pt, fill=calcBg, align=center, inner sep=4.5pt},
+    bblue/.style={draw=ideaHdr, line width=0.95pt, rounded corners=3pt, fill=ideaBg, align=center, inner sep=4.5pt},
+    bteal/.style={draw=tealHdr, line width=0.95pt, rounded corners=3pt, fill=tealBg, align=center, inner sep=4.5pt},
+    bdark/.style={draw=eqHdr, line width=1.15pt, rounded corners=3pt, fill=eqBg, align=center, inner sep=5pt},
+    arr/.style={->, line width=0.95pt, color=codeHdr},
+    lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.2pt}
+  ]
+    \node[bamb, minimum width=3.3cm, minimum height=1.55cm] (body) at (0, 0) {
+      \textbf{Frozen Body $\bm{\theta}$}\\
+      {\scriptsize Baseline $\bm{\theta}_0$ or Learned $\bm{\theta}^*$}
+    };
+    \node[bblue, minimum width=4.3cm, minimum height=1.35cm] (coh) at (5.5, 1.0) {
+      \textbf{Test A: Coherent Wake}\\
+      {\scriptsize $D_\gamma = 0.15\,\text{rad}^2/\text{s}$ (rhythmic vortices)}
+    };
+    \node[bteal, minimum width=4.3cm, minimum height=1.35cm] (scr) at (5.5, -1.0) {
+      \textbf{Test B: Scrambled Control}\\
+      {\scriptsize $D_\gamma = 30\,\text{rad}^2/\text{s}$ (timing destroyed)}
+    };
+    \node[bdark, minimum width=4.5cm, minimum height=1.65cm] (gc) at (11.7, 0) {
+      \textbf{Ghost Circuit Score (Eq.~100)}\\
+      $\Gamma_{\mathcal{B}}(\bm{\theta}) = \Pr(\mathcal{B}\mid\text{Coherent})$\\
+      $\qquad\quad - \Pr(\mathcal{B}\mid\text{Scrambled})$
+    };
+
+    \draw[arr] (body.east) -- ++(0.45,0) |- (coh.west);
+    \draw[arr] (body.east) -- ++(0.45,0) |- (scr.west);
+    \draw[arr] (coh.east) -- ++(0.45,0) |- node[lbl, pos=0.72, above=1pt] {$+$} ([yshift=3.5mm]gc.west);
+    \draw[arr] (scr.east) -- ++(0.45,0) |- node[lbl, pos=0.72, below=1pt] {$-$} ([yshift=-3.5mm]gc.west);
+  \end{tikzpicture}%
+  }
+  \caption{\textbf{Signal Flow of Section~10 (Coherent vs.\ Scrambled Control Test for Ghost Circuit Score $\Gamma_{\mathcal{B}}$, Paper Eq.~100).}}
+  \label{fig:sec10_flow}
+\end{figure}
+
+\begin{keyeqbox}{Main Equations --- Mechanical Power Balance \& Ghost Circuit Contrast Score (Paper Eqs.~99--100)}
+\begin{align}
+  \dot{E}_b &\;=\; \underbrace{\bm{\tau}^\top \mathbf{S}\mathbf{v}}_{\text{net motor power}}
+  \;-\; \underbrace{(\mathbf{S}\mathbf{v})^\top \mathbf{C}(\mathbf{S}\mathbf{v})}_{\text{damper heat }\ge 0}
+  \;+\; \underbrace{P_f}_{\text{water power }\mathbf{v}^\top\mathbf{Q}_f}, \peq{99} \\
+  \Gamma_{\mathcal{B}}(\bm{\theta}) &\;=\; \Pr(\mathcal{B} \mid \bm{\theta},\; \text{coherent wake}) \;-\; \Pr(\mathcal{B} \mid \bm{\theta},\; \text{matched phase-disrupted control}). \peq{100}
+\end{align}
+\end{keyeqbox}
+
+\easyexplain{
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Honest energy audit (Eq.~99):} Because springs $\mathbf{K}$ stay frozen inside each swim ($\dot{\mathbf{K}}=\mathbf{0}$), zero fake ``parameter energy'' $\frac{1}{2}\bm{\beta}^\top\dot{\mathbf{K}}\bm{\beta}$ enters the body! Every millijoule comes honestly from motors or water minus damper heat.
+  \item \textbf{Ghost Circuit Score $\Gamma_{\mathcal{B}}$ (Eq.~100):} Compares success rate in the rhythmic target wake against a \textbf{scrambled control wake} (same water speed and gust size, $200\times$ noisier timing $D_\gamma = 30$). If adaptation improves $\Gamma_{\mathcal{B}}(\bm{\theta}^*) - \Gamma_{\mathcal{B}}(\bm{\theta}_0) > 0$, the body learned a genuine wake-timing advantage!
+\end{itemize}}
+
+\begin{calcbox}{Computing the Adaptation Contrast $\Gamma_{\mathcal{B}}(\bm{\theta}^*) - \Gamma_{\mathcal{B}}(\bm{\theta}_0)$ From Table~I}
+Using the 64-trial station-holding success percentages in Table~I (bottom row):
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Before learning ($\bm{\theta}_0$):} $\Gamma_{\mathcal{B}}(\bm{\theta}_0) = 68.75\% - 92.19\% = \mathbf{-23.44\%}$ (coherent vortices knock the unadapted fish off station!).
+  \item \textbf{After learning ($\bm{\theta}^*$):} $\Gamma_{\mathcal{B}}(\bm{\theta}^*) = 87.50\% - 92.19\% = \mathbf{-4.69\%}$.
+  \item \textbf{Net adaptation gain:} $\Gamma_{\mathcal{B}}(\bm{\theta}^*) - \Gamma_{\mathcal{B}}(\bm{\theta}_0) = -4.69\% - (-23.44\%) = \mathbf{+18.75\text{ percentage points}}$---a selective coherent-wake station-holding boost! \textit{(Meanwhile, motor work dropped $\sim 31\%$ in \textbf{both} wakes, showing honestly that work savings came partly from reduced internal spring-fighting rather than net wake energy harvesting.)}
+\end{itemize}
+\end{calcbox}
+
+% =========================================================================
+% SECTION 11: COMPLETE CHEAT-SHEET OF ALL 100 EQUATIONS & SCRIPTS
+% =========================================================================
+\section{Quick-Reference Summary Table of All 100 Equations \& Scripts}
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.255\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\caption{Complete 100-equation roadmap of \textit{Fokker--Planck Synthesis of Ghost Circuits} paired with our runnable companion Python scripts in \texttt{scripts/}.}\\
+\toprule
+\textbf{Paper Eqs.} & \textbf{Topic / Module} & \textbf{Companion Script} & \textbf{What It Does in Plain Words} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Paper Eqs.} & \textbf{Topic / Module} & \textbf{Companion Script} & \textbf{What It Does in Plain Words} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Eqs.~(1)--(4) & It\^o SDE \& Euler--Maruyama & \texttt{fpk\_scalar\_ou.py} & Splits noisy motion into average drift $\mathbf{F}\,\Delta t$ and $\sqrt{\Delta t}$ random kicks ($\mathbf{D}=\mathbf{G}\mathbf{G}^\top$). \\
+Eqs.~(5)--(9) & Generator $\mathcal{L}_{\bm{\theta}}$ \& Forward FPK & \texttt{fpk\_scalar\_ou.py} & Evolves the full probability cloud $p(\mathbf{z},t)$ forward via probability current $\partial_t p = -\nabla\cdot\mathbf{j}$. \\
+Eqs.~(10)--(14) & Scalar Velocity Relaxation & \texttt{fpk\_scalar\_ou.py} & Exact mean $v_0 e^{-at}$ and variance $\frac{\sigma^2}{2a}(1-e^{-2at})$ showing how physical $a$ shapes uncertainty. \\
+Eqs.~(15)--(17) & Meaningful Behaviour Cost & All scripts & Scores occupancy $\Pr(\mathbf{z}\in\mathcal{B}_t)$ or expected running + terminal penalty $J(\bm{\theta})$. \\
+Eqs.~(18)--(20) & Backward Adjoint PDE & --- (analytic theory) & Sweeps expected remaining cost-to-go $h(\mathbf{z},t)$ backward from terminal penalty $\Phi$. \\
+Eqs.~(21)--(23) & Master Physical Gradient & \texttt{linear\_ghost\_circuit.py} & Combines forward $p$ and backward $h$ to get $\mathrm{d}J/\mathrm{d}\theta_i$ without solving $n_\theta$ forward PDEs. \\
+Eqs.~(24)--(25) & Slow Outer-Loop Feedback & \texttt{linear\_...} \& \texttt{fish\_...} & Updates dimensionless body parameters $\bm{\xi}_{m+1}$ between trials while holding $\bm{\theta}$ frozen in $t$. \\
+\midrule
+Eqs.~(26)--(29) & Coupled 2-Box Linear SDE & \texttt{linear\_ghost\_circuit.py} & Connects two stable subsystems via off-diagonal $\mathbf{A}_{12},\mathbf{A}_{21},\mathbf{B}_{12},\mathbf{B}_{21}$ under fixed $\mathbf{K}_0$. \\
+Eqs.~(30)--(36) & Forward \& Adjoint Lyapunov & \texttt{linear\_ghost\_circuit.py} & Solves $\mathbf{F}\bm{\Sigma}+\bm{\Sigma}\mathbf{F}^\top+\mathbf{D}=\mathbf{0}$ and $\mathbf{F}^\top\mathbf{P}+\mathbf{P}\mathbf{F}=-\mathbf{L}$ for exact coupling gradients. \\
+Eq.~(37) & $2\times 2$ Benchmark Matrices & \texttt{linear\_ghost\_circuit.py} & Drops cost $1.2607 \to 0.9310$ ($-26.2\%$) over 80 updates while keeping $\alpha(\mathbf{A}),\alpha(\mathbf{F}) \le -0.05$. \\
+\midrule
+Eqs.~(38)--(42) & Planar Fish Kinematics \& $\mathbf{M}(\mathbf{q})$ & \texttt{fish\_fpk\_simulation.py} & Computes link angles $\phi_i$, centres $\mathbf{r}_i$, Jacobians $\mathbf{J}_i,\mathbf{h}_i$, and kinetic energy $\frac{1}{2}\mathbf{v}^\top\mathbf{M}\mathbf{v}$. \\
+Eqs.~(43)--(48) & Springs, Dampers \& Lagrange & \texttt{fish\_fpk\_simulation.py} & Equations of motion $\mathbf{M}\dot{\mathbf{v}}+\mathbf{H} = \mathbf{S}^\top(\bm{\tau}-\mathbf{K}\bm{\beta}-\mathbf{C}\dot{\bm{\beta}})+\mathbf{Q}_f$ with Christoffel bias $\Gamma_{ijk}$. \\
+Eqs.~(49)--(58) & 2-Way Navier--Stokes \& Stress & --- (full CFD theory) & Exact fluid PDEs, no-slip wall, virtual-work load $\mathbf{Q}_f$, and why not to double-count Bernoulli. \\
+Eqs.~(59)--(66) & Stochastic Wake \& Drag Closure & \texttt{fish\_fpk\_simulation.py} & Modal wake SDE, travelling-wave streamfunction $\Psi(x,y,\gamma)$, noisy phase $\gamma$, and quadratic drag. \\
+Eqs.~(67)--(68) & Joint Fish--Water It\^o SDE & \texttt{fish\_fpk\_simulation.py} & Packages $(\mathbf{q}, \mathbf{v}, \gamma)$ into one coupled Markov diffusion. \\
+\midrule
+Eqs.~(69)--(71) & Station Error \& Motor Power & \texttt{fish\_fpk\_simulation.py} & Penalises station drift $e_b^2$, positive servo power $P_{\text{act}}=\sum[\tau_i\dot{\beta}_i]_+$, and bends $> \beta_{\max}$. \\
+Eqs.~(72)--(78) & Fish Sensitivities \& Log-Box & \texttt{fish\_fpk\_simulation.py} & Adjoint spring/damper gradients and log mapping $\bm{\theta} \leftrightarrow \bm{\xi} \in [0,1]^{2(n-1)}$. \\
+Eqs.~(79)--(82) & Particle Ensemble \& CRN Diff & \texttt{fish\_fpk\_simulation.py} & Uses $N=12$ shared-seed particle rollouts to estimate $\nabla_{\bm{\xi}} J$ cleanly without a 16D PDE grid. \\
+\midrule
+Eqs.~(83)--(90) & Single-Joint Wake Resonance & \texttt{wake\_power.py} & Solves 3D FPK moments for exact absorbed wake power $\overline{P}_w$, peaking at $k = I\Omega_s^2$. \\
+Eqs.~(91)--(98) & 4-Link Controller \& Solver & \texttt{fish\_fpk\_simulation.py} & Fixed $1.3\,\text{Hz}$ swimming gait, path-max objective $J_{\text{fish}}$, and semi-implicit solver ($\Delta t=0.008\,\text{s}$). \\
+Eqs.~(99)--(100) & Energy Audit \& GC Score $\Gamma_{\mathcal{B}}$ & \texttt{fish\_fpk\_simulation.py} & Mechanical energy balance $\dot{E}_b$ and coherent-vs-disrupted wake contrast test. \\
+\end{longtable}
+\normalsize
+
+\begin{takeawaybox}{Run All Four Companion Python Scripts Hands-On!}
+All four scripts live in \texttt{scripts/} and require only standard \texttt{numpy} (zero heavy frameworks):
+\begin{enumerate}[leftmargin=1.4em]
+  \item \texttt{python3 scripts/fpk\_scalar\_ou.py} --- Runs 4,000 Euler--Maruyama trajectories and verifies exact FPK mean/variance formulas (Paper Eqs.~1--14).
+  \item \texttt{python3 scripts/linear\_ghost\_circuit.py} --- Solves Forward \& Adjoint Lyapunov equations, checks analytic vs.\ numerical gradients, and runs all 80 Algorithm~1 updates ($1.2607 \to 0.9310$, Paper Eqs.~26--37).
+  \item \texttt{python3 scripts/wake\_power.py} --- Computes single-joint complex-moment resonance power (Paper Eqs.~83--90) and verifies against stochastic simulation across wake noise levels $D_\gamma$.
+  \item \texttt{python3 scripts/fish\_fpk\_simulation.py} --- Simulates the free-swimming 4-link planar fish with Gauss quadrature fluid drag and semi-implicit stepping across 64 unseen coherent-wake trials (Paper Eqs.~38--98).
+\end{enumerate}
+\end{takeawaybox}
+
+\end{document}

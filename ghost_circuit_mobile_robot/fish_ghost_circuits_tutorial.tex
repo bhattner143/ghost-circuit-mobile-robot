@@ -1,0 +1,789 @@
+% IEEE RA-L style research draft. Compile twice with pdfLaTeX.
+% A portable two-column fallback is provided if IEEEtran is not installed.
+\IfFileExists{IEEEtran.cls}{\documentclass[letterpaper,10pt,journal]{IEEEtran}}{%
+\documentclass[letterpaper,10pt,twocolumn]{article}
+\usepackage[margin=0.68in,columnsep=0.23in]{geometry}
+\setlength{\textfloatsep}{9pt plus 3pt minus 2pt}
+\setlength{\floatsep}{9pt plus 3pt minus 2pt}
+\newenvironment{IEEEkeywords}{\par\small\noindent\textbf{Index Terms---}}{\par}}
+\usepackage{amsmath,amssymb,bm,graphicx,booktabs}
+\usepackage{tikz}
+\usepackage{float}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\usetikzlibrary{arrows.meta}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\bq}{\bm q}
+\newcommand{\bv}{\bm v}
+\newcommand{\bz}{\bm z}
+\newcommand{\bt}{\bm\theta}
+\newcommand{\bu}{\bm u}
+\newcommand{\ba}{\bm a}
+\newcommand{\pos}[1]{[#1]_+}
+\title{Fokker--Planck Synthesis of Ghost Circuits}
+\author{Thrishantha Nanayakkara\\ \small Dyson School of Design Engineering, Imperial College London}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A Ghost Circuit (GC) is a transient coupling of dynamical systems poised to exhibit meaningful behaviour autonomously. A deformable fish, for instance, can interact with environmental flow to reduce its actuation demand. We propose a Fokker--Planck--Kolmogorov (FPK) synthesis in which deviations from an observer-defined behaviour provide slow feedback to adjustable physical parameters. A linear example derives exact gradients for off-diagonal state and input couplings under stability constraints. We then develop articulated fish mechanics, fluid--structure interaction, a stochastic wake model and a behavioural objective penalising station error, positive actuator work and excessive bending. Step-by-step derivations connect forward probability evolution, backward expected cost and morphological sensitivities. A single-joint analytic example illustrates wake-frequency matching, while a particle-based four-link simulation demonstrates stiffness and damping adaptation under a fixed controller. Held-out coherent-wake trials reduce positive actuator work by 31.1\% and increase station-holding success from 68.75\% to 87.50\%. These illustrative results do not establish net wake-energy harvesting or experimentally validated swimming performance.
+\end{abstract}
+\begin{IEEEkeywords}
+Embodied intelligence, fish robots, fluid--structure interaction, stochastic dynamics, morphological adaptation, Fokker--Planck equation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Rainbow trout in cylinder wakes exhibit altered body kinematics and reduced axial muscle activity \cite{liaokarman,liaoscience}. Passive upstream propulsion of a flexible fish in a vortex wake has also been demonstrated \cite{beal}. These findings motivate a design question: can morphology be systematically prepared to exploit transient fluid--body interactions under uncertainty?
+
+We use \emph{Ghost Circuit} as an operational hypothesis: a temporary coupling among dynamical systems, poised by their physical or adaptive parameters, increases the probability of an observer-recognised meaningful behaviour. Such a circuit is not necessarily a permanent attractor or an anatomical circuit. Here, meaningful behaviour is holding station in a stream with low actuator work and admissible body deformation. The observer evaluates behaviour; morphology changes on a slower learning timescale. Efficient locomotion alone does not establish a Ghost Circuit.
+
+The proposed contribution comprises (i) an exact, stability-constrained example of adapting couplings between two linear systems; (ii) coupled mechanical and hydrodynamic equations with a distribution-level behavioural objective and FPK sensitivity; and (iii) a reduced-order numerical fish experiment testing the adaptation of torsional morphology. The formulation applies to fish-inspired robots and offers a model of adaptation over longer timescales in biological systems. We adopt a tutorial progression: first probability transport and its backward sensitivity, then an exactly solvable linear example, and finally how to assemble every term of the joint fish--water dynamics and implement the parameter learning algorithm. The fast state-evolution time $t$ and slow design-update index $m$ are distinct throughout.
+
+\section{Fundamentals of Fokker--Planck--Kolmogorov Theory}
+\label{sec:fpk_basics}
+\subsection{From individual trajectories to probability evolution}
+A deterministic dynamical system predicts a trajectory for a given initial condition. In uncertain environments, repeated interactions may produce different trajectories even with the same nominal initial state. Consider a continuous Markov diffusion with state $\bz\in\mathbb R^d$ and fixed morphological parameters $\bt$, governed by the It\^o stochastic differential equation
+\begin{equation}
+\dd\bz=\bm F(\bz,\bt,t)\dd t+
+G(\bz,\bt,t)\dd\bm W_t,
+\label{eq:sde}
+\end{equation}
+Here $\bz\in\mathbb R^d$ is the complete Markov state, $\bt\in\mathbb R^{n_\theta}$ is the vector of $n_\theta$ physical design parameters, $\bm F\in\mathbb R^d$ is the drift (conditional mean state velocity), $G\in\mathbb R^{d\times r}$ is the noise-amplitude matrix and $\bm W_t\in\mathbb R^r$ is a vector of independent standard Wiener processes. Its increments have mean zero and covariance $I_r\dd t$, where $I_r$ is the $r$-dimensional identity. Throughout, bold symbols denote vectors and $\top$ denotes transpose. For a small finite time increment, freezing coefficients at the current state gives the Euler--Maruyama approximation
+\begin{equation}
+\Delta\bz\simeq\bm F\Delta t+G\sqrt{\Delta t}\,\bm\epsilon,
+\quad \bm\epsilon\sim\mathcal N(0,I_r).
+\label{eq:emintro}
+\end{equation}
+The stochastic increment scales with $\sqrt{\Delta t}$, rather than $\Delta t$. The conditional infinitesimal mean and covariance of the state increment are
+\begin{align}
+\E[\Delta\bz\mid\bz(t)=\bz]&=\bm F\Delta t+o(\Delta t),\\
+\operatorname{Cov}[\Delta\bz\mid\bz(t)=\bz]
+&=D\Delta t+o(\Delta t),\quad D=GG^\top .
+\end{align}
+Thus drift describes systematic motion in state space, whereas diffusion describes the spreading and redistribution of uncertainty. The state must include all relevant dynamical variables needed for a Markov description; a temporally correlated fluid disturbance, for example, may require additional wake states.
+
+\subsection{Forward equation and probability current}
+For a smooth test function $h(\bz)$, It\^o's formula gives
+\begin{align}
+\frac{\dd}{\dd t}\E[h(\bz(t))]&=\E[\mathcal L_{\bt}h],\\
+\mathcal L_{\bt}h&=\bm F\cdot\nabla h+\tfrac12D:\nabla^2h.
+\label{eq:generator}
+\end{align}
+Here $\mathcal L_{\bt}$ is the differential operator parameterised by morphology $\bt$, $\nabla h$ is the gradient with respect to the state, $\nabla^2h$ its Hessian, and $D:\nabla^2h=\sum_{ij}D_{ij}\partial_{z_i z_j}h$. The factor $1/2$ arises from the second-order term of It\^o's formula, since the quadratic variation of the noise is $D\dd t$. To see explicitly how the forward equation arises, suppose $p(\bz,t;\bt)$ is the state probability density. Then $\E[h]=\int hp\,\dd\bz$. For any time-independent smooth test function $h$,
+\begin{align}
+\int h\,\partial_t p\,\dd\bz
+&=\int p\left(\sum_iF_i\partial_{z_i}h
++\tfrac12\sum_{ij}D_{ij}\partial_{z_i z_j}h\right)\dd\bz \nonumber\\
+&=\int h\left[-\sum_i\partial_{z_i}(F_ip)
+\right.\nonumber\\
+&\qquad\left.+\tfrac12\sum_{ij}\partial_{z_i z_j}(D_{ij}p)\right]\dd\bz .
+\label{eq:fpkweak}
+\end{align}
+The second equality uses integration by parts once for the drift and twice for the diffusion, with vanishing dual boundary terms. Because $h$ is arbitrary, the forward Fokker--Planck--Kolmogorov (FPK) equation follows \cite{risken}:
+\begin{equation}
+\boxed{\partial_t p=-\sum_i\partial_{z_i}(F_ip)
++\tfrac12\sum_{ij}\partial_{z_i}\partial_{z_j}(D_{ij}p).}
+\label{eq:fpk}
+\end{equation}
+Equivalently, $\partial_t p=\mathcal L_{\bt}^*p$, where $\mathcal L_{\bt}^*$ is the adjoint of the generator. The FPK equation is a conservation law in state space:
+\begin{equation}
+j_i=F_ip-\tfrac12\sum_j\partial_{z_j}(D_{ij}p),
+\quad \partial_t p=-\nabla\cdot\bm j .
+\label{eq:probcurrent}
+\end{equation}
+Given a normalised initial density $p_0$, zero net probability flux through the boundary (or appropriate decay at infinity) preserves total probability. Absorbing boundaries instead permit calculation of exit and failure probabilities. In \eqref{eq:fpk}, $F_i$ denotes the $i$th drift component, $D_{ij}$ the $(i,j)$th element of the diffusion matrix, and $\partial_{z_i z_j}$ a mixed second derivative. Drift transports probability; diffusion spreads or redistributes it. The equation remains meaningful in the weak, measure-valued sense when a smooth density does not exist (e.g. with deterministic initial conditions or degenerate noise). In the deterministic limit $D=0$, it reduces to the state-space continuity equation.
+
+\subsection{Illustrative example}
+Consider a scalar velocity $v$ with linear relaxation and random forcing,
+\begin{equation}
+\dd v=-a v\dd t+\sigma\dd W_t,\qquad a>0.
+\end{equation}
+Here $a$ is a positive relaxation rate (s$^{-1}$), $\sigma$ is the noise amplitude and $W_t$ a scalar Wiener process. Its FPK equation is $\partial_t p=a\partial_v(vp)+(\sigma^2/2)\partial_{vv}p$. Applying the generator in \eqref{eq:generator} to $v$ and $v^2$ gives
+\begin{align}
+\frac{\dd}{\dd t}\E[v]&=-a\E[v],\\
+\frac{\dd}{\dd t}\E[v^2]&=-2a\E[v^2]+\sigma^2.
+\end{align}
+The variance is $\E[v^2]-\E[v]^2$. Solving these two scalar differential equations for deterministic initial velocity $v_0$ yields
+\begin{align}
+\E[v(t)]&=v_0 e^{-at},\\
+\operatorname{Var}[v(t)]&=\frac{\sigma^2}{2a}(1-e^{-2at}).
+\end{align}
+The stationary distribution is Gaussian with zero mean and variance $\sigma^2/(2a)$. This elementary example demonstrates how a physical parameter, here the relaxation rate, shapes a probability distribution rather than merely an individual trajectory.
+
+\subsection{Relevance to Ghost Circuit synthesis}
+Let $\mathcal B_t$ be a set of states recognised as meaningful at time $t$. Its occupancy probability is
+\begin{equation}
+\Pr(\bz(t)\in\mathcal B_t)=\int_{\mathcal B_t}p(\bz,t;\bt)\dd\bz .
+\end{equation}
+A more general behavioural measure is the expected cumulative deviation, with running cost $\ell$ and terminal cost $\Phi$:
+\begin{equation}
+J_0(\bt)=\E\left[\int_0^T\ell(\bz(t),t;\bt)\dd t+
+\Phi(\bz(T);\bt)\right].
+\label{eq:basiccost}
+\end{equation}
+Here $T$ is the trial horizon, $\ell$ the running behavioural cost rate, and $\Phi$ the terminal penalty. Unlike tracking a particular trajectory, this approach accepts multiple compatible behaviours. A trajectory-dependent failure event may require absorption or augmentation of $\bz$ with appropriate path statistics. Changing morphology modifies the drift and potentially diffusion, and consequently the probability of desirable outcomes and their expected cost.
+
+\subsection{Backward expected cost and its adjoint interpretation}
+Add a design regulariser $\lambda R(\bt)$, with nonnegative weight $\lambda$, to \eqref{eq:basiccost}:
+\begin{align}
+J(\bt)={}&\int_0^T\!\int_{\mathcal Z}\ell p\,\dd\bz\dd t
++\int_{\mathcal Z}\Phi p(\bz,T)\dd\bz \nonumber\\
+&+\lambda R(\bt).
+\label{eq:J}
+\end{align}
+Here $\mathcal Z$ is the state space, and the integrands depend on $\bt$ and, for $\ell,p$, on $t$. This is an expectation over repeated encounters with fixed morphology. Define
+\begin{align}
+h(\bz,t)=\E\bigg[&\int_t^T\ell(\bz_s,s;\bt)\dd s \nonumber\\
+&+\Phi(\bz_T;\bt)\,\bigg|\,\bz_t=\bz\bigg].
+\label{eq:costtogo}
+\end{align}
+The scalar field $h$ denotes the expected remaining behavioural cost conditional on the current state. Unlike $p$, it is not a probability density. For a small interval $\Delta t$, the Markov property yields
+\begin{align}
+h(\bz,t)={}&\ell(\bz,t;\bt)\Delta t\nonumber\\
+&+\E[h(\bz_{t+\Delta t},t+\Delta t)\mid\bz_t=\bz]
++o(\Delta t).
+\end{align}
+Applying It\^o's formula, the conditional expected future $h$ is
+$h(\bz,t)+(\partial_t h+\mathcal L_{\bt}h)\Delta t+o(\Delta t)$.
+Cancelling $h$, dividing by $\Delta t$, and taking the limit gives
+\begin{equation}
+\boxed{-\partial_t h=\mathcal L_{\bt}h+\ell,\qquad
+h(\bz,T)=\Phi(\bz;\bt).}
+\label{eq:adj}
+\end{equation}
+At $T$ only the terminal cost remains. The FPK equation propagates probability forward from $p_0$, whereas \eqref{eq:adj} propagates cost-to-go backward from $\Phi$. The same result follows by introducing $h$ as a multiplier for the FPK constraint in the functional $J-\int_0^T\int h(\partial_t p-\mathcal L^*_{\bt}p)\dd\bz\dd t$ and varying $p$. The adjoint is a mathematical sensitivity field, not an additional physical controller.
+
+\subsection{Derivation of the physical-parameter gradient}
+Let $\partial_i=\partial/\partial\theta_i$ at fixed state and time, and let $p_i=\partial_i p$ be the density sensitivity. Differentiation of $\partial_t p=\mathcal L^*_{\bt}p$ gives
+\begin{equation}
+\partial_t p_i=\mathcal L^*_{\bt}p_i+
+(\partial_i\mathcal L^*_{\bt})p.
+\label{eq:densitysens}
+\end{equation}
+For a fixed initial law, $p_i(\bz,0)=0$. The derivative of \eqref{eq:J} contains the unknown terms $\int_0^T\int\ell p_i\dd\bz\dd t+\int\Phi p_i(\bz,T)\dd\bz$. To eliminate them, use \eqref{eq:adj} and \eqref{eq:densitysens}:
+\begin{align}
+\frac{\dd}{\dd t}\int hp_i\dd\bz
+&=\int[-\mathcal L h-\ell]p_i\dd\bz\nonumber\\
+&\quad+\int h[\mathcal L^*p_i+(\partial_i\mathcal L^*)p]\dd\bz\nonumber\\
+&=-\int\ell p_i\dd\bz+
+\int p(\partial_i\mathcal L)h\dd\bz.
+\end{align}
+The last step uses generator duality under compatible boundaries. Integrate from $0$ to $T$ and substitute $h(T)=\Phi$. The desired density-sensitivity terms are thereby expressed using $p$ and $h$ alone. Substituting the generator of \eqref{eq:generator} into the result yields
+\begin{align}
+\frac{\dd J}{\dd\theta_i}={}&
+\int_0^T\!\int_{\mathcal Z}p\left[
+\partial_i\ell+\partial_i\bm F\cdot\nabla h\right.\nonumber\\
+&\left.\qquad+\tfrac12\partial_iD:\nabla^2h
+\right]\dd\bz\dd t\nonumber\\
+&+\int_{\mathcal Z}p(\bz,T)\partial_i\Phi\dd\bz
++\lambda\partial_iR .
+\label{eq:gradient}
+\end{align}
+The three terms inside the integral quantify explicit changes in the running cost, changes in deterministic state evolution, and changes in state uncertainty, respectively. The terminal and regularisation terms account for their direct design dependence. If the initial law depends on design, add $\int h(\bz,0)\partial_i p_0\dd\bz$. Design-dependent moving boundaries require additional terms. This derivation assumes sufficient regularity, integrability and vanishing dual boundary terms; nonsmooth costs or degenerate laws may require a weak formulation or numerical sensitivity estimates.
+
+\subsection{Slow feedback to the design parameters}
+For dimensionless design coordinates $\bm\xi$ and feasible set $\mathcal C$, an outer-loop algorithm implements
+\begin{align}
+\frac{\dd\bm\xi}{\dd s}&=-\eta\nabla_{\bm\xi}J,\label{eq:slowflow}\\
+\bm\xi_{m+1}&=\Pi_{\mathcal C}
+(\bm\xi_m-\eta_m\widehat{\nabla_{\bm\xi}J}).
+\label{eq:update}
+\end{align}
+Here $s$ is slow learning time, $m$ the discrete design-update index, $\eta,\eta_m>0$ learning steps, the hat denotes an estimated gradient and $\Pi_{\mathcal C}$ maps a candidate to the feasible set. For exact unconstrained gradient flow, $\dd J/\dd s=-\eta\|\nabla_{\bm\xi}J\|^2\leq0$. Discrete estimates require feasibility and cost checks. Neither global optimality nor stability under arbitrary rapid switching follows from this inequality. The design is held fixed within each physical encounter, thereby avoiding unaccounted parameter work.
+
+In summary, the forward equation predicts where the coupled system goes; the backward equation evaluates the future cost of those states; the gradient connects the behaviour to physical parameters; and \eqref{eq:update} closes the outer feedback loop. The following linear example demonstrates this process exactly before the fish--water dynamics are assembled.
+
+\section{Linear Ghost Circuit: Coupling Two Stable Systems}
+\label{sec:linear}
+Consider two independent, internally stable linear systems
+$\dot{\bm x}_i=A_i\bm x_i+B_i\bm u_i$ ($i=1,2$).
+When an interaction becomes available, the combined system has
+\begin{align}
+\bm x&=(\bm x_1^\top,\bm x_2^\top)^\top,\quad
+\bm u=(\bm u_1^\top,\bm u_2^\top)^\top,\\
+A(\bt)&=\begin{bmatrix}A_1&A_{12}(\bt)\\ A_{21}(\bt)&A_2\end{bmatrix},\\
+B(\bt)&=\begin{bmatrix}B_1&B_{12}(\bt)\\ B_{21}(\bt)&B_2\end{bmatrix}.
+\label{eq:block}
+\end{align}
+The off-diagonal blocks represent cross-state and cross-input couplings, respectively. In a physical implementation these could arise from compliant connections, load transfer or adjustable transduction; in this example they are generic directed gains, not necessarily passive mechanical elements. At zero coupling the original systems are recovered. A slow feedback from observed behaviour to these blocks can form a functional composite circuit without redesigning the individual subsystems.
+
+\subsection{Stochastic cost and exact FPK synthesis}
+Hold a local state-feedback policy $\bm u=-K_0\bm x$ fixed, with $K_0$ block diagonal, and introduce stochastic forcing:
+\begin{equation}
+\dd\bm x=F(\bt)\bm x\dd t+G\dd\bm W_t,\quad F=A-BK_0,\quad D=GG^\top.
+\end{equation}
+Here $K_0$ contains the fixed local control gains, $F$ is the closed-loop drift matrix and $D$ is the disturbance covariance per unit time. If the subsystems have $n_1,n_2$ states and $m_1,m_2$ inputs, then $A_{ij}\in\mathbb R^{n_i\times n_j}$ and $B_{ij}\in\mathbb R^{n_i\times m_j}$. The parameter vector collects only the adjustable coupling entries. Even when $A_1$ and $A_2$ are Hurwitz, $A(\bt)$ and $F(\bt)$ need not be. Therefore we constrain both spectral abscissae $\alpha(M)=\max_j\operatorname{Re}\lambda_j(M)$ at or below $-\delta$, with $\delta>0$. The two distinct timescales are essential: parameters are fixed during each stationary evaluation, not switched arbitrarily during fast dynamics.
+
+Let $R\succeq0$ penalise deviations from meaningful state and $Q\succ0$ penalise input. Define the stationary cost rate (rather than the divergent infinite integral under persistent noise) as
+\begin{align}
+L&=R+K_0^\top QK_0,\nonumber\\
+J_{\rm lin}(\bt)&=\int \bm x^\top L\bm x\,p_\infty(\bm x;\bt)\dd\bm x
++\lambda\|\bt\|^2 .
+\label{eq:jlin}
+\end{align}
+This is the expectation of $\bm x^\top R\bm x+\bm u^\top Q\bm u$, with regularisation to discourage excessive coupling. The linear FPK equation is
+\begin{equation}
+\partial_t p=-\nabla\cdot(F\bm x p)+\tfrac12 D:\nabla^2p.
+\end{equation}
+If $F$ is Hurwitz and $D\succ0$, its unique stationary density is $\mathcal N(0,\Sigma)$ with
+\begin{equation}
+F\Sigma+\Sigma F^\top+D=0,\quad
+J_{\rm lin}=\operatorname{tr}(L\Sigma)+\lambda\|\bt\|^2 .
+\label{eq:lyap}
+\end{equation}
+Here $\Sigma=\E[\bm x\bm x^\top]$ is the state covariance in the zero-mean stationary regime and $\operatorname{tr}$ is the matrix trace. To derive \eqref{eq:lyap}, apply It\^o's product rule to $\bm x\bm x^\top$. The two drift terms are $F\bm x\bm x^\top+\bm x\bm x^\top F^\top$ and the quadratic noise variation contributes $D\dd t$. Taking expectations gives $\dot\Sigma=F\Sigma+\Sigma F^\top+D$, and stationarity sets $\dot\Sigma=0$. The same result follows by integrating the FPK equation against $\bm x\bm x^\top$. The cost follows from $\E[\bm x^\top L\bm x]=\operatorname{tr}(L\Sigma)$. Thus discretisation of the probability PDE is unnecessary.
+
+For the stationary adjoint, let $h(\bm x)=\bm x^\top P\bm x$, where
+\begin{equation}
+F^\top P+PF=-L.
+\label{eq:linadj}
+\end{equation}
+Then $\mathcal L h=-\bm x^\top L\bm x+\operatorname{tr}(PD)$ and $\operatorname{tr}(PD)=\operatorname{tr}(L\Sigma)$. The quadratic corrector $h$ solves the centred stationary backward cost equation; $P$ is a symmetric positive-semidefinite sensitivity matrix, not the state covariance. To see how the adjoint eliminates the unknown covariance derivative $\Sigma_i=\partial_i\Sigma$, differentiate \eqref{eq:lyap} at fixed $D,L$:
+\begin{equation}
+F\Sigma_i+\Sigma_iF^\top=-(F_i\Sigma+\Sigma F_i^\top).
+\end{equation}
+Since $L=-(F^\top P+PF)$, cyclic invariance of trace gives
+\begin{align}
+\operatorname{tr}(L\Sigma_i)
+&=-\operatorname{tr}[P(F\Sigma_i+\Sigma_iF^\top)]\nonumber\\
+&=\operatorname{tr}[P(F_i\Sigma+\Sigma F_i^\top)].
+\end{align}
+Thus differentiating \eqref{eq:jlin} gives
+\begin{align}
+F_i&=\partial_{\theta_i}A-(\partial_{\theta_i}B)K_0,\nonumber\\
+g_i&=\partial_{\theta_i}J_{\rm lin}\nonumber\\
+&=\operatorname{tr}[P(F_i\Sigma+\Sigma F_i^\top)]+2\lambda\theta_i.
+\label{eq:lingrad}
+\end{align}
+This specifies feedback to every adjustable element of $A$ and $B$. In particular the unregularised matrix gradients are $2P\Sigma$ and $-2P\Sigma K_0^\top$, respectively, restricted to the permitted blocks. Let $\mathcal C_{\rm lin}$ be the box of allowed couplings. Algorithm~\ref{alg:linear} specifies how the gradient is returned to the permitted elements of both $A$ and $B$.
+
+\begin{algorithm}[t]
+\centering
+\begin{minipage}{0.96\columnwidth}
+\hrule\vspace{3pt}
+\textbf{Stable linear GC synthesis}\\
+\textbf{Input:} $A_i,B_i,K_0,D,R,Q$, coupling box, $\delta$, $\lambda$, stable $\bt_0$, number of updates $N_m$.\\
+\textbf{Output:} learned $A(\bt),B(\bt)$ and cost history.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item For each $m=0,\ldots,N_m-1$, assemble $A,B,F$.
+\item Solve \eqref{eq:lyap} for $\Sigma$ and \eqref{eq:linadj} for $P$.
+\item Evaluate $J_{\rm lin}$ and all $g_i$ using \eqref{eq:lingrad}; keep the original diagonal blocks fixed.
+\item Initialise trial step $\eta=0.8$. For up to 20 trials, propose
+\[
+\bt'=\Pi_{\mathcal C_{\rm lin}}(\bt_m-\eta\bm g).
+\]
+\item Compute $A',B',F'$. If $\max\{\alpha(A'),\alpha(F')\}>-\delta$, halve $\eta$ and repeat the proposal. Otherwise solve the covariance equation for $\Sigma'$ and compute $J_{\rm lin}'$.
+\item If $J_{\rm lin}'<J_{\rm lin}-10^{-12}$, accept $\bt_{m+1}=\bt'$; otherwise halve $\eta$ and repeat the proposal and stability check, without reinitialising $\eta$.
+\item If no trial is accepted, retain $\bt_{m+1}=\bt_m$.
+\end{enumerate}
+\vspace{2pt}\hrule
+\end{minipage}
+\caption{Projected gradient feedback to the cross-state and cross-input couplings, as implemented in the linear benchmark.}
+\label{alg:linear}
+\end{algorithm}
+
+A stable initial design and this acceptance rule ensure that every accepted frozen $A$ and $F$ retains the imposed stability margin, not stability under arbitrary fast switching. Note that the stability test concerns both open-loop and closed-loop composite dynamics.
+
+\subsection{Reproducible numerical experiment}
+Choose two scalar systems, in dimensionless units:
+\begin{align}
+A&=\begin{bmatrix} -0.35&a_{12}\\a_{21}&-1.20\end{bmatrix},\quad
+B=\begin{bmatrix}1&b_{12}\\b_{21}&1\end{bmatrix},\nonumber\\
+K_0&=\operatorname{diag}(0.65,0.25),\quad
+D=\begin{bmatrix}.60&.18\\.18&.20\end{bmatrix},\nonumber\\
+R&=\operatorname{diag}(4,.5),\quad Q=.2I.
+\end{align}
+Initial coupling is zero, $\lambda=.04$, $\delta=.05$, and all four design gains lie in $[-1.5,1.5]$. For example $a_{12}=a_{21}=1$ would make $A$ unstable despite its stable diagonal elements. The algorithm instead learns beneficial asymmetric couplings.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Figs/linear_learning.pdf}
+\caption{Exact stationary FPK synthesis of two initially uncoupled systems. Cost, off-diagonal gains and spectral abscissae on the slow learning timescale. Neither stability margin is violated.}
+\label{fig:linear_learning}
+\end{figure}
+The provided \texttt{linear\_ghost\_circuit.py} solves both Lyapunov equations, checks the gradient numerically, and performs 80 updates. Figure~\ref{fig:linear_learning} shows a cost reduction from 1.2607 to 0.9310 (26.2\%). The learned gains $(a_{12},a_{21},b_{12},b_{21})=(-1.312,0.864,0.328,-0.561)$ yield $\alpha(A)=-.775$ and $\alpha(F)=-1.225$. Independent Euler--Maruyama trials (256 paths, 30 time units, $\Delta t=.01$, stationary initialisation) give estimated cost rates $1.290\pm.020$ and $.944\pm.009$ (mean $\pm$ standard error). An alternative disturbance covariance $D'=\left[\begin{smallmatrix}.5&.12\\.12&.3\end{smallmatrix}\right]$ gives exact costs $1.074$ and $.911$ without retraining. These results demonstrate beneficial task-specific coupling, not a proof that arbitrary interactions are beneficial. Since fixed $K_0$ makes only $A-BK_0$ identifiable from closed-loop state dynamics, the individual gains may be non-unique; regularisation and constraints select a representative design. An actual robot would require physical coupling constraints and accounting for the energy of adjusting gains.
+
+\section{Ghost circuits: fingertip curvature and tactile perception}
+A mass-normalised tissue network has displacement $q\in\mathbb{R}^{36}$,
+six 3-D receptor nodes $\mathcal R$, and state $x=(q^\top,\dot q^\top)^\top$.
+The nail is a circular arc with curvature $\kappa=\theta/(4\,\mathrm{mm})$.
+For a node selector $E_i$ and normalised transverse position $\xi_i=x_i/(4\,\mathrm{mm})$,
+\begin{align}
+\ddot q+C_\theta\dot q+K_\theta q &= f_e(t),\\
+a_i &= E_i^\top n_i,\quad n_i=(\sin(\theta\xi_i),\cos(\theta\xi_i),0)^\top,\\
+K_\theta&=K_0+k_n\sum_{i\in\mathcal R}a_i a_i^\top,\\
+C_\theta&=C_0+c_n\sum_{i\in\mathcal R}a_i a_i^\top.
+\end{align}
+The index $e$ denotes fine texture, coarse texture or slip-like shear; the
+stochastic forcing is idealised as zero-mean white acceleration.
+\begin{align}
+dx&=A_\theta x\,dt+G_e\,dW_t,\quad y=Hx,\\
+A_\theta&=\begin{bmatrix}0&I\\-K_\theta&-C_\theta\end{bmatrix},\qquad D_e=G_eG_e^\top .
+\end{align}
+The FPK equation and stationary covariance (for Hurwitz $A_\theta$) are
+\begin{align}
+\partial_t p_e&=-\nabla\cdot(A_\theta x p_e)+\tfrac12 D_e:\nabla^2p_e,\\
+A_\theta\Sigma_e+\Sigma_eA_\theta^\top+D_e&=0,\quad V_e=H\Sigma_eH^\top.
+\end{align}
+The reward is a mean squared Frobenius distance (three pairs),
+\begin{equation}
+\mathcal J(\theta)=\tfrac13\sum_{e<f}\|V_e-V_f\|_F^2 .
+\end{equation}
+For fixed $D_e$ and $H$, the sensitivity $S_e=\partial\Sigma_e/\partial\theta$
+satisfies
+\begin{align}
+A_\theta S_e+S_e A_\theta^\top
+&=-(A_\theta'\Sigma_e+\Sigma_e A_\theta'{}^\top),\\
+\mathcal J'&=\tfrac23\sum_{e<f}\langle V_e-V_f,H(S_e-S_f)H^\top\rangle_F,\\
+\theta_{m+1}&=\Pi_{[0.05,1]}(\theta_m+\eta_m\mathcal J'),
+\end{align}
+with backtracking and rejection of any non-improving or insufficiently
+stable proposal. The simulated reward increased from 0.049894 to
+0.065581 mm$^4$ (31.4\%) in 17 accepted updates, reaching the upper bound.
+The demonstrated outcome is separation of modelled receptor covariance
+signatures, not validated classification or grasp stability.
+\section{Mechanical Model of the Fish}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.66,>=Latex]
+\draw[->,gray] (0,2.2)--(5.7,2.2) node[right,black] {flow};
+\foreach \y in {.2,1.4,-.8}{\draw[->,gray!65] (0,\y)--(.55,\y);}
+\filldraw[fill=gray!25] (1,.4) circle (.38);
+\node[font=\scriptsize] at (1,-.32) {cylinder};
+\foreach \x/\y in {1.9/1.25,3.5/1.25,5.1/1.25}{
+\draw[blue!65!black,->] (\x+.25,\y) arc (0:310:.25);}
+\foreach \x in {2.7,4.3}{
+\draw[blue!65!black,->] (\x+.25,-.38) arc (0:-310:.25);}
+\coordinate (a) at (2.15,.42);
+\coordinate (b) at (3.02,.58);
+\coordinate (c) at (3.91,.47);
+\coordinate (d) at (4.77,.10);
+\coordinate (e) at (5.56,.27);
+\draw[line width=5pt,teal!65!black,line cap=round] (a)--(b)--(c)--(d)--(e);
+\foreach \p in {b,c,d}{\fill[white] (\p) circle (.08);\draw (\p) circle (.08);}
+\draw[fill=teal!30] (e)--(5.94,.55)--(5.94,.00)--cycle;
+\node[font=\scriptsize,above] at (3.5,.67) {$k_i,c_i$};
+\node[font=\scriptsize,below] at (4,-.9) {articulated fish};
+\draw[->] (.1,-1.3)--(.85,-1.3) node[right] {$x$};
+\draw[->] (.1,-1.3)--(.1,-.55) node[above] {$y$};
+\end{tikzpicture}
+\caption{Conceptual top view. The fish faces upstream, while vortices convect downstream. The body comprises inertial links connected by tunable torsional springs and dampers. Not to scale.}
+\label{fig:fish}
+\end{figure}
+Consider $n$ planar rigid links of length $l_i$ (m), mass $m_i$ (kg) and centroidal inertia $I_i$ (kg m$^2$). Let $\bq=(x,y,\psi,\beta_1,\ldots,\beta_{n-1})^\top$, where $(x,y)$ is head position, $\psi$ is head orientation and $\beta_i$ are relative joint angles. Positive $x$ points downstream; the fish faces upstream when $\psi=0$. Link axes point from head to tail:
+\begin{align}
+\phi_i&=\psi+\sum_{j<i}\beta_j,\\
+\bm t_i&=(\cos\phi_i,\sin\phi_i)^\top,\\
+\bm r_i&=(x,y)^\top+\sum_{j<i}l_j\bm t_j
++\tfrac12 l_i\bm t_i.
+\end{align}
+The configuration has $n+2$ degrees of freedom: two translations, one global orientation and $n-1$ relative angles. The centre Jacobian $J_i=\partial\bm r_i/\partial\bq\in\mathbb R^{2\times(n+2)}$ and angular Jacobian $\bm h_i=\nabla_{\bq}\phi_i\in\mathbb R^{n+2}$ map generalised velocity $\bv=\dot{\bq}$ to link motion: $\dot{\bm r}_i=J_i\bv$, $\dot\phi_i=\bm h_i^\top\bv$. Thus the translational and rotational kinetic energies sum to
+\begin{align}
+\mathcal T&=\tfrac12\sum_i
+[m_i\dot{\bm r}_i^\top\dot{\bm r}_i+I_i\dot\phi_i^2]\nonumber\\
+&=\tfrac12\bv^\top M(\bq)\bv ,
+\end{align}
+where the mass matrix is
+\begin{equation}
+M(\bq)=\sum_{i=1}^n(m_i J_i^\top J_i+I_i\bm h_i\bm h_i^\top).
+\end{equation}
+Let $S=[0_{(n-1)\times3}\ I_{n-1}]$ select the joint coordinates $\bm\beta=S\bq$, so $\dot{\bm\beta}=S\bv$. Matrices $K=\mathrm{diag}(k_i)$ and $C=\mathrm{diag}(c_i)$ collect torsional stiffnesses $k_i>0$ (N m/rad) and damping coefficients $c_i\geq0$ (N m s/rad), respectively. For straight rest angles, the elastic potential is $V_s=\bm\beta^\top K\bm\beta/2$. The Rayleigh dissipation function is $\mathcal R_d=\dot{\bm\beta}^\top C\dot{\bm\beta}/2$. The generalised passive forces follow by differentiating these energies:
+\begin{equation}
+-\nabla_{\bq}V_s=-S^\top K\bm\beta,\quad
+-\nabla_{\bv}\mathcal R_d=-S^\top C\dot{\bm\beta}.
+\end{equation}
+Active joint torques $\bm\tau\in\mathbb R^{n-1}$ (N m) are generated by a fixed feedback policy. The transpose $S^\top$ maps joint torques into generalised forces by virtual work. Applying the Euler--Lagrange equation
+\begin{equation}
+\frac{\dd}{\dd t}\nabla_{\bv}\mathcal T-
+\nabla_{\bq}\mathcal T+\nabla_{\bq}V_s
+=S^\top\bm\tau-\nabla_{\bv}\mathcal R_d+\bm Q_f
+\end{equation}
+then gives the equations of motion
+\begin{align}
+\dot{\bq}&=\bv,\\
+M\dot{\bv}+H(\bq,\bv)&=
+S^\top(\bm\tau-KS\bq-CS\bv)+\bm Q_f.
+\label{eq:body}
+\end{align}
+Here $\bm Q_f$ is the generalised hydrodynamic load (force for translations and torque for angles), and $H$ collects configuration-dependent inertial bias terms. Specifically $H_i=\sum_{jk}\Gamma_{ijk}v_jv_k$, with
+\begin{equation}
+\Gamma_{ijk}=\tfrac12(\partial_{q_k}M_{ij}
++\partial_{q_j}M_{ik}-\partial_{q_i}M_{jk}).
+\end{equation}
+Neutral buoyancy and planar motion are assumed. Unlike a wheeled robot, the fish can translate laterally. The tunable morphology is
+\begin{equation}
+\bt=(k_1,\ldots,k_{n-1},c_1,\ldots,c_{n-1})^\top .
+\end{equation}
+Morphology is fixed during each trial. This avoids unaccounted work associated with varying stiffness during motion.
+
+\section{Hydrodynamics and Fluid--Body Coupling}
+\subsection{Incompressible Navier--Stokes equations}
+Let $\bu(\bm r,t)$ be water velocity (m/s) at spatial point $\bm r$, $p_f$ fluid pressure (Pa), $\rho$ density (kg/m$^3$) and $\mu_f$ dynamic viscosity (Pa s). In the configuration-dependent fluid domain $\Omega_f(\bq)$, the incompressible Newtonian momentum and mass-conservation equations are
+\begin{align}
+\rho(\partial_t\bu+\bu\cdot\nabla\bu)
+&=-\nabla p_f+\mu_f\nabla^2\bu+\rho\bm g,\\
+\nabla\cdot\bu&=0.
+\label{eq:ns}
+\end{align}
+The acceleration on the left of \eqref{eq:ns} combines local time variation and convection by the fluid itself. The right side contains pressure-gradient, viscous and body forces; $\bm g$ is gravitational acceleration. In a horizontal planar model the gravity term can be omitted or absorbed in hydrostatic pressure. The spatial derivative $\nabla$ here differs from the state-space derivative in FPK; $\nabla^2\bu$ is the vector Laplacian. The zero-divergence constraint enforces local volume conservation. Prescribe inlet velocity $U_0\bm e_x$ (or measured unsteady inflow), no slip on the cylinder and channel walls, and a suitable downstream outflow condition. On the moving wetted surface $\partial B_i$ of each link,
+\begin{equation}
+\bu(\bm r,t)=J_i\bv+\dot\phi_i\bm e_z\times(\bm r-\bm r_i).
+\end{equation}
+With $\bm n$ pointing from solid into fluid, the fluid stress and loads are
+\begin{align}
+\Sigma_f&=-p_f\mathbb I+\mu_f(\nabla\bu+\nabla\bu^\top),\\
+\bm F_i&=\int_{\partial B_i}\Sigma_f\bm n\,\dd A,\\
+T_i&=\int_{\partial B_i}[(\bm r-\bm r_i)\times
+(\Sigma_f\bm n)]_z\,\dd A,\\
+\bm Q_f&=\sum_i(J_i^\top\bm F_i+\bm h_iT_i).
+\label{eq:loads}
+\end{align}
+Here $\Sigma_f$ is the Cauchy stress tensor, $\dd A$ a surface-area element, $\bm F_i$ the resulting fluid force and $T_i$ the out-of-plane moment about the link centre. To derive the final line, take virtual changes $\delta\bm r_i=J_i\delta\bq$ and $\delta\phi_i=\bm h_i^\top\delta\bq$. The virtual fluid work is
+\begin{align}
+\delta W_f&=\sum_i(\bm F_i^\top\delta\bm r_i+T_i\delta\phi_i)\nonumber\\
+&=\left[\sum_i(J_i^\top\bm F_i+\bm h_iT_i)\right]^\top\delta\bq.
+\end{align}
+By definition $\delta W_f=\bm Q_f^\top\delta\bq$, yielding the generalised load mapping without adding an artificial thrust. For a two-dimensional calculation the integrals are per unit span; a specified effective span converts them to forces and moments. Equations~\eqref{eq:body}--\eqref{eq:loads} define two-way fluid--structure coupling. The fish changes the fluid boundary; fluid loads change its configuration. Pressure already includes reactive fluid-inertia effects, so a separate added-mass force must not be added to the fully resolved stress.
+
+\subsection{Bernoulli's relation and its limitations}
+In the steady inviscid limit of the momentum equation, integration along a streamline gives
+\begin{equation}
+p_f+\tfrac12\rho\|\bu\|^2+\rho g z_h=B,
+\label{eq:bern}
+\end{equation}
+where $z_h$ denotes elevation. In an unsteady irrotational region with $\bu=\nabla\varphi$,
+\begin{equation}
+\partial_t\varphi+\tfrac12\|\nabla\varphi\|^2+
+p_f/\rho+g z_h=B(t).
+\end{equation}
+At equal elevation and comparable streamline constants, local pressure differences can scale as $\Delta p=p_+-p_-\simeq\rho(U_-^2-U_+^2)/2$, which helps explain bending loads. However, steady Bernoulli cannot infer pressures across arbitrary vortical streamlines or predict wake shedding. It is not a second independent fluid equation to enforce alongside Navier--Stokes, and pressure estimated by Bernoulli must not be added again to resolved stress loads.
+
+\subsection{Reduced stochastic wake model}
+A probability PDE over every discretised fluid degree of freedom is prohibitively large. Retain a finite set of divergence-free modes, identified from CFD or particle image velocimetry,
+\begin{equation}
+\bu(\bm r,t)=\overline{\bu}(\bm r)+\sum_{j=1}^r a_j(t)\bm\chi_j(\bm r).
+\end{equation}
+A Galerkin or fitted closure of the fluid dynamics has the general form
+\begin{equation}
+\dd\ba=[\bm b+A\ba+\mathcal N(\ba,\ba)
++\bm g_c(\bq,\bv,\ba)]\dd t+G_a\dd\bm W_a,
+\label{eq:wake}
+\end{equation}
+Here $a_j$ is the amplitude of the $j$th divergence-free mode $\bm\chi_j$, $r$ is the number of modes, and $\overline{\bu}$ is mean flow. In the closure, $\bm b,A$ describe constant and linear drift, $\mathcal N$ is a quadratic interaction, $G_a$ specifies stochastic forcing and $\bm g_c$ models feedback of the fish on the wake. A moving-domain basis or immersed-boundary projection is required to identify the terms consistently.
+
+An inexpensive initial benchmark uses a prescribed travelling cross-flow with streamfunction
+\begin{align}
+\Psi(x,y,\gamma)&=U_0 y+A_w f(y)\cos(\kappa x-\gamma),\\
+\bu_w&=(\partial_y\Psi,-\partial_x\Psi)^\top,\\
+\dd\gamma&=\Omega_s\dd t+\sqrt{2D_\gamma}\dd W_\gamma.
+\label{eq:phase}
+\end{align}
+Here $\Psi$ is a streamfunction (m$^2$/s), $U_0$ mean stream speed (m/s), $f(y)$ a smooth dimensionless wake envelope, $A_w$ an amplitude (m$^2$/s), $\kappa$ spatial wavenumber (rad/m), $\Omega_s=2\pi f_s$ shedding angular frequency (rad/s), $f_s$ frequency (Hz), $D_\gamma$ phase diffusivity (rad$^2$/s), and $W_\gamma$ a scalar Wiener process. Differentiating $\Psi$ gives the explicit velocity components
+\begin{align}
+u_{w,x}&=U_0+A_w f'(y)\cos(\kappa x-\gamma),\\
+u_{w,y}&=A_w\kappa f(y)\sin(\kappa x-\gamma).
+\label{eq:wakevelocity}
+\end{align}
+The mixed partial derivatives of $\Psi$ commute, so $\partial_x u_{w,x}+\partial_y u_{w,y}=0$. The phase increment has conditional mean $\Omega_s\Delta t$ and variance $2D_\gamma\Delta t$. Thus the wake remains incompressible at each phase realisation, while uncertainty in its temporal evolution is represented by diffusion. The phase is periodic modulo $2\pi$. The shedding frequency can be measured or parameterised by $St=f_s D_c/U_0$, for cylinder diameter $D_c$. This is an incompressible kinematic surrogate, not an exact Navier--Stokes solution, and has no feedback from fish to wake.
+
+A simple one-way force closure uses relative velocity $\bm w_i=\bu_w(\bm r_i)-J_i\bv$, tangential projection $w_{t,i}=\bm t_i^\top\bm w_i$ and normal projection $w_{n,i}=\bm n_i^\top\bm w_i$, with $\bm n_i=(-\sin\phi_i,\cos\phi_i)^\top$:
+\begin{equation}
+\bm F_i=\tfrac12\rho(C_{t,i}A_{t,i}|w_{t,i}|w_{t,i}\bm t_i+
+ C_{n,i}A_{n,i}|w_{n,i}|w_{n,i}\bm n_i).
+\end{equation}
+Here $C_{t,i},C_{n,i}$ are dimensionless drag coefficients and $A_{t,i},A_{n,i}$ effective projected areas (m$^2$). The relative velocity determines both the sign and magnitude of the local force; each contribution is quadratic in its projected velocity. Distributed quadrature points along the links permit fluid moments to be estimated using local point velocities. At a point with Jacobian $J_{i,a}$ (quadrature index $a$), the generalised force contribution is $J_{i,a}^\top\bm F_{i,a}$, which already accounts for the force's moment about the head and the joints. Drag coefficients and areas require calibration. This resistive surrogate neglects reactive and circulatory loading and may miss actual thrust production; the fully coupled model remains necessary for quantitative claims.
+
+\section{Stochastic Dynamics and FPK Equation}
+Let $\bz=(\bq,\bv,\ba)$, or $\bz=(\bq,\bv,\gamma)$ for the travelling-wave model. In It\^o form,
+\begin{align}
+\dd\bq&=\bv\dd t,\\
+\dd\bv&=M^{-1}[S^\top(\bm\tau-KS\bq-CS\bv)
++\bm Q_f-H]\dd t\nonumber\\
+&\quad+M^{-1}G_F\dd\bm W_F .
+\end{align}
+$G_F$ is a generalised force-noise amplitude. Independent noise is assumed unless correlations are explicitly modelled. Combining these equations with the stochastic wake model gives the joint Markov diffusion in \eqref{eq:sde}, with drift assembled from the mechanical and wake dynamics. The diffusion matrix is $D=GG^\top$; for independent force and wake disturbances, its blocks on $\bv$ and $\ba$ are $M^{-1}G_FG_F^\top M^{-\top}$ and $G_aG_a^\top$, respectively, with zero direct diffusion on $\bq$. For the phase model, the wake block is the scalar $2D_\gamma$.
+
+The joint state density $p(\bz,t;\bt)$ evolves according to the FPK equation \eqref{eq:fpk} and the probability current \eqref{eq:probcurrent} introduced in Section~\ref{sec:fpk_basics}. This density differs from fluid pressure $p_f$. Impose periodic phase boundaries, decay on unbounded coordinates and physically appropriate conditions elsewhere. Failure may be represented by absorption. The generator \eqref{eq:generator} and its adjoint will be used to derive the sensitivity to morphology. Morphology modifies the mechanical drift and, in a two-way model, indirectly reshapes the wake distribution.
+
+\section{Behavioural Deviation and Morphological Synthesis}
+\subsection{Observer-defined meaningful behaviour}
+Let $(x_*,y_*)$ be a target station in the wake and $\psi_*=0$ upstream alignment. No exact tail trajectory is prescribed: any admissible undulation that maintains station with low actuation is acceptable. Define
+\begin{align}
+e_b^2={}&w_x(x-x_*)^2+w_y(y-y_*)^2\nonumber\\
+&+w_\psi[1-\cos(\psi-\psi_*)]+w_v\|(\dot x,\dot y)\|^2,\\
+P_{\rm act}={}&\sum_{i=1}^{n-1}\pos{\tau_i\dot\beta_i},\\
+\ell={}&P_{\rm act}+e_b^2+
+ w_\beta\sum_i\pos{|\beta_i|-\beta_{\max}}^2 .
+\label{eq:ell}
+\end{align}
+Here $[a]_+=\max(0,a)$. The nonnegative weights $w_x,w_y,w_\psi,w_v$ convert position, heading and speed deviations into a cost rate $e_b^2$; $w_\beta$ penalises joint excursions above $\beta_{\max}$, the admissible bending threshold. $P_{\rm act}$ is the positive mechanical power summed over actuators, and the weights give each running term units of power. Positive mechanical work is not electrical or metabolic energy. Regeneration is not credited. The finite-horizon objective is the general expected cost \eqref{eq:J}, evaluated using the fish state and the rate \eqref{eq:ell}. The terminal cost $\Phi$ penalises displacement and failure; $R$ penalises impractical morphology. A full-trajectory failure event needs absorption or state augmentation. Terminal occupancy of a target region is not equivalent to success throughout the trial.
+
+\subsection{Morphological sensitivity for the fish}
+The general adjoint field $h$ satisfies \eqref{eq:adj}, with the fish-specific running and terminal costs. The drift $\bm F_v$ of the generalised velocity is obtained by solving \eqref{eq:body}:
+\begin{equation}
+\bm F_v=M^{-1}[S^\top(\bm\tau-K\bm\beta-C\dot{\bm\beta})
++\bm Q_f-H].
+\label{eq:fishdrift}
+\end{equation}
+For fixed mass, controller and instantaneous fluid state, changing one stiffness or damping at fixed $\bz$ modifies this drift directly:
+\begin{align}
+\partial_{k_i}\bm F_v&=-M^{-1}S^\top\bm e_i\beta_i,\\
+\partial_{c_i}\bm F_v&=-M^{-1}S^\top\bm e_i\dot\beta_i .
+\label{eq:mechanicalsens}
+\end{align}
+Here $\bm e_i$ is the $i$th unit vector in joint space. These equations follow from $\partial_{k_i}K=\bm e_i\bm e_i^\top$ and $\partial_{c_i}C=\bm e_i\bm e_i^\top$. If $G_F,G_a$ and mass are independent of morphology then $\partial_iD=0$ at fixed state. The derivatives of any explicitly design-dependent controller, mass or fluid closure must also be included. Even when $\partial_iD=0$, morphology influences uncertainty by altering state transport. In the reduced model, with a fixed controller and cost, the direct $\partial_i\ell$ and $\partial_i\Phi$ terms vanish; the gradient is mediated by the mechanical drift and the design bounds, with any regularisation added separately. More explicitly, the velocity component of the adjoint gradient is $\nabla_{\bv}h$. Substituting \eqref{eq:mechanicalsens} into \eqref{eq:gradient} gives the unregularised sensitivities
+\begin{align}
+\partial_{k_i}J_0
+&=-\int_0^T\E_p[\beta_i\,\bm e_i^\top SM^{-\top}
+\nabla_{\bv}h]\,\dd t,\\
+\partial_{c_i}J_0
+&=-\int_0^T\E_p[\dot\beta_i\,\bm e_i^\top SM^{-\top}
+\nabla_{\bv}h]\,\dd t.
+\label{eq:fish_fullgradient}
+\end{align}
+These are the feedback signals to the individual springs and dampers. Their signs depend on the correlation of bending displacement or velocity with the future behavioural-cost sensitivity, rather than on a universal preference for softer or stiffer joints. For the general regularised objective, add $\lambda\partial_{k_i}R$ or $\lambda\partial_{c_i}R$.
+
+For positive stiffness and damping values with bounds $\theta_{i,\min}$ and $\theta_{i,\max}$, use log-normalised coordinates
+\begin{align}
+\xi_i&=\frac{\log(\theta_i/\theta_{i,\min})}
+{\log(\theta_{i,\max}/\theta_{i,\min})},\\
+\theta_i&=\theta_{i,\min}\exp\left[
+\xi_i\log\frac{\theta_{i,\max}}{\theta_{i,\min}}\right].
+\label{eq:logmap}
+\end{align}
+The chain rule gives $\partial_{\xi_i}J=\partial_{\theta_i}J\,\theta_i\log(\theta_{i,\max}/\theta_{i,\min})$. This scales both mechanical parameters to the same dimensionless design box $\mathcal C=[0,1]^{2(n-1)}$, preserves positivity, and permits an update using \eqref{eq:update}. The projection is coordinatewise clipping for this box. In the four-link example the design has six independently adjustable coordinates.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Latex, every node/.style={font=\footnotesize},node distance=5mm]
+\node[draw,rounded corners,minimum width=36mm] (a) at (0,0) {Morphology $K,C$};
+\node[draw,rounded corners,minimum width=36mm] (b) at (0,-.85) {Fish--water dynamics};
+\node[draw,rounded corners,minimum width=36mm] (c) at (0,-1.7) {FPK density $p$};
+\node[draw,rounded corners,minimum width=36mm] (d) at (0,-2.55) {Behavioural cost $J$};
+\node[draw,rounded corners,minimum width=36mm] (e) at (0,-3.4) {Adjoint / gradient};
+\draw[->] (a)--(b);\draw[->] (b)--(c);
+\draw[->] (c)--(d);\draw[->] (d)--(e);
+\draw[->] (e.west)--++(-.6,0)|-(a.west);
+\node[align=center,anchor=west] at (1.9,-2.55) {Meaningful\\behaviour};
+\draw[<-] (d.east)--(1.9,-2.55);
+\end{tikzpicture}
+\caption{Two-timescale synthesis. Behavioural deviations provide a learning signal to alter future fluid--body interactions.}
+\end{figure}
+\subsection{Particle approximation and optional agentic search}
+For high-dimensional reduced dynamics, propagate $N$ particles by Euler--Maruyama:
+\begin{equation}
+\bz_{j+1}^{(r)}=\bz_j^{(r)}+\bm F_j^{(r)}\Delta t+
+G_j^{(r)}\sqrt{\Delta t}\,\bm\epsilon_j^{(r)},
+\end{equation}
+where $j$ is the physical time-step index, superscript $(r)$ labels a trajectory, and $\bm\epsilon_j^{(r)}$ are independent standard Gaussian increments. The empirical probability measure
+\begin{equation}
+\widehat p_N(\bz,t)=\frac{1}{N}\sum_{r=1}^N
+\delta(\bz-\bz^{(r)}(t))
+\end{equation}
+uses the Dirac measure $\delta$ at each trajectory state. Substituting this measure into \eqref{eq:J} yields
+\begin{align}
+\widehat J_N={}&\frac1N\sum_{r=1}^N
+\left[\int_0^T\ell(\bz^{(r)}(t),t;\bt)\dd t\right.\nonumber\\
+&\left.+\Phi(\bz^{(r)}(T);\bt)\right]+\lambda R(\bt).
+\end{align}
+For independent particles this estimates the expectation for the discretised model. Under suitable numerical convergence conditions the law approaches the FPK law as the ensemble increases and step decreases. No high-dimensional probability grid is needed. Paired finite differences with perturbation $a>0$ in dimensionless design coordinates give
+\begin{equation}
+\widehat g_i=
+\frac{\widehat J(\bm\xi+a\bm e_i)-\widehat J(\bm\xi-a\bm e_i)}{2a}.\label{eq:pairedgradient}
+\end{equation}
+Here $\bm e_i$ is the unit vector in design space (distinct from the joint-space vector). Both evaluations use the same random initial conditions and Wiener increments, often reducing the variance of the difference relative to independent noise. Near a box boundary, clip the two perturbations and divide by their actual separation, yielding a one-sided difference at the boundary. This estimates the FPK expectation gradient rather than solving the adjoint PDE directly. A local open-weight language model may propose stiffness/damping distributions based on measured station error, work, failure probability and phase diagnostics; verify each proposal using the physical ensemble. Compare LLM-guided and gradient-only search at equal simulation budgets. Independent seeds and wake conditions test generalisation.
+
+\section{Analytic Example: A Single Bending Mode}
+Consider an elementary effective torsional oscillator in a noisy vortex wake:
+\begin{equation}
+I\dd u=(-k\beta-cu+T_w\cos\gamma)\dd t,\quad
+\dd\beta=u\dd t ,
+\end{equation}
+with $\gamma$ governed by \eqref{eq:phase}. Here $I$ is effective modal inertia, $k,c>0$ stiffness and damping, $u=\dot\beta$ angular velocity, and $T_w$ wake-torque amplitude. The three-dimensional FPK equation is
+\begin{align}
+\partial_t p={}&-\partial_\beta(up)
+-\partial_u\left(\frac{-k\beta-cu+T_w\cos\gamma}{I}p\right)
+\nonumber\\
+&-\Omega_s\partial_\gamma p+D_\gamma\partial_{\gamma\gamma}p .
+\end{align}
+In the stationary phase-uniform regime, apply the generator to $\beta e^{\mathrm i\gamma}$ and $u e^{\mathrm i\gamma}$ and set the expected derivatives to zero. Let $\mathrm i^2=-1$ and $s=D_\gamma-\mathrm i\Omega_s$. Since the phase is uniform, $\E[\cos\gamma\,e^{\mathrm i\gamma}]=1/2$. The generator acting on $e^{\mathrm i\gamma}$ gives $-s e^{\mathrm i\gamma}$. Defining the complex moments $B=\E[\beta e^{\mathrm i\gamma}]$ and $U=\E[u e^{\mathrm i\gamma}]$, stationarity gives
+\begin{align}
+0&=U-sB,\\
+0&=-kB-cU+T_w/2-IsU.
+\end{align}
+Eliminating $U$ from these two moment equations yields
+\begin{align}
+B=\E[\beta e^{\mathrm i\gamma}]&=\frac{T_w}{2(k+cs+Is^2)},\\
+U=\E[u e^{\mathrm i\gamma}]&=sB.
+\end{align}
+The mean wake power absorbed by the bending mode is
+\begin{equation}
+\boxed{\overline P_w=T_w\operatorname{Re}U
+=\frac{T_w^2}{2}\operatorname{Re}\frac{s}{k+cs+Is^2}.}
+\label{eq:power}
+\end{equation}
+At $D_\gamma=0$ this simplifies to
+\begin{equation}
+\overline P_w=\frac{T_w^2}{2}
+\frac{c\Omega_s^2}{(k-I\Omega_s^2)^2+c^2\Omega_s^2}.
+\end{equation}
+At fixed positive damping, mean absorbed power is maximised at $k=I\Omega_s^2$ in the deterministic-phase limit. This is an illustrative frequency matching mechanism, not a prescription for optimal swimming: at steady state the absorbed power balances viscous dissipation of the joint. It does not automatically become forward thrust.
+
+\begin{figure}[t]
+\centering
+\IfFileExists{wake_power.pdf}{\includegraphics[width=\columnwidth]{wake_power.pdf}}{\fbox{\parbox{.85\columnwidth}{Run wake\_power.py to regenerate the analytic figure.}}}
+\caption{Analytic mean power in \eqref{eq:power} for illustrative $I=0.002$ kg m$^2$, $c=0.012$ N m s/rad, $T_w=0.025$ N m and $f_s=1.5$ Hz. Phase diffusion reduces and broadens the resonance peak; these are calculated single-joint curves, not swimming performance.}
+\end{figure}
+For a meaningful-behaviour proxy in this elementary model one may minimise $J_{\rm mode}=-\overline P_w+w_b\E[\beta^2]$ subject to amplitude limits. The full fish objective is instead station holding and positive actuator work. The illustrative example establishes only a mechanism for adapting morphology to stochastic wake statistics.
+
+\section{Numerical Example: Adaptation of an Articulated Fish}
+\label{sec:fish_sim}
+The accompanying \texttt{fish\_fpk\_simulation.py} implements the free planar articulated dynamics, not a prescribed head trajectory. It uses four equal links ($l=.075$ m, $m=.08$ kg, $I=ml^2/12$) and three independently adjustable torsional joints. Initial position, joint angles and velocities are zero. The fluid velocity is imposed through \eqref{eq:phase}, with $f(y)=\exp[-y^2/(2w^2)]$, $w=.10$ m, $U_0=.08$ m/s, $\kappa=2\pi/.28$ m$^{-1}$ and $A_w=.22/\kappa$ m$^2$/s (cross-flow velocity amplitude $0.22$ m/s). The phase starts uniformly on $[0,2\pi)$, $D_\gamma=.15$ rad$^2$/s, and the shedding frequency is uniformly sampled within $\pm12\%$ of $1.3$ Hz for each trial. The state is augmented by this constant random frequency. Resistive loads use two Gauss quadrature points per link, each assigned half the link's effective area, with $C_t A_t=.0015$ m$^2$, $C_n A_n=.008$ m$^2$ and $\rho=1000$ kg/m$^3$.
+
+\subsection{Fixed controller and behavioural feedback}
+All morphologies share the same bounded active torque law:
+\begin{align}
+a(x)&=\operatorname{clip}(.28+1.3x,.12,.75),\nonumber\\
+\beta_i^d&=a(x)\sin(2\pi(1.3)t-.9(i-1))+d_i,\\
+d_1&=\operatorname{clip}(-1.2y-.45\sin\psi,-.4,.4),\nonumber\\
+d_2&=d_3=0,\nonumber\\
+\tau_i&=\operatorname{clip}(.055(\beta_i^d-\beta_i)
+-.004\dot\beta_i,-.035,.035).
+\end{align}
+Here $a(x)$ is the desired undulation amplitude modulated by downstream position, $\beta_i^d$ is the target angle at joint $i$, $d_i$ is a heading/lateral steering offset, and $\operatorname{clip}(v,l,u)=\min(\max(v,l),u)$ enforces bounds. The proportional and derivative torque gains are $0.055$ N m/rad and $0.004$ N m s/rad, and the torque limit is $0.035$ N m. Coefficients are in SI units. The controller is illustrative rather than optimised; the target gait serves as a fixed actuation policy, whereas the observer evaluates behaviour by station deviation and effort. Here only $k_i,c_i$ change. Define $r=\sqrt{x^2+y^2}$, $r_m=\max_{[0,T]}r$ and $b_m=\max_{i,t}|\beta_i(t)|$. Over $T=4$ s the objective is
+\begin{align}
+J_{\rm fish}=\E\bigg[\int_0^T\bigg(&P_{\rm act}+1.5r^2
++.04(1-\cos\psi)\nonumber\\
+&+.015(\dot x^2+\dot y^2)\nonumber\\
+&+.12\sum_i[|\beta_i|-1.2]_+^2\bigg)\dd t\nonumber\\
+&+1.5r(T)^2+3[r_m-.25]_+^2\nonumber\\
+&+[b_m-1.2]_+^2\bigg].
+\label{eq:fish_cost_sim}
+\end{align}
+The first integral represents \eqref{eq:ell} with target station $(0,0)$, upstream orientation and numerical weights; the last three terms constitute $\Phi$ in \eqref{eq:J}. The weights are chosen illustratively to express all terms in joule-equivalent units. The benchmark uses no separate regularisation ($\lambda R=0$); admissible physical coefficients are enforced by bounds. Running maxima can be included as additional states for the path-dependent terminal penalty, with updates $r_m^+=\max(r_m,r^+)$ and $b_m^+=\max(b_m,\max_i|\beta_i^+|)$. Thus the augmented state is $(\bq,\bv,\gamma,f_s,r_m,b_m)$, with $\dd f_s=0$ within each trial. The FPK description of this law can be understood weakly because the added running maxima need not have smooth densities. Success is defined over the \emph{entire} trial by $r_m\leq .25$ m and $b_m\leq1.2$ rad; no energy threshold is imposed for this particular statistic.
+
+The mechanical integrator freezes $M$, bias $H$, Jacobians and velocity-dependent drag coefficients at the current state. Each point drag can then be written as $R_{i,a}(\bu_w-J_{i,a}\bv)$, where the symmetric positive-semidefinite resistance matrix $R_{i,a}$ is obtained from the absolute tangential and normal relative velocities. Summation gives
+\begin{align}
+\bm Q_w&=\sum_{i,a}J_{i,a}^\top R_{i,a}\bu_w,\\
+D_f&=\sum_{i,a}J_{i,a}^\top R_{i,a}J_{i,a}.
+\end{align}
+Here $D_f\succeq0$ is mechanical fluid resistance, distinct from FPK diffusion $D$. The generalised hydrodynamic load is then $\bm Q_w-D_f\bv$. To treat passive stiffness and damping implicitly within the step, substitute $\bq^+=\bq+\Delta t\bv^+$ in the spring force and evaluate damping and frozen fluid resistance at $\bv^+$. Rearranging \eqref{eq:body} yields the semi-implicit first-order step with $\Delta t=.008$ s:
+\begin{align}
+M_{\rm step}&=M+\Delta t(S^\top CS+D_f)
++\Delta t^2S^\top KS,\\
+M_{\rm step}\bv^+&=M\bv+\Delta t(S^\top\bm\tau-S^\top KS\bq
+\nonumber\\
+&\qquad+\bm Q_w-H),\\
+\bq^+&=\bq+\Delta t\bv^+ .
+\end{align}
+Here $M_{\rm step}$ is the effective matrix for the linear solve, and superscript $+$ denotes the next integration step. The wake phase follows $\gamma^+=\gamma+\Omega_s\Delta t+\sqrt{2D_\gamma\Delta t}\epsilon$, $\epsilon\sim\mathcal N(0,1)$, by Euler--Maruyama. No direct mechanical force noise is used in this implementation. There is no added tether, artificial surge force or imposed translational velocity. This is a particle approximation of the reduced FPK dynamics; it does not solve the fluid PDE.
+
+\subsection{Learning and held-out validation}
+Starting at $k_i=.065$ N m/rad and $c_i=.010$ N m s/rad, we tune the six log-normalised parameters within $k_i\in[.006,.12]$ and $c_i\in[.0008,.018]$. Twelve common-random-number particles estimate the FPK objective for each design. Finite differences in the unit design box use a perturbation of .035, truncated at the bounds, and the gradient is normalised. Projected step lengths $.22,.11,.055$ are evaluated and the best decreasing candidate accepted. The implemented loop is specified in Algorithm~\ref{alg:fish}. Sixteen such update iterations reduce the estimated training objective from .2394 to .2041 (14.8\%). Figure~\ref{fig:fish_training} shows the individual stiffnesses and dampings; the final values are $k=(.120,.120,.04386)$ and $c=(.00532,.018,.00147)$ in SI units. Several gains reach their constraints, so no interior or global optimum is claimed.
+\begin{algorithm}[t]
+\centering
+\begin{minipage}{0.96\columnwidth}
+\hrule\vspace{3pt}
+\textbf{Particle FPK morphology learning}\\
+\textbf{Input:} mechanical parameters, wake model, fixed controller, cost, bounds, initial $\bt_0$.\\
+\textbf{Output:} learned $K,C$ and cost history.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Map $\bt_0$ to $\bm\xi_0$ using \eqref{eq:logmap}. Fix 12 independent training seeds.
+\item At update $m$, simulate the current and all paired perturbed designs under the same seeds for $T=4$ s. Compute mean positive work, behavioural cost and success.
+\item Evaluate \eqref{eq:pairedgradient} with $a=0.035$, clipping endpoints to $[0,1]^6$ and dividing by actual separation. Let $\bm d=\widehat{\bm g}/(\|\widehat{\bm g}\|+10^{-12})$.
+\item Test $\bm\xi'=\Pi_{\mathcal C}(\bm\xi_m-\eta\bm d)$ for $\eta\in\{0.22,0.11,0.055\}$ under the same seeds.
+\item Accept the lowest-cost candidate only if it decreases sample mean cost by more than $10^{-7}$; otherwise retain $\bm\xi_m$.
+\item Repeat steps 2--5 for 16 updates; then fix the final design and compare it with baseline using 64 independent test seeds under each wake condition.
+\end{enumerate}
+\vspace{2pt}\hrule
+\end{minipage}
+\caption{Outer-loop synthesis implemented by the fish benchmark. Parameters remain fixed during a physical trial; the particle ensemble estimates the FPK objective.}
+\label{alg:fish}
+\end{algorithm}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Figs/fish_learning.pdf}
+\caption{Particle FPK synthesis: training cost and independently adapted torsional stiffnesses and damping coefficients for three joints.}
+\label{fig:fish_training}
+\end{figure}
+
+\begin{table}[t]
+\caption{Independent fish validation, 64 trials per condition; baseline $\rightarrow$ learned morphology.}
+\label{tab:fish_results}
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric & Coherent wake & Disrupted wake\\
+\midrule
+Cost (J-equiv.) & .2516 $\to$ .2018 & .2067 $\to$ .1844\\
+Positive work (J) & .0851 $\to$ .0587 & .0745 $\to$ .0514\\
+Mean peak error (m) & .2149 $\to$ .2005 & .1951 $\to$ .1970\\
+Success (\%) & 68.75 $\to$ 87.50 & 92.19 $\to$ 92.19\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Figs/fish_validation.pdf}
+\caption{Mean held-out cost and positive mechanical actuator work under coherent and phase-disrupted wakes. Learning uses only the coherent wake; the disrupted condition is a control.}
+\label{fig:fish_val}
+\end{figure}
+Table~\ref{tab:fish_results} and Fig.~\ref{fig:fish_val} use 64 independent test seeds under each wake condition, with paired baseline and learned trials. In the coherent condition the mean cost decreases by 19.8\%, and positive actuator work decreases by 31.1\%. The mean paired cost reduction is $.0498\pm.0039$ (standard error), and the paired work reduction is $.0265\pm.0011$ J. Re-evaluating the frozen designs with $\Delta t=.004$ s gives coherent costs .2544 and .2047, consistent with the direction and approximate magnitude of improvement. Phase disruption is imposed by $D_\gamma=30$ rad$^2$/s with all other flow parameters unchanged; stationary marginal phase is preserved but its temporal correlation changes. Success in coherent flow improves by 18.75 percentage points, versus no change in disrupted flow. Nevertheless work also decreases substantially in the disrupted condition, and mean net fluid work in coherent flow remains negative ($-.00937$ to $-.01059$ J). The simulation thus demonstrates adaptive morphology and a differential behavioural benefit, not conclusive evidence of net wake-energy harvesting or purely passive station holding. The fixed active feedback is present in every trial. The experiment does not establish a global optimum or infinite-horizon station stability; the training sample is reused for line search, whereas independent seeds test generalisation. A matched full fluid--structure experiment and controls for sampled velocity statistics are needed.
+
+\section{Energy Accounting and Ghost Circuit Tests}
+For constant morphology and no stochastic forcing, mechanical energy $E_b=\bv^\top M\bv/2+V_s$ satisfies
+\begin{equation}
+\dot E_b=\bm\tau^\top S\bv-(S\bv)^\top C(S\bv)+P_f,
+\quad P_f=\bv^\top\bm Q_f .
+\label{eq:energy}
+\end{equation}
+Under It\^o force noise an additional expected energy drift is $\tfrac12\operatorname{tr}(G_F^\top M^{-1}G_F)$; this noise input must be distinguished from resolved hydrodynamic power. Varying stiffness within a trial also introduces $\bm\beta^\top\dot K\bm\beta/2$, which is parameter work. Define $\mathcal B$ as the trajectory event of holding station throughout a measurement interval within joint limits and below an actuation-work threshold. One candidate Ghost Circuit score is
+\begin{align}
+\Gamma_{\mathcal B}(\bt)={}&
+\Pr(\mathcal B\mid\bt,\text{coherent wake})\nonumber\\
+&-\Pr(\mathcal B\mid\bt,\text{matched control}).
+\end{align}
+An adaptation-specific contrast is $\Gamma_{\mathcal B}(\bt^*)-\Gamma_{\mathcal B}(\bt_0)$. The matched control should suppress coherent vortex timing while preserving, as far as possible, local mean velocity deficit and fluctuation energy. A positive contrast alone does not establish intelligence.
+
+\begin{table}[t]
+\caption{Proposed higher-fidelity CFD benchmark parameters; distinct from the reduced-order simulation and not fitted to a specific fish.}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Specification\\
+\midrule
+Links, body length & $5$, $0.30$ m\\
+Density, viscosity & $1000$ kg/m$^3$, $10^{-3}$ Pa s\\
+Cylinder diam., inlet speed & $0.08$ m, $0.60$ m/s\\
+Stiffness bounds & $0.01$--$0.50$ N m/rad\\
+Damping bounds & $0.001$--$0.05$ N m s/rad\\
+Ensembles & separate train/test seeds\\
+\bottomrule
+\end{tabular}
+\end{table}
+The nominal cylinder Reynolds number is $Re=\rho U_0D_c/\mu_f=4.8\times10^4$. A two-dimensional wake at this Reynolds number is a qualitative model; quantitative results require three-dimensional CFD or experimental calibration. Proposed matched comparisons are:
+\begin{enumerate}
+\item Original and learned morphology under identical feedback and inlet conditions.
+\item Uniform flow, mean-deficit-only flow and coherent wake, separating drag shelter from vortex use.
+\item Phase-disrupted wake with comparable fluctuation statistics, examining the importance of timing.
+\item Independent wake frequencies, speeds and noise levels, with uncertainty intervals and numerical convergence checks.
+\end{enumerate}
+Measure phase-resolved fluid power, per-joint torque and angular velocity, net streamwise force, station error and actuator work. If the adapted fish requires less actuation at unchanged success probability and the advantage selectively disappears when wake coherence is disrupted, this supports the Ghost Circuit interpretation. It does not establish a general theory of intelligence.
+
+\subsection{Interpretation and relation to other learning methods}
+The FPK formulation makes the distribution of the coupled physical state the object of design. The finite-horizon objective can also be optimised by reinforcement learning, evolutionary search or differentiable simulation; FPK does not exclude these approaches. Its specific value here is the explicit connection between behaviour and the derivatives of the physical drift and diffusion in \eqref{eq:gradient}. Parameter updates modify the coupled dynamics available during the next encounter. Unlike a controller trained to track an exact prescribed body trajectory, the observer-defined objective admits any sufficiently low-cost behaviour. In the illustrated fish benchmark, the controller remains fixed, so the effect of morphological adaptation can be measured separately. Demonstrating a fully autonomous GC in a real physical environment requires accounting for the cost of changing morphology and validating the resulting interaction under independent disturbances.
+
+\section{Conclusion}
+The proposed synthesis connects Navier--Stokes water dynamics, articulated torsional mechanics and stochastic behavioural learning via the FPK equation. The tutorial derivation shows that the forward density, backward cost field and parameter gradient close a feedback loop through the physical drift and diffusion, rather than solely through control inputs. Morphology is tuned at a slow timescale using deviations from meaningful behaviour, while the fast fluid--body interaction generates trajectories. The analytic single-mode example demonstrates how environmental statistics select favourable elastic responses. The exact linear example demonstrates how stable individual systems can form a lower-cost composite system through adaptive off-diagonal couplings. In the reduced fish simulation, learned stiffness and damping decreased held-out cost and actuator work, but similar work savings in phase-disrupted flow preclude a definitive vortex-harvesting claim. Full two-way fluid--structure simulation, calibration and experiments remain necessary to test the physical Ghost Circuit hypothesis.
+
+\begin{thebibliography}{9}
+\bibitem{liaokarman} J. C. Liao, D. N. Beal, G. V. Lauder, and M. S. Triantafyllou, The K\'arm\'an gait: novel body kinematics of rainbow trout swimming in a vortex street, \emph{J. Exp. Biol.}, vol. 206, pp. 1059--1073, 2003, doi: 10.1242/jeb.00209.
+\bibitem{liaoscience} J. C. Liao, D. N. Beal, G. V. Lauder, and M. S. Triantafyllou, Fish exploiting vortices decrease muscle activity, \emph{Science}, vol. 302, pp. 1566--1569, 2003, doi: 10.1126/science.1088295.
+\bibitem{beal} D. N. Beal, F. S. Hover, M. S. Triantafyllou, J. C. Liao, and G. V. Lauder, Passive propulsion in vortex wakes, \emph{J. Fluid Mech.}, vol. 549, pp. 385--402, 2006, doi: 10.1017/S0022112005007925.
+\bibitem{risken} H. Risken, \emph{The Fokker--Planck Equation: Methods of Solution and Applications}, 2nd ed. Springer, 1989.
+\end{thebibliography}
+\end{document}

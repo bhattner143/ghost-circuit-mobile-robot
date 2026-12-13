@@ -1,0 +1,45 @@
+% Equation source for the two slides. Self-contained LaTeX document.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,bm}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+\section{Ghost circuits: fingertip curvature and tactile perception}
+A mass-normalised tissue network has displacement $q\in\mathbb{R}^{36}$,
+six 3-D receptor nodes $\mathcal R$, and state $x=(q^\top,\dot q^\top)^\top$.
+The nail is a circular arc with curvature $\kappa=\theta/(4\,\mathrm{mm})$.
+For a node selector $E_i$ and normalised transverse position $\xi_i=x_i/(4\,\mathrm{mm})$,
+\begin{align}
+\ddot q+C_\theta\dot q+K_\theta q &= f_e(t),\\
+a_i &= E_i^\top n_i,\quad n_i=(\sin(\theta\xi_i),\cos(\theta\xi_i),0)^\top,\\
+K_\theta&=K_0+k_n\sum_{i\in\mathcal R}a_i a_i^\top,\\
+C_\theta&=C_0+c_n\sum_{i\in\mathcal R}a_i a_i^\top.
+\end{align}
+The index $e$ denotes fine texture, coarse texture or slip-like shear; the
+stochastic forcing is idealised as zero-mean white acceleration.
+\begin{align}
+dx&=A_\theta x\,dt+G_e\,dW_t,\quad y=Hx,\\
+A_\theta&=\begin{bmatrix}0&I\\-K_\theta&-C_\theta\end{bmatrix},\qquad D_e=G_eG_e^\top .
+\end{align}
+The FPK equation and stationary covariance (for Hurwitz $A_\theta$) are
+\begin{align}
+\partial_t p_e&=-\nabla\cdot(A_\theta x p_e)+\tfrac12 D_e:\nabla^2p_e,\\
+A_\theta\Sigma_e+\Sigma_eA_\theta^\top+D_e&=0,\quad V_e=H\Sigma_eH^\top.
+\end{align}
+The reward is a mean squared Frobenius distance (three pairs),
+\begin{equation}
+\mathcal J(\theta)=\tfrac13\sum_{e<f}\|V_e-V_f\|_F^2 .
+\end{equation}
+For fixed $D_e$ and $H$, the sensitivity $S_e=\partial\Sigma_e/\partial\theta$
+satisfies
+\begin{align}
+A_\theta S_e+S_e A_\theta^\top
+&=-(A_\theta'\Sigma_e+\Sigma_e A_\theta'{}^\top),\\
+\mathcal J'&=\tfrac23\sum_{e<f}\langle V_e-V_f,H(S_e-S_f)H^\top\rangle_F,\\
+\theta_{m+1}&=\Pi_{[0.05,1]}(\theta_m+\eta_m\mathcal J'),
+\end{align}
+with backtracking and rejection of any non-improving or insufficiently
+stable proposal. The simulated reward increased from 0.049894 to
+0.065581 mm$^4$ (31.4\%) in 17 accepted updates, reaching the upper bound.
+The demonstrated outcome is separation of modelled receptor covariance
+signatures, not validated classification or grasp stability.
+\end{document}

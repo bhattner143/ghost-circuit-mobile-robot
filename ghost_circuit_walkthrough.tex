@@ -1,0 +1,1545 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.82in, headheight=14pt]{geometry}
+\usepackage{amsmath, amssymb, amsfonts, mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true, linkcolor=blue!70!black, urlcolor=blue!70!black, citecolor=blue!70!black]{hyperref}
+
+% --- Color Palette (modeled on fast_gps.pdf) ---
+\definecolor{ideaHdr}{HTML}{2563EB}
+\definecolor{ideaBg}{HTML}{EFF6FF}
+\definecolor{calcHdr}{HTML}{D97706}
+\definecolor{calcBg}{HTML}{FFFBEB}
+\definecolor{codeHdr}{HTML}{1E293B}
+\definecolor{codeBg}{HTML}{F8FAFC}
+\definecolor{codeFrame}{HTML}{475569}
+\definecolor{tealHdr}{HTML}{0F766E}
+\definecolor{tealBg}{HTML}{F0FDFA}
+\definecolor{pyKw}{HTML}{1D4ED8}
+\definecolor{pyCom}{HTML}{64748B}
+\definecolor{pyStr}{HTML}{047857}
+\definecolor{pyNum}{HTML}{B45309}
+
+% --- Running Headers ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Beginner-Friendly Step-by-Step Guide to Fokker--Planck Ghost Circuits}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+% --- Custom Boxes matching fast_gps.pdf ---
+\newtcolorbox{ideabox}[1]{
+  enhanced,
+  breakable,
+  colback=ideaBg,
+  colframe=ideaHdr,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={Plain-English Idea --- #1},
+  boxrule=0.9pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+\newtcolorbox{calcbox}[1]{
+  enhanced,
+  breakable,
+  colback=calcBg,
+  colframe=calcHdr,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={Worked Hand Calculation --- #1},
+  boxrule=0.9pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+\newtcolorbox{takeawaybox}[1]{
+  enhanced,
+  breakable,
+  colback=tealBg,
+  colframe=tealHdr,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.9pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+\lstdefinestyle{pyclean}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{pyKw},
+  commentstyle=\itshape\color{pyCom},
+  stringstyle=\color{pyStr},
+  numbers=left,
+  numberstyle=\tiny\color{pyCom},
+  numbersep=8pt,
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  frame=none,
+  xleftmargin=12pt
+}
+
+\newtcblisting{codebox}[2]{
+  enhanced,
+  breakable,
+  listing only,
+  listing options={style=pyclean},
+  colback=codeBg,
+  colframe=codeFrame,
+  colbacktitle=codeHdr,
+  coltitle=white,
+  fonttitle=\bfseries\footnotesize\sffamily,
+  title={Python Script --- \texttt{\detokenize{#1}} \hfill \normalfont\footnotesize\sffamily #2},
+  boxrule=0.9pt,
+  arc=3pt,
+  left=4pt, right=6pt, top=3pt, bottom=3pt
+}
+
+% Tag macro to display the exact paper equation number on the right while keeping unique hyperref anchors
+\newcommand{\peq}[1]{\stepcounter{equation}\tag{Paper Eq.~#1}}
+
+% --- Simplified-language helpers ---
+\definecolor{meanCol}{HTML}{6B7280}
+\definecolor{storyHdr}{HTML}{7C3AED}
+\definecolor{storyBg}{HTML}{F5F3FF}
+\definecolor{wordHdr}{HTML}{475569}
+\definecolor{wordBg}{HTML}{F8FAFC}
+\definecolor{figHdr}{HTML}{BE185D}
+\definecolor{figBg}{HTML}{FDF2F8}
+\definecolor{inwBg}{HTML}{F0FDF4}
+\definecolor{inwFr}{HTML}{16A34A}
+\newcommand{\mean}[1]{{\color{meanCol}\,(\textit{#1})}}
+\newtcolorbox{storybox}[1]{enhanced, breakable, colback=storyBg, colframe=storyHdr, coltitle=white,
+  fonttitle=\bfseries\small, title={#1}, boxrule=0.9pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt}
+\newtcolorbox{wordbox}[1]{enhanced, breakable, colback=wordBg, colframe=wordHdr, coltitle=white,
+  fonttitle=\bfseries\small, title={#1}, boxrule=0.7pt, arc=3pt, left=8pt, right=8pt, top=4pt, bottom=4pt}
+\newtcolorbox{stepsbox}[1]{enhanced, breakable, colback=tealBg, colframe=tealHdr, coltitle=white,
+  fonttitle=\bfseries\small, title={#1}, boxrule=0.9pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt}
+\newtcolorbox{figbox}[1]{enhanced, breakable, colback=figBg, colframe=figHdr, coltitle=white,
+  fonttitle=\bfseries\small, title={How to Read This Figure --- #1}, boxrule=0.9pt, arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt}
+\newcommand{\inwords}[1]{\begin{tcolorbox}[enhanced, breakable, colback=inwBg, colframe=inwFr,
+  boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=6pt, top=3pt, bottom=3pt]
+  \small\textbf{\color{inwFr!70!black}In words:}\; #1\end{tcolorbox}}
+
+
+\begin{document}
+
+% =========================================================================
+% TITLE & ABSTRACT
+% =========================================================================
+\begin{center}
+  {\LARGE\bfseries Understanding \textit{Fokker--Planck Synthesis of Ghost Circuits} from Scratch:\\[4pt]
+  A Slow, Beginner-Friendly Walkthrough of All 100 Equations with\\[3pt]
+  Intuitive Analogies, Hand Calculations, and Runnable Python Scripts}\\[12pt]
+  {\large Companion Tutorial to Thrishantha Nanayakkara's Paper (\texttt{ghost\_circuit\_mobile\_robot.pdf})}\\[6pt]
+  {\normalsize December 12, 2026}
+\end{center}
+
+\vspace{4pt}
+\begin{quote}
+\small
+\textbf{Who this guide is for:} You do \textit{not} need prior background in stochastic differential equations, Fokker--Planck partial differential equations, Lyapunov stability theory, or Lagrangian fluid--body mechanics to read this document. We start from everyday physical intuition (a rainbow trout resting behind a river boulder), define every mathematical symbol in plain English before using it, and walk \textbf{slowly through every single equation in the paper (Equations 1 through 100)} in exact order. Every key derivation is paired with \textbf{small plug-in numbers you can check on a pocket calculator} and \textbf{four standalone runnable Python scripts} in \texttt{scripts/} (\texttt{fpk\_scalar\_ou.py}, \texttt{linear\_ghost\_circuit.py}, \texttt{wake\_power.py}, and \texttt{fish\_fpk\_simulation.py}) that reproduce the paper's figures and numerical benchmarks from scratch.
+\end{quote}
+
+\tableofcontents
+\newpage
+
+% =========================================================================
+% SECTION 1: START HERE — THE BASICS (ZERO JARGON)
+% =========================================================================
+\section{Start Here: The Basics (Zero Jargon)}
+
+\subsection{What Problem Is the Robot Fish Trying to Solve?}
+
+Imagine standing on a footbridge looking down into a fast-flowing creek. Right behind a round wooden bridge post, the water does not move in straight lines. Instead, alternating whirlpools---called \textbf{vortices} (or a \textit{K\'arm\'an vortex street})---peel off the left and right sides of the post and drift downstream like an invisible slalom course.
+
+If you placed a stiff, rigid toy boat behind that post, the swirling gusts of water would knock it sideways and wash it downstream unless its propeller worked furiously every split second. Yet real \textbf{rainbow trout} do the exact opposite (Refs.~[1--3] in the paper):
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Live trout relax their axial muscles:} By letting their flexible bodies bend in rhythm with the passing vortices (the \textit{K\'arm\'an gait}), they hold their position in the stream while burning far less muscle energy.
+  \item \textbf{Even a completely passive, limp fish body can propel upstream:} When the body's springiness matches the swirling wake, fluid--body forces naturally curve the body into thrust-producing undulations!
+\end{itemize}
+
+This biological puzzle motivates the central engineering question of the paper:
+\begin{quote}
+\textit{``Can we mathematically tune a robot's physical body---its joint springs and shock absorbers---so that when it enters a noisy, uncertain fluid flow, the body and the water automatically team up to hold station with much less motor battery power?''}
+\end{quote}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/beginner_fig1_ghost_circuit_concept.png}
+  \caption{\textbf{The Physical Story in One Picture.} \textbf{(A)} Before body adaptation, a fish with poorly matched joint springs and dampers fights the swirling wake behind a cylinder, wasting motor work and drifting off its target station. \textbf{(B)} After 16 slow body updates---holding the motor controller 100\% unchanged---the adapted body (stiffer front, flexible tail) teams up transiently with the wake, cutting positive motor work by \textbf{31.1\%} and raising station-holding success from \textbf{68.75\% to 87.50\%}.}
+  \label{fig:concept}
+\end{figure}
+
+\begin{figbox}{Figure~\ref*{fig:concept} (The Physical Story)}
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item \textbf{Both panels:} a top view of a river. Water flows left to right; the grey circle is a rock (cylinder); the dashed circles with $\circlearrowright$ / $\circlearrowleft$ arrows are swirling vortices shed behind the rock; the green $+$ is the spot where the fish should stay.
+  \item \textbf{Top panel (A, red fish):} the untuned body. It has been pushed downstream and sideways, away from the green $+$, and its motors are working hard.
+  \item \textbf{Bottom panel (B, blue fish):} the tuned body \mean{same brain, different springs and dampers}. It stays at the green $+$ and slaloms between the vortices.
+\end{itemize}
+\textbf{Takeaway:} only the body changed --- the improvement comes from a better partnership between body and water.
+\end{figbox}
+
+\subsection{What Exactly Is a ``Ghost Circuit''?}
+
+When engineers say \textbf{circuit}, we normally think of copper wires permanently soldered onto a microchip. The author coins the term \textbf{Ghost Circuit (GC)} for a very different kind of functional circuit:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{It is temporary (\textit{transient}):} There is no permanent wire connecting the fish to the river. When the fish leaves the wake, the circuit vanishes like a ghost. It exists \textit{only} during the temporary dynamical interaction between two physical systems (e.g., deformable fish + swirling river wake).
+  \item \textbf{It is poised by physical parameters ($\bm{\theta}$):} Instead of reprogramming a fast digital brain to micro-manage every swirl, the robot's passive physical parameters---such as torsional joint stiffnesses $k_i$ (rotational springs) and damping coefficients $c_i$ (rotational shock absorbers)---are pre-tuned so favourable interactions happen naturally.
+  \item \textbf{Meaningful behaviour is judged by an external observer:} Efficient flapping by itself is \textit{not} a Ghost Circuit. An outside observer defines what counts as \textbf{meaningful behaviour}---here, staying near a target spot $(x_*, y_*)$ facing upstream ($\psi_* = 0$), keeping joint bends safe ($|\beta_i| \le \beta_{\max}$), and minimizing positive motor work.
+\end{enumerate}
+
+\subsection{Two Clocks Ticking: Fast Time \texorpdfstring{$t$}{t} vs.\ Slow Update Index \texorpdfstring{$m$}{m}}
+
+Before looking at a single equation, keep one golden rule in mind throughout the entire paper: \textbf{two completely separate clocks are ticking}.
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Fast physical clock $t \in [0, T]$ (seconds within one encounter):} The fish swims in noisy water for $T = 4\,\text{s}$. During this entire 4-second swim, \textbf{its physical body parameters $\bm{\theta}$ are frozen (held strictly constant)} and its motor controller is fixed.
+  \item \textbf{Slow learning clock $m = 0, 1, 2, \dots$ (between encounters):} After evaluating the probability distribution of how well body $\bm{\theta}_m$ performed across uncertain encounters, an outer feedback loop nudges the physical springs and dampers to $\bm{\theta}_{m+1}$ for the \textit{next} set of trials.
+\end{itemize}
+
+\begin{ideabox}{Why Must Body Stiffness Stay Frozen During Each Swim?}
+Suppose a robot rapidly stiffened a bent joint from $k = 0.05$ to $k = 0.12\,\text{N}\cdot\text{m/rad}$ while the joint was bent at angle $\beta = 1\,\text{rad}$. Tightening a stretched spring requires an external actuator to pump mechanical energy $\frac{1}{2}\beta^2 \Delta k$ into the joint (``parameter work''), and rapid parameter switching can make even stable systems violently unstable! Freezing $\bm{\theta}$ during fast time $t$ guarantees zero hidden parameter energy and clean stability guarantees.
+\end{ideabox}
+
+\subsection{Decoder Ring: How to Read the Paper's Math Symbols Without Getting Lost}
+
+If stochastic calculus notation looks intimidating, keep this 6-line cheat sheet handy---every equation in the paper is built out of just these six building blocks:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Bold lowercase = Column Vector:} $\mathbf{z} = (z_1, z_2, \dots, z_d)^\top \in \mathbb{R}^d$ is simply a vertical list of $d$ numbers describing the system right now (positions, speeds, wake phase). The $\top$ symbol flips a row into a column (\textit{transpose}).
+  \item \textbf{Gradient $\nabla h(\mathbf{z})$:} The column vector of first derivatives $(\partial_{z_1} h, \dots, \partial_{z_d} h)^\top$, pointing uphill in state space.
+  \item \textbf{Hessian $\nabla^2 h(\mathbf{z})$:} The $d \times d$ square grid of second derivatives (curvatures), where entry $(i, j)$ is $\partial_{z_i}\partial_{z_j} h$.
+  \item \textbf{Double-Dot Product $\mathbf{D} : \nabla^2 h$:} Multiply two same-sized matrices entry-by-entry and add all entries up:
+  \[
+    \mathbf{D} : \nabla^2 h \;=\; \sum_{i=1}^d \sum_{j=1}^d D_{ij}\,\frac{\partial^2 h}{\partial z_i \partial z_j}.
+  \]
+  \textit{Mini example:} If $\mathbf{D} = \begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix}$ and $\nabla^2 h = \begin{bmatrix} 4 & 0 \\ 0 & 5 \end{bmatrix}$, then $\mathbf{D}:\nabla^2 h = (2)(4) + (1)(0) + (1)(0) + (3)(5) = 23$.
+  \item \textbf{Matrix Trace $\mathrm{tr}(\mathbf{M})$:} Simply the sum of the diagonal entries of a square matrix: $\mathrm{tr}\begin{bmatrix} 5 & 9 \\ -2 & 3 \end{bmatrix} = 5 + 3 = 8$.
+  \item \textbf{Positive-Part Bracket $[a]_+$:} Defined as $\max(0, a)$. If $a = +0.4$, $[a]_+ = 0.4$; if $a = -0.4$, $[a]_+ = 0$.
+\end{enumerate}
+
+% =========================================================================
+% SECTION 2: THE 6-PANEL BIG PICTURE
+% =========================================================================
+\section{The 6-Panel Big Picture (Complete Roadmap of All 100 Equations)}
+
+Figure~\ref{fig:arch} maps the entire 11-page paper onto six colour-coded panels so you can see how every equation connects before we dive into the details:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Panel 1 (Rose --- Physical Setup, Eqs.~38--66):} Defines the $n$-link articulated fish body $\mathbf{q}$, its tunable joint springs and dampers $\bm{\theta}$, and the swirling river wake behind a cylinder.
+  \item \textbf{Panel 2 (Blue --- Fast Clock $t$, Eqs.~1--4 \& 67--68):} Combines mechanical Newton/Euler--Lagrange physics with random wake phase jitter into a single continuous Markov stochastic differential equation (It\^o SDE).
+  \item \textbf{Panel 3 (Indigo --- Forward Cloud vs.\ Backward Cost, Eqs.~5--23):} Instead of tracking one lucky swim, the \textbf{Forward Fokker--Planck PDE} pushes a probability cloud $p(\mathbf{z},t)$ forward in time, while the \textbf{Backward Adjoint PDE} sweeps future behavioural cost $h(\mathbf{z},t)$ backward in time. Multiplying them gives the exact physical gradient $\mathrm{d}J/\mathrm{d}\theta_i$.
+  \item \textbf{Panel 4 (Green --- Three Stepping-Stone Benchmarks):} Tests the theory on (4A) two coupled linear oscillators (\texttt{linear\_ghost\_circuit.py}, Eqs.~26--37), (4B) a single resonant fin in a noisy vortex wake (\texttt{wake\_power.py}, Eqs.~83--90), and (4C) a free-swimming 4-link fish (\texttt{fish\_fpk\_simulation.py}, Eqs.~91--98).
+  \item \textbf{Panel 5 (Amber --- Slow Outer Loop $m$, Eqs.~24--25 \& 77--82):} Maps positive stiffnesses and dampings into a $[0,1]^6$ log-box and updates them between trials using common-random-number particles.
+  \item \textbf{Panel 6 (Teal --- Honest Energy Accounting \& Control Tests, Eqs.~99--100):} Separates genuine wake-timing partnership from generic swimming efficiency using a phase-disrupted control wake.
+\end{enumerate}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/pdf_fig1_roadmap_architecture.png}
+  \caption{\textbf{Complete Two-Timescale Architecture and 100-Equation Map of Fokker--Planck Ghost Circuit Synthesis.} Follow the arrows clockwise: frozen body $\bm{\theta}_m$ (Panel~1) drives fast stochastic fluid--body dynamics (Panel~2), whose probability cloud $p$ and adjoint sensitivity $h$ (Panel~3) feed the slow outer-loop parameter update $\bm{\theta}_{m+1}$ (Panel~5), benchmarked across three concrete systems (Panel~4) and audited by disrupted-wake control tests (Panel~6).}
+  \label{fig:arch}
+\end{figure}
+
+\begin{figbox}{Figure~\ref*{fig:arch} (The Roadmap)}
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item Each \textbf{coloured box} is one part of the paper; the equation numbers inside tell you where it is covered.
+  \item \textbf{Follow the arrows:} box~1 (the body and the water) $\to$ box~2 (fast random swimming) $\to$ box~3 (probability cloud and future cost) $\to$ box~5 (slowly change the body) $\to$ back to box~1 \mean{dashed orange arrow = the learning loop}.
+  \item \textbf{Box~4} lists the three test problems; \textbf{box~6} lists the honesty checks.
+  \item The \textbf{grey ribbon} at the bottom summarises the loop in one line.
+\end{itemize}
+\textbf{Takeaway:} keep this page open as a map while reading Sections~4--10.
+\end{figbox}
+
+% =========================================================================
+% SECTION 3: FUNDAMENTALS OF FPK THEORY (EQS. 1–25)
+% =========================================================================
+\section{Fundamentals of Fokker--Planck--Kolmogorov Theory (Paper Eqs.~1--25)}
+
+\subsection{From Individual Trajectories to Probability Evolution (Paper Eqs.~1--4)}
+
+In a calm indoor swimming pool with zero disturbances, starting a robot fish from the exact same state $\mathbf{z}(0)$ twice produces the exact same path $\mathbf{z}(t)$ twice. In a real river wake, random vortex jitter means ten identical launches produce ten different paths! Therefore, Paper Section~II.A models the complete state $\mathbf{z} \in \mathbb{R}^d$ (with fixed body design $\bm{\theta} \in \mathbb{R}^{n_\theta}$) using an \textbf{It\^o Stochastic Differential Equation (SDE)}:
+\begin{equation}
+  \mathrm{d}\mathbf{z} \;=\; \mathbf{F}(\mathbf{z}, \bm{\theta}, t)\,\mathrm{d}t \;+\; \mathbf{G}(\mathbf{z}, \bm{\theta}, t)\,\mathrm{d}\mathbf{W}_t.
+  \peq{1}
+\end{equation}
+Let us unpack every symbol in Paper Eq.~(1):
+\begin{itemize}[leftmargin=1.6em]
+  \item $\mathbf{z} \in \mathbb{R}^d$: Complete \textbf{Markov state} (``Markov'' simply means $\mathbf{z}$ contains enough variables---positions, velocities, and wake phase---that predicting the next instant requires only $\mathbf{z}$ right now, not older history).
+  \item $\bm{\theta} \in \mathbb{R}^{n_\theta}$: Vector of $n_\theta$ physical design parameters (e.g., spring stiffnesses and damping coefficients).
+  \item $\mathbf{F}(\mathbf{z}, \bm{\theta}, t) \in \mathbb{R}^d$: \textbf{Drift vector}---the predictable average velocity of the state if noise were switched off.
+  \item $\mathbf{G}(\mathbf{z}, \bm{\theta}, t) \in \mathbb{R}^{d \times r}$: \textbf{Noise-amplitude matrix} scaling $r$ independent noise channels into the $d$ states.
+  \item $\mathbf{W}_t \in \mathbb{R}^r$: Vector of $r$ independent standard \textbf{Wiener processes} (continuous Brownian motion). Over a tiny time step $\mathrm{d}t$, each increment $\mathrm{d}W_t$ is Gaussian with mean $0$ and variance $\mathrm{d}t$, so $\mathrm{Cov}[\mathrm{d}\mathbf{W}_t] = \mathbf{I}_r\,\mathrm{d}t$.
+\end{itemize}
+
+How do we actually step Paper Eq.~(1) forward on a computer over a small time step $\Delta t$? Freezing $\mathbf{F}$ and $\mathbf{G}$ at the current state gives the \textbf{Euler--Maruyama approximation}:
+\begin{equation}
+  \Delta \mathbf{z} \;\simeq\; \mathbf{F}\,\Delta t \;+\; \mathbf{G}\sqrt{\Delta t}\,\bm{\epsilon}, \qquad \bm{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_r).
+  \peq{2}
+\end{equation}
+From Paper Eq.~(2), taking the average (expectation $\mathbb{E}$) and covariance ($\mathrm{Cov}$) given the current state $\mathbf{z}(t) = \mathbf{z}$ immediately yields the two local building blocks of probability motion:
+\begin{align}
+  \mathbb{E}[\Delta \mathbf{z} \mid \mathbf{z}(t) = \mathbf{z}] &\;=\; \mathbf{F}\,\Delta t + o(\Delta t), \peq{3} \\
+  \mathrm{Cov}[\Delta \mathbf{z} \mid \mathbf{z}(t) = \mathbf{z}] &\;=\; \mathbf{D}\,\Delta t + o(\Delta t), \qquad \mathbf{D} = \mathbf{G}\mathbf{G}^\top. \peq{4}
+\end{align}
+Here $o(\Delta t)$ denotes leftover terms that vanish faster than $\Delta t$ as $\Delta t \to 0$, and $\mathbf{D} = \mathbf{G}\mathbf{G}^\top \in \mathbb{R}^{d \times d}$ is the symmetric positive-semidefinite \textbf{diffusion matrix}.
+
+\begin{calcbox}{Why Does Noise Multiply $\sqrt{\Delta t}$ Instead of $\Delta t$ in Paper Eq.~(2)?}
+Suppose $\Delta t = 0.01\,\text{s}$ (10 milliseconds), drift is $F = -3.0\,\text{m/s}^2$, noise strength is $G = 0.8\,\text{m/s}^{3/2}$, and our random number generator draws $\epsilon = +1.25$ from $\mathcal{N}(0, 1)$.
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Deterministic drift push:} $F\,\Delta t = (-3.0)(0.01) = \mathbf{-0.030\,\text{m/s}}$.
+  \item \textbf{Random noise kick:} Because $\sqrt{\Delta t} = \sqrt{0.01} = \mathbf{0.10}$ (ten times larger than $0.01$!), the kick is:
+  \[
+    G\sqrt{\Delta t}\,\epsilon \;=\; 0.8 \times 0.10 \times 1.25 \;=\; \mathbf{+0.100\,\text{m/s}}, \qquad \Delta z = -0.030 + 0.100 = \mathbf{+0.070\,\text{m/s}}.
+  \]
+  \item \textbf{Why $\sqrt{\Delta t}$ is physically required:} Break a $1\,\text{s}$ interval into $100$ independent steps of $\Delta t = 0.01\,\text{s}$. Variances of independent random kicks \textit{add}: $\sum_{k=1}^{100} \mathrm{Var}[G\sqrt{\Delta t}\,\epsilon_k] = 100 \times G^2(0.01)(1) = G^2 \times 1\,\text{s}$. If we had mistakenly used $\Delta t$ instead of $\sqrt{\Delta t}$, the variance after 100 steps would be $100 \times G^2(0.01)^2 = 0.01 G^2$, shrinking to \textbf{zero} as $\Delta t \to 0$! Thus $\sqrt{\Delta t}$ is the unique scaling that preserves real physical noise across any time-step refinement.
+\end{itemize}
+\end{calcbox}
+
+\subsection{Forward FPK Equation and Probability Current (Paper Eqs.~5--9)}
+
+Now suppose $h(\mathbf{z})$ is any smooth ``probe'' (test) function we want to measure---for instance, velocity $h(v)=v$ or kinetic energy $h(v)=v^2$. How fast does its average $\mathbb{E}[h(\mathbf{z}(t))]$ change in time?
+
+In ordinary non-random calculus, the chain rule says $\frac{\mathrm{d}}{\mathrm{d}t}h(\mathbf{z}(t)) = \mathbf{F}\cdot \nabla h$. \textbf{Wait!} In stochastic calculus (It\^o's formula), when we expand $h(\mathbf{z} + \Delta\mathbf{z}) \approx h(\mathbf{z}) + \nabla h^\top \Delta\mathbf{z} + \frac{1}{2}\Delta\mathbf{z}^\top (\nabla^2 h)\Delta\mathbf{z}$, look at the second-order term $\frac{1}{2}\Delta\mathbf{z}^\top (\nabla^2 h)\Delta\mathbf{z}$: because $\Delta\mathbf{z}$ contains $\mathbf{G}\sqrt{\Delta t}\,\bm{\epsilon}$, squaring $\sqrt{\Delta t}$ gives $\mathbf{(\sqrt{\Delta t})^2 = \Delta t}$! Taking the expectation of $\bm{\epsilon}\bm{\epsilon}^\top$ gives $\mathbf{I}_r$, leaving $\frac{1}{2}(\mathbf{G}\mathbf{G}^\top) : \nabla^2 h\,\Delta t = \frac{1}{2}\mathbf{D} : \nabla^2 h\,\Delta t$. Dividing by $\Delta t$ gives \textbf{It\^o's expectation formula} and the \textbf{generator $\mathcal{L}_{\bm{\theta}}$}:
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}t}\mathbb{E}[h(\mathbf{z}(t))] &\;=\; \mathbb{E}[\mathcal{L}_{\bm{\theta}} h], \peq{5} \\
+  \mathcal{L}_{\bm{\theta}} h &\;=\; \mathbf{F} \cdot \nabla h \;+\; \frac{1}{2}\mathbf{D} : \nabla^2 h. \peq{6}
+\end{align}
+
+Next, let $p(\mathbf{z}, t; \bm{\theta})$ be the \textbf{probability density} of state $\mathbf{z}$ at time $t$, so $\mathbb{E}[h] = \int h(\mathbf{z})\,p(\mathbf{z}, t; \bm{\theta})\,\mathrm{d}\mathbf{z}$. Writing out Paper Eq.~(5) in integral form and using \textbf{integration by parts} (once to move $\partial_{z_i}$ off $h$ onto $F_i p$, which flips its sign to minus; twice to move $\partial_{z_i z_j}$ off $h$ onto $D_{ij}p$, flipping the sign twice back to plus, assuming $p$ vanishes at infinity) yields:
+\begin{equation}
+  \int h\,\partial_t p\,\mathrm{d}\mathbf{z}
+  \;=\; \int p \left( \sum_i F_i \partial_{z_i} h + \frac{1}{2}\sum_{ij} D_{ij}\partial_{z_i z_j} h \right)\mathrm{d}\mathbf{z}
+  \;=\; \int h \left[ -\sum_i \partial_{z_i}(F_i p) + \frac{1}{2}\sum_{ij}\partial_{z_i z_j}(D_{ij}p) \right]\mathrm{d}\mathbf{z}.
+  \peq{7}
+\end{equation}
+Because Paper Eq.~(7) holds for \textit{every} smooth probe function $h(\mathbf{z})$, the bracket multiplying $h$ on the right must equal $\partial_t p$ at every point! That gives the celebrated \textbf{Forward Fokker--Planck--Kolmogorov (FPK) Equation}:
+\begin{equation}
+  \boxed{\;
+  \partial_t p \;=\; -\sum_i \partial_{z_i}(F_i p) \;+\; \frac{1}{2}\sum_{ij} \partial_{z_i}\partial_{z_j}(D_{ij} p)
+  \;\equiv\; \mathcal{L}_{\bm{\theta}}^* p.
+  \;}
+  \peq{8}
+\end{equation}
+Here $\mathcal{L}_{\bm{\theta}}^*$ is called the \textit{adjoint} operator of $\mathcal{L}_{\bm{\theta}}$. Notice that we can factor out one divergence $-\sum_i \partial_{z_i}(\cdots)$ to rewrite Paper Eq.~(8) as a \textbf{conservation law of probability}:
+\begin{equation}
+  j_i \;=\; F_i p \;-\; \frac{1}{2}\sum_j \partial_{z_j}(D_{ij} p), \qquad \partial_t p \;=\; -\nabla \cdot \mathbf{j}.
+  \peq{9}
+\end{equation}
+
+\begin{ideabox}{Everyday Picture for Paper Eqs.~(8)--(9): A Drop of Ink in a Moving Stream}
+Imagine dripping 100\% of a drop of blue ink into water, where ink concentration at point $\mathbf{z}$ is $p(\mathbf{z}, t)$:
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Advection flux $F_i p$:} The stream velocity $\mathbf{F}$ carries the ink cloud along with the flow.
+  \item \textbf{Fickian diffusion flux $-\frac{1}{2}\sum_j \partial_{z_j}(D_{ij}p)$:} Random molecular/turbulent jiggling spreads ink \textit{downhill} from high-concentration peaks toward low-concentration edges.
+  \item \textbf{Total conservation $\partial_t p = -\nabla\cdot\mathbf{j}$:} Probability is never created or destroyed out of thin air---the total integral $\int p\,\mathrm{d}\mathbf{z} = 1$ stays 100\% (unless we put an ``absorbing boundary'' around failure states to measure failure probability!).
+\end{itemize}
+\end{ideabox}
+
+\subsection{Illustrative Scalar Example: Velocity Relaxation (Paper Eqs.~10--14)}
+
+To make Paper Eqs.~(1)--(9) concrete, Section~II.C analyses a 1D scalar velocity $v(t)$ pulled back toward zero at relaxation rate $a > 0$ ($\text{s}^{-1}$) while kicked by random noise of amplitude $\sigma$:
+\begin{equation}
+  \mathrm{d}v \;=\; -a v\,\mathrm{d}t \;+\; \sigma\,\mathrm{d}W_t, \qquad a > 0.
+  \peq{10}
+\end{equation}
+Here $F(v) = -av$ and $D = \sigma^2$, so the 1D FPK equation (8) reads $\partial_t p = a\,\partial_v(v p) + \frac{\sigma^2}{2}\partial_{vv}p$, and the generator (6) is $\mathcal{L}_a h = -av\,h'(v) + \frac{\sigma^2}{2}h''(v)$. Let us apply Paper Eqs.~(5)--(6) to two simple test functions:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Test function $h(v) = v$:} Since $h'(v)=1$ and $h''(v)=0$, we get $\mathcal{L}_a(v) = -av(1) + 0 = -av$. Plugging into Eq.~(5) gives an exact ordinary differential equation (ODE) for the mean velocity:
+  \begin{equation}
+    \frac{\mathrm{d}}{\mathrm{d}t}\mathbb{E}[v] \;=\; -a\,\mathbb{E}[v].
+    \peq{11}
+  \end{equation}
+  \item \textbf{Test function $h(v) = v^2$:} Since $h'(v) = 2v$ and $h''(v) = 2$, we get $\mathcal{L}_a(v^2) = -av(2v) + \frac{\sigma^2}{2}(2) = -2av^2 + \sigma^2$! Notice how It\^o's $\frac{1}{2}D h''$ term injects $+\sigma^2$ directly into the average squared speed:
+  \begin{equation}
+    \frac{\mathrm{d}}{\mathrm{d}t}\mathbb{E}[v^2] \;=\; -2a\,\mathbb{E}[v^2] + \sigma^2.
+    \peq{12}
+  \end{equation}
+\end{enumerate}
+Starting from a known initial velocity $v(0) = v_0$ (where $\mathrm{Var}[v(0)] = 0$), solving the two first-order linear ODEs (11) and (12) and using $\mathrm{Var}[v] = \mathbb{E}[v^2] - \mathbb{E}[v]^2$ yields:
+\begin{align}
+  \mathbb{E}[v(t)] &\;=\; v_0\,e^{-at}, \peq{13} \\
+  \mathrm{Var}[v(t)] &\;=\; \frac{\sigma^2}{2a}\left(1 - e^{-2at}\right). \peq{14}
+\end{align}
+As $t \to \infty$, $e^{-at} \to 0$ and the distribution settles to a stationary bell curve $\mathcal{N}\big(0,\; \sigma^2/(2a)\big)$. Notice the core Ghost Circuit lesson already visible here: \textbf{tuning a passive physical parameter ($a$) directly shapes the width $\sigma^2/(2a)$ of the entire probability cloud!}
+
+\begin{calcbox}{Plug-In Numbers for Paper Eqs.~(10)--(14) ($a = 1.5\,\text{s}^{-1}$, $\sigma = 0.8$, $v_0 = 2.0\,\text{m/s}$)}
+Let us check the cloud at $t = 0.50\,\text{s}$, $t = 1.00\,\text{s}$, and $t \to \infty$ on a pocket calculator:
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{At $t = 0.50\,\text{s}$:} $e^{-1.5(0.5)} = e^{-0.75} = 0.47237$, so $\mathbb{E}[v(0.5)] = 2.0 \times 0.47237 = \mathbf{+0.9447\,\text{m/s}}$. Meanwhile $e^{-2(1.5)(0.5)} = e^{-1.5} = 0.22313$, and $\frac{\sigma^2}{2a} = \frac{0.64}{3.0} = 0.21333$, so $\mathrm{Var}[v(0.5)] = 0.21333 \times (1 - 0.22313) = \mathbf{0.1657\,(\text{m/s})^2}$ (standard deviation $\sqrt{0.1657} = 0.407\,\text{m/s}$).
+  \item \textbf{At $t = 1.00\,\text{s}$:} $\mathbb{E}[v(1.0)] = 2.0\,e^{-1.5} = \mathbf{+0.4463\,\text{m/s}}$; $\mathrm{Var}[v(1.0)] = 0.21333(1 - e^{-3}) = \mathbf{0.2027\,(\text{m/s})^2}$.
+  \item \textbf{If we double stiffness/relaxation to $a = 3.0\,\text{s}^{-1}$:} The stationary variance $\sigma^2/(2a) = 0.64 / 6.0 = \mathbf{0.1067}$ is cut \textbf{in half} without adding any active motor control!
+\end{itemize}
+\end{calcbox}
+
+\begin{codebox}{scripts/fpk_scalar_ou.py}{Simulating 4,000 Euler--Maruyama Paths vs.\ Exact Eqs.~(13)--(14)}
+def simulate_ou_ensemble(a=1.5, sigma=0.8, v0=2.0, T=3.0, dt=0.01, n_paths=4000, seed=42):
+    rng = np.random.default_rng(seed)
+    n_steps = int(round(T / dt))
+    t = np.linspace(0.0, T, n_steps + 1)
+    v = np.zeros((n_paths, n_steps + 1))
+    v[:, 0] = v0
+
+    # Paper Eq. (2): Euler-Maruyama step dv ~= -a*v*dt + sigma*sqrt(dt)*eps
+    sqrt_dt = np.sqrt(dt)
+    for k in range(n_steps):
+        eps = rng.standard_normal(n_paths)
+        v[:, k + 1] = v[:, k] - a * v[:, k] * dt + sigma * sqrt_dt * eps
+
+    # Paper Eqs. (13)-(14): Exact FPK analytical mean and variance
+    mean_exact = v0 * np.exp(-a * t)
+    var_exact = (sigma ** 2) / (2.0 * a) * (1.0 - np.exp(-2.0 * a * t))
+    return t, v, mean_exact, var_exact
+\end{codebox}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/pdf_fig2_ou_probability_cloud.png}
+  \caption{\textbf{Output of \texttt{scripts/fpk\_scalar\_ou.py} (Paper Eqs.~10--14).} \textbf{(a)} Individual Euler--Maruyama sample paths wiggle erratically, yet their 68\% and 95\% ensemble envelopes match the smooth analytical FPK cloud. \textbf{(b)} Empirical variance across 4,000 simulated particles (black dots) lands squarely on Eq.~(14), while increasing physical parameter $a$ shrinks stationary uncertainty.}
+  \label{fig:ou}
+\end{figure}
+
+\begin{figbox}{Figure~\ref*{fig:ou} (Random Paths vs.\ the Probability Cloud)}
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item \textbf{Left (a):} x-axis = time, y-axis = speed $v$. Grey wiggly lines are individual random runs --- each one different. The dark blue line is the average; the light blue bands show where 68\% and 95\% of runs are. Notice how the bands start narrow \mean{everyone starts at 2.0} and widen, then stop widening \mean{the cloud has settled}.
+  \item \textbf{Right (b):} x-axis = time, y-axis = spread (variance) of the cloud. Black dots = measured from 4,000 random runs; the blue line = the exact formula (Eq.~14) --- they agree. The red line (weaker pull, $a = 0.8$) settles wider; the green line (stronger pull, $a = 3.0$) settles narrower.
+\end{itemize}
+\textbf{Takeaway:} changing one physical number ($a$) changes the width of the whole cloud --- the basic idea behind tuning a body.
+\end{figbox}
+
+\subsection{Meaningful Behaviour, Backward Adjoint Cost, and Physical Gradients (Paper Eqs.~15--25)}
+
+How do we connect a probability density $p(\mathbf{z}, t; \bm{\theta})$ to an observer's judgment of \textbf{meaningful behaviour}?
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Set occupancy probability:} If $\mathcal{B}_t \subset \mathbb{R}^d$ is the region of states the observer considers ``on target'' at time $t$, the probability of succeeding at time $t$ is simply the volume of the cloud inside $\mathcal{B}_t$:
+  \begin{equation}
+    \Pr(\mathbf{z}(t) \in \mathcal{B}_t) \;=\; \int_{\mathcal{B}_t} p(\mathbf{z}, t; \bm{\theta})\,\mathrm{d}\mathbf{z}.
+    \peq{15}
+  \end{equation}
+  \item \textbf{Expected cumulative behavioural deviation:} More smoothly, let $\ell(\mathbf{z}, t; \bm{\theta})$ be an instantaneous penalty rate (e.g., motor Watts + drift error) and $\Phi(\mathbf{z}(T); \bm{\theta})$ a final end-of-trial penalty at horizon $T$:
+  \begin{equation}
+    J_0(\bm{\theta}) \;=\; \mathbb{E}\!\left[ \int_0^T \ell(\mathbf{z}(t), t; \bm{\theta})\,\mathrm{d}t \;+\; \Phi(\mathbf{z}(T); \bm{\theta}) \right].
+    \peq{16}
+  \end{equation}
+  Notice why this is much more natural for embodied robotics than trajectory tracking: \textbf{it does not force the fish's tail to follow one rigid pre-recorded wiggle}---any undulating dance that keeps $\ell$ and $\Phi$ small is welcomed! Writing the expectation explicitly against density $p(\mathbf{z}, t)$ over state space $\mathcal{Z}$ and adding an optional regulariser $\lambda R(\bm{\theta})$ ($\lambda \ge 0$, penalising extreme hardware designs) gives the full design objective:
+  \begin{equation}
+    J(\bm{\theta}) \;=\; \int_0^T \int_{\mathcal{Z}} \ell\,p\,\mathrm{d}\mathbf{z}\,\mathrm{d}t \;+\; \int_{\mathcal{Z}} \Phi\,p(\mathbf{z}, T)\,\mathrm{d}\mathbf{z} \;+\; \lambda R(\bm{\theta}).
+    \peq{17}
+  \end{equation}
+\end{enumerate}
+
+Now comes the cleverest mathematical step in Section~II: \textbf{How do we compute the gradient $\mathrm{d}J/\mathrm{d}\theta_i$ telling us how to improve each physical spring or damper $\theta_i$?}
+If we try to differentiate Paper Eq.~(17) directly, we hit $p_i(\mathbf{z}, t) \equiv \partial p / \partial \theta_i$---how the entire probability cloud changes when we tweak parameter $\theta_i$. If a robot had $n_\theta = 20$ parameters, solving a separate sensitivity PDE for each $p_i$ would take 20 PDE solves! Instead, Section~II.E defines a single scalar field $h(\mathbf{z}, t)$ called the \textbf{backward expected remaining cost (cost-to-go)}:
+\begin{equation}
+  h(\mathbf{z}, t) \;=\; \mathbb{E}\!\left[ \int_t^T \ell(\mathbf{z}_s, s; \bm{\theta})\,\mathrm{d}s \;+\; \Phi(\mathbf{z}_T; \bm{\theta}) \;\middle|\; \mathbf{z}_t = \mathbf{z} \right].
+  \peq{18}
+\end{equation}
+In plain words, $h(\mathbf{z}, t)$ asks: \textit{``If the fish finds itself at state $\mathbf{z}$ at time $t$, how much total penalty is it expected to accumulate from now until $t = T$?''} Splitting the integral at $t + \Delta t$ using the Markov property gives:
+\begin{equation}
+  h(\mathbf{z}, t) \;=\; \ell(\mathbf{z}, t; \bm{\theta})\,\Delta t \;+\; \mathbb{E}\big[h(\mathbf{z}_{t+\Delta t}, t + \Delta t) \mid \mathbf{z}_t = \mathbf{z}\big] \;+\; o(\Delta t).
+  \peq{19}
+\end{equation}
+Expanding the future expectation by It\^o's formula gives $h(\mathbf{z},t) + (\partial_t h + \mathcal{L}_{\bm{\theta}} h)\Delta t + o(\Delta t)$. Subtracting $h(\mathbf{z},t)$ from both sides, dividing by $\Delta t$, and letting $\Delta t \to 0$ yields the \textbf{Backward Kolmogorov / Adjoint Equation}:
+\begin{equation}
+  \boxed{\;
+  -\partial_t h \;=\; \mathcal{L}_{\bm{\theta}} h + \ell, \qquad h(\mathbf{z}, T) \;=\; \Phi(\mathbf{z}; \bm{\theta}).
+  \;}
+  \peq{20}
+\end{equation}
+Notice the symmetry: the FPK equation (8) marches probability $p$ \textbf{forward} from $t = 0$, whereas the adjoint equation (20) marches expected future trouble $h$ \textbf{backward} from $t = T$! (And as the author carefully notes: $h$ is a mathematical sensitivity map, \textit{not} a new active motor controller!)
+
+Let us watch $h$ effortlessly eliminate the unknown density derivative $p_i = \partial_{\theta_i} p$. Differentiating $\partial_t p = \mathcal{L}_{\bm{\theta}}^* p$ with respect to $\theta_i$ gives:
+\begin{equation}
+  \partial_t p_i \;=\; \mathcal{L}_{\bm{\theta}}^* p_i \;+\; (\partial_i \mathcal{L}_{\bm{\theta}}^*)\,p, \qquad p_i(\mathbf{z}, 0) = 0 \text{ (fixed initial distribution)}.
+  \peq{21}
+\end{equation}
+Now differentiate the inner product $\int h\,p_i\,\mathrm{d}\mathbf{z}$ in time using the product rule, plug in Eqs.~(20) and (21), and use generator duality ($\int (\mathcal{L}h)p_i\,\mathrm{d}\mathbf{z} = \int h(\mathcal{L}^* p_i)\,\mathrm{d}\mathbf{z}$, so those two terms cancel cleanly!):
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t}\int h\,p_i\,\mathrm{d}\mathbf{z}
+  \;=\; \int [-\mathcal{L}h - \ell]\,p_i\,\mathrm{d}\mathbf{z} \;+\; \int h\,[\mathcal{L}^* p_i + (\partial_i \mathcal{L}^*)p]\,\mathrm{d}\mathbf{z}
+  \;=\; -\int \ell\,p_i\,\mathrm{d}\mathbf{z} \;+\; \int p\,(\partial_i \mathcal{L})h\,\mathrm{d}\mathbf{z}.
+  \peq{22}
+\end{equation}
+Integrate Paper Eq.~(22) from $t=0$ (where $p_i = 0$) to $t=T$ (where $h(T) = \Phi$). That turns the troublesome unknown sum $\int_0^T\!\int \ell p_i\,\mathrm{d}\mathbf{z}\mathrm{d}t + \int \Phi p_i(T)\,\mathrm{d}\mathbf{z}$ straight into $\int_0^T\!\int p\,(\partial_i \mathcal{L})h\,\mathrm{d}\mathbf{z}\mathrm{d}t$! Substituting $\partial_i \mathcal{L}_{\bm{\theta}} h = \partial_i \mathbf{F}\cdot \nabla h + \frac{1}{2}\partial_i \mathbf{D} : \nabla^2 h$ from Eq.~(6) gives the \textbf{Master Physical-Parameter Gradient}:
+\begin{equation}
+  \boxed{\;
+  \begin{aligned}
+  \frac{\mathrm{d}J}{\mathrm{d}\theta_i}
+  &\;=\; \int_0^T \int_{\mathcal{Z}} p \left[
+    \underbrace{\partial_i \ell}_{\substack{\text{direct cost}\\\text{change}}}
+    \;+\; \underbrace{\partial_i \mathbf{F} \cdot \nabla h}_{\substack{\text{how tweaking }\theta_i\\\text{steers drift on }h}}
+    \;+\; \underbrace{\frac{1}{2}\partial_i \mathbf{D} : \nabla^2 h}_{\substack{\text{how tweaking }\theta_i\\\text{alters noise spread}}}
+  \right]\mathrm{d}\mathbf{z}\,\mathrm{d}t \\
+  &\quad\;+\; \int_{\mathcal{Z}} p(\mathbf{z}, T)\,\partial_i \Phi\,\mathrm{d}\mathbf{z}
+  \;+\; \lambda\,\partial_i R.
+  \end{aligned}
+  \;}
+  \peq{23}
+\end{equation}
+
+Finally, on the \textbf{slow learning timescale} $s$ (or discrete trial update index $m$), we convert physical parameters $\bm{\theta}$ to dimensionless coordinates $\bm{\xi}$ inside a safe feasible box $\mathcal{C}$ and nudge them downhill along the gradient:
+\begin{align}
+  \frac{\mathrm{d}\bm{\xi}}{\mathrm{d}s} &\;=\; -\eta\,\nabla_{\bm{\xi}} J, \peq{24} \\
+  \bm{\xi}_{m+1} &\;=\; \Pi_{\mathcal{C}}\!\left(\bm{\xi}_m - \eta_m\,\widehat{\nabla_{\bm{\xi}} J}\right), \peq{25}
+\end{align}
+where $\eta, \eta_m > 0$ are learning step sizes, $\widehat{\nabla_{\bm{\xi}} J}$ is the exact or particle-estimated gradient, and $\Pi_{\mathcal{C}}$ clips any out-of-bounds candidate back into the allowed physical design box $\mathcal{C}$.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/beginner_fig2_fpk_intuition.png}
+  \caption{\textbf{Visual Summary of Paper Eqs.~(8), (20), and (23).} \textbf{Left:} The Forward FPK equation tracks the drifting, diffusing probability cloud $p(\mathbf{z}, t)$. \textbf{Right:} Where the blue forward density $p$ overlaps steep regions of the red backward future-cost curve $h$, Eq.~(23) produces a feedback gradient nudging physical springs/dampers to shift the cloud into low-cost states.}
+  \label{fig:fpk_int}
+\end{figure}
+
+\begin{figbox}{Figure~\ref*{fig:fpk_int} (Forward Cloud and Backward Cost)}
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item \textbf{Left:} same idea as the previous figure --- individual noisy swims (grey) inside a blue probability cloud that drifts and spreads over time.
+  \item \textbf{Right:} x-axis = the fish's state. The \textbf{blue hill} is the forward cloud $p$ \mean{where the fish usually is}. The \textbf{red bowl} is the backward future cost $h$ \mean{how much trouble each state will lead to}; its bottom is the best place to be.
+  \item The blue hill sits to the \textit{right} of the red bowl's bottom, on the rising red slope --- the fish spends time in costly states.
+\end{itemize}
+\textbf{Takeaway:} the gradient (Eq.~23) says ``change the body so the blue hill slides toward the bottom of the red bowl''.
+\end{figbox}
+
+% =========================================================================
+% SECTION 4: LINEAR GHOST CIRCUIT (EQS. 26–37) — SIMPLIFIED
+% =========================================================================
+\section{Linear Ghost Circuit: Teaching Two Boxes to Help Each Other (Paper Eqs.~26--37)}
+
+\begin{storybox}{The Whole Section in One Story}
+Imagine two separate shelves standing on the same shaking floor (like a train carriage). Each shelf already has its own small motor that tries to keep it still. The floor shakes \textit{both} shelves, and the shaking is a bit \textit{correlated} \mean{when shelf~1 gets pushed one way, shelf~2 often gets pushed the same way at the same time}.
+
+\textbf{Question:} If we add a few connections between the two shelves \mean{like a spring or a lever linking them, or letting shelf~1's motor also feel shelf~2}, can the two shelves calm each other down \textit{without} changing either shelf's own motor or controller?
+
+\textbf{Answer from the paper:} Yes. The math finds the right connections, the total shaking-plus-effort drops by \textbf{26.2\%}, and the system never becomes unstable. Those learned connections are a tiny ``Ghost Circuit''.
+
+\textbf{Why start here?} Because in this toy problem every quantity can be calculated \textbf{exactly} with simple matrix math \mean{no simulation, no guessing}. It is the cleanest possible test of the idea before we jump into fish and water.
+\end{storybox}
+
+\begin{wordbox}{Words You Will Meet in This Section}
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item \textbf{State $\mathbf{x}$} \mean{a list of numbers describing ``where things are right now'' --- here, how far each shelf is from its rest position}.
+  \item \textbf{Input $\mathbf{u}$} \mean{what the motors do --- the push they apply}.
+  \item \textbf{Matrix $\mathbf{A}$} \mean{the system's own physics: how the current state pushes itself to change}.
+  \item \textbf{Matrix $\mathbf{B}$} \mean{how motor pushes $\mathbf{u}$ affect the state}.
+  \item \textbf{Controller gain $\mathbf{K}_0$} \mean{the fixed rule ``motor push $= -\mathbf{K}_0 \times$ state'': push back harder the further you are from rest}.
+  \item \textbf{Coupling} \mean{a connection between the two shelves; mathematically, the off-diagonal numbers in $\mathbf{A}$ and $\mathbf{B}$}.
+  \item \textbf{Eigenvalue} \mean{a ``natural decay rate'' of the system; negative means disturbances die out, positive means they grow and explode}.
+  \item \textbf{Hurwitz / stable matrix} \mean{a matrix whose eigenvalues all have negative real parts --- every disturbance eventually dies out}.
+  \item \textbf{Covariance $\bm{\Sigma}$} \mean{the size and shape of the ``shaking cloud'': how much each shelf jiggles, and whether they jiggle together}.
+  \item \textbf{Trace $\mathrm{tr}(\cdot)$} \mean{add up the numbers on the diagonal of a square matrix}.
+\end{itemize}
+\end{wordbox}
+
+\subsection{Setting Up the Two Boxes and Their Connections (Paper Eqs.~26--29)}
+
+Each shelf on its own obeys $\dot{\mathbf{x}}_1 = \mathbf{A}_1\mathbf{x}_1 + \mathbf{B}_1\mathbf{u}_1$ and $\dot{\mathbf{x}}_2 = \mathbf{A}_2\mathbf{x}_2 + \mathbf{B}_2\mathbf{u}_2$ \mean{$\dot{\mathbf{x}}$ means ``how fast $\mathbf{x}$ is changing''}. To treat both shelves as one system, we simply stack their numbers into longer lists:
+\begin{equation}
+  \mathbf{x} \;=\; (\mathbf{x}_1^\top, \mathbf{x}_2^\top)^\top, \qquad \mathbf{u} \;=\; (\mathbf{u}_1^\top, \mathbf{u}_2^\top)^\top.
+  \peq{26}
+\end{equation}
+\inwords{Write shelf~1's numbers on top and shelf~2's numbers underneath, in one long column. Same for the motors.}
+
+Then we build the combined physics matrix $\mathbf{A}$ and the combined motor matrix $\mathbf{B}$:
+\begin{align}
+  \mathbf{A}(\bm{\theta}) &\;=\; \begin{bmatrix} \mathbf{A}_1 & \mathbf{A}_{12}(\bm{\theta}) \\ \mathbf{A}_{21}(\bm{\theta}) & \mathbf{A}_2 \end{bmatrix}, \peq{27} \\
+  \mathbf{B}(\bm{\theta}) &\;=\; \begin{bmatrix} \mathbf{B}_1 & \mathbf{B}_{12}(\bm{\theta}) \\ \mathbf{B}_{21}(\bm{\theta}) & \mathbf{B}_2 \end{bmatrix}. \peq{28}
+\end{align}
+\inwords{Read each matrix as a $2\times2$ ``who-affects-whom'' table:
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item \textbf{Diagonal blocks} ($\mathbf{A}_1, \mathbf{A}_2, \mathbf{B}_1, \mathbf{B}_2$) = each shelf's own physics and own motor. \textbf{These never change.}
+  \item \textbf{Off-diagonal blocks} ($\mathbf{A}_{12}$ = ``how shelf~2's position pushes shelf~1'', $\mathbf{A}_{21}$ = the reverse, $\mathbf{B}_{12}$ = ``how motor~2 also pushes shelf~1'', $\mathbf{B}_{21}$ = the reverse) = \textbf{the new connections}. These are the only things we tune, collected in $\bm{\theta}$ \mean{theta = the list of adjustable design knobs}.
+  \item If all off-diagonal numbers are zero, we are back to two independent shelves.
+\end{itemize}}
+
+Now plug in the fixed controller $\mathbf{u} = -\mathbf{K}_0\mathbf{x}$ and add random floor shaking:
+\begin{equation}
+  \mathrm{d}\mathbf{x} \;=\; \mathbf{F}(\bm{\theta})\,\mathbf{x}\,\mathrm{d}t \;+\; \mathbf{G}\,\mathrm{d}\mathbf{W}_t,
+  \qquad \mathbf{F} = \mathbf{A} - \mathbf{B}\mathbf{K}_0,
+  \qquad \mathbf{D} = \mathbf{G}\mathbf{G}^\top.
+  \peq{29}
+\end{equation}
+\inwords{``Tiny change in state $=$ (physics with the controller already plugged in) $\times$ state $\times$ tiny time $+$ random kick.''
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item $\mathbf{F}$ \mean{the \textbf{closed-loop} matrix: the system's behaviour \textit{after} the controller is switched on}.
+  \item $\mathbf{G}\,\mathrm{d}\mathbf{W}_t$ \mean{the random floor shaking, exactly like Eq.~(1) in Section~3}.
+  \item $\mathbf{D}$ \mean{how strong the shaking is, and how correlated between the two shelves}.
+  \item $\mathbf{K}_0$ is \textbf{block-diagonal} \mean{controller~1 only looks at shelf~1, controller~2 only looks at shelf~2 --- neither controller is redesigned}.
+\end{itemize}}
+
+\begin{calcbox}{Why Connecting Two Stable Shelves Can Make Things Explode}
+Each shelf alone is stable: $\mathbf{A}_1 = -0.35$ and $\mathbf{A}_2 = -1.20$ \mean{negative = disturbances fade away}. Now try the ``obvious'' symmetric connection $a_{12} = a_{21} = +1$:
+\[
+  \mathbf{A} = \begin{bmatrix} -0.35 & 1 \\ 1 & -1.20 \end{bmatrix}.
+\]
+For a $2\times2$ matrix the eigenvalues \mean{natural decay rates} come from its trace \mean{sum of diagonal} $= -1.55$ and determinant \mean{$ad - bc$} $= (-0.35)(-1.20) - (1)(1) = -0.58$:
+\[
+  \lambda = \frac{-1.55 \pm \sqrt{(-1.55)^2 - 4(-0.58)}}{2} = \frac{-1.55 \pm 2.173}{2}
+  \;\;\Longrightarrow\;\; \lambda_1 = -1.86,\quad \lambda_2 = \mathbf{+0.31}.
+\]
+One decay rate is \textbf{positive}, so any tiny disturbance \textbf{grows} like $e^{+0.31t}$ \mean{the shelves would shake harder and harder}. Two individually stable shelves became unstable just by connecting them!
+
+\textbf{Rule used by the paper:} the largest real part of the eigenvalues \mean{called the \textit{spectral abscissa} $\alpha$} of both $\mathbf{A}$ and $\mathbf{F}$ must stay at or below $-\delta = -0.05$ \mean{a safety margin: ``stable, with room to spare''}.
+\end{calcbox}
+
+\subsection{Measuring the Shaking Exactly with Two ``Balance'' Equations (Paper Eqs.~30--36)}
+
+\paragraph{Step 1 --- What are we trying to make small? (Eq.~30)}
+\begin{equation}
+  \mathbf{L} \;=\; \mathbf{R} + \mathbf{K}_0^\top \mathbf{Q}\mathbf{K}_0,
+  \qquad
+  J_{\text{lin}}(\bm{\theta}) \;=\; \int \mathbf{x}^\top \mathbf{L}\mathbf{x}\;p_\infty(\mathbf{x}; \bm{\theta})\,\mathrm{d}\mathbf{x} \;+\; \lambda\|\bm{\theta}\|^2.
+  \peq{30}
+\end{equation}
+\inwords{``Score $=$ average (shaking penalty $+$ motor-effort penalty) $+$ a small penalty for using big connections.''
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item $\mathbf{R}$ \mean{how much we dislike each shelf moving}; $\mathbf{Q}$ \mean{how much we dislike motor effort}.
+  \item Because motor push $= -\mathbf{K}_0\mathbf{x}$, motor effort can be written using $\mathbf{x}$ alone; that is why $\mathbf{L}$ combines both.
+  \item $p_\infty$ \mean{the probability cloud after the system has been shaking for a long time --- the ``settled'' cloud}. Integrating against it just means ``average over that cloud''.
+  \item $\lambda\|\bm{\theta}\|^2$ \mean{$\lambda = 0.04$; discourages huge, unrealistic connections}.
+  \item We use an \textit{average rate} rather than a total because with never-ending shaking, the total over infinite time would be infinite.
+\end{itemize}}
+
+\paragraph{Step 2 --- How does the cloud move? (Eq.~31)}
+\begin{equation}
+  \partial_t p \;=\; -\nabla \cdot (\mathbf{F}\mathbf{x}\,p) \;+\; \frac{1}{2}\mathbf{D} : \nabla^2 p.
+  \peq{31}
+\end{equation}
+\inwords{This is simply the Fokker--Planck equation from Section~3 (Eq.~8) written for this linear system: the controller drift $\mathbf{F}\mathbf{x}$ \textbf{pulls the cloud toward the centre}, and the shaking $\mathbf{D}$ \textbf{spreads it out}.}
+
+\paragraph{Step 3 --- The settled cloud is a bell curve; find its size (Eq.~32)}
+For a stable linear system, the settled cloud is always a Gaussian bell shape \mean{centred at zero}. So we only need its covariance $\bm{\Sigma}$ \mean{its size and tilt}:
+\begin{equation}
+  \mathbf{F}\bm{\Sigma} + \bm{\Sigma}\mathbf{F}^\top + \mathbf{D} \;=\; \mathbf{0},
+  \qquad
+  J_{\text{lin}} \;=\; \mathrm{tr}(\mathbf{L}\bm{\Sigma}) + \lambda\|\bm{\theta}\|^2.
+  \peq{32}
+\end{equation}
+\inwords{This is a \textbf{Lyapunov equation} \mean{a balance equation}. Think of a bathtub with the tap on and the drain open: water level stops changing when \textit{water in = water out}.
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item $\mathbf{F}\bm{\Sigma} + \bm{\Sigma}\mathbf{F}^\top$ = the drain \mean{controller shrinking the cloud};
+  \item $\mathbf{D}$ = the tap \mean{noise growing the cloud};
+  \item ``$= \mathbf{0}$'' = balanced \mean{the cloud has stopped changing size}.
+\end{itemize}
+Once $\bm{\Sigma}$ is known, the score is just $\mathrm{tr}(\mathbf{L}\bm{\Sigma})$ \mean{multiply penalty weights by cloud size and add up the diagonal}. No simulation needed!}
+
+\paragraph{Step 4 --- How expensive is each state? (Eq.~33)}
+\begin{equation}
+  \mathbf{F}^\top\mathbf{P} + \mathbf{P}\mathbf{F} \;=\; -\mathbf{L}.
+  \peq{33}
+\end{equation}
+\inwords{This is the \textbf{backward} (adjoint) version of Step~3 --- the linear-system twin of the cost-to-go $h$ from Section~3 (Eq.~20). Here $h(\mathbf{x}) = \mathbf{x}^\top\mathbf{P}\mathbf{x}$, so $\mathbf{P}$ \mean{a ``price list''} tells us \textit{how much future penalty a given displacement will cause before it dies out}. Big $P_{11}$ means ``a disturbance on shelf~1 is costly''.}
+
+\paragraph{Step 5 --- The gradient: which way to turn each knob? (Eqs.~34--36)}
+We want $\partial J / \partial \theta_i$ \mean{``if I nudge connection $i$ a little, does the score go up or down, and by how much?''}. Differentiating Eq.~(32):
+\begin{equation}
+  \mathbf{F}\bm{\Sigma}_i + \bm{\Sigma}_i\mathbf{F}^\top \;=\; -(\mathbf{F}_i\bm{\Sigma} + \bm{\Sigma}\mathbf{F}_i^\top).
+  \peq{34}
+\end{equation}
+\inwords{$\bm{\Sigma}_i$ = how the cloud's size changes when knob $i$ is nudged; $\mathbf{F}_i$ = how the system's physics changes when knob $i$ is nudged.}
+
+Using the price list $\mathbf{P}$ and a trace rearranging trick \mean{$\mathrm{tr}(\mathbf{XYZ}) = \mathrm{tr}(\mathbf{YZX})$: you can rotate matrices inside a trace}, we never need to solve for $\bm{\Sigma}_i$:
+\begin{equation}
+  \mathrm{tr}(\mathbf{L}\bm{\Sigma}_i)
+  \;=\; -\mathrm{tr}\big[\mathbf{P}(\mathbf{F}\bm{\Sigma}_i + \bm{\Sigma}_i\mathbf{F}^\top)\big]
+  \;=\; \mathrm{tr}\big[\mathbf{P}(\mathbf{F}_i\bm{\Sigma} + \bm{\Sigma}\mathbf{F}_i^\top)\big].
+  \peq{35}
+\end{equation}
+So the final gradient formula is:
+\begin{equation}
+  \mathbf{F}_i \;=\; \partial_{\theta_i}\mathbf{A} - (\partial_{\theta_i}\mathbf{B})\mathbf{K}_0,
+  \qquad
+  g_i \;=\; \mathrm{tr}\big[\mathbf{P}(\mathbf{F}_i\bm{\Sigma} + \bm{\Sigma}\mathbf{F}_i^\top)\big] + 2\lambda\theta_i.
+  \peq{36}
+\end{equation}
+\inwords{``Effect of knob $i$ on the score $=$ (price list $\mathbf{P}$) $\times$ (how knob $i$ changes the physics $\mathbf{F}_i$) $\times$ (where the shaking currently is $\bm{\Sigma}$) $+$ the small size penalty.''
+
+\textbf{Big idea:} solve just \textbf{two} balance equations ($\bm{\Sigma}$ forward and $\mathbf{P}$ backward), and you get the direction to turn \textbf{every} knob at once. This is exactly the ``forward cloud $\times$ backward cost'' idea of Section~3, now in matrix form.}
+
+\subsection{The Actual Numbers and a Full Hand Calculation (Paper Eq.~37)}
+
+The paper uses two \textbf{one-number} shelves \mean{each shelf's state is a single number} with four knobs $\bm{\theta} = (a_{12}, a_{21}, b_{12}, b_{21})$, each allowed between $-1.5$ and $+1.5$:
+\begin{equation}
+  \begin{aligned}
+    \mathbf{A} &= \begin{bmatrix} -0.35 & a_{12} \\ a_{21} & -1.20 \end{bmatrix}, &
+    \mathbf{B} &= \begin{bmatrix} 1 & b_{12} \\ b_{21} & 1 \end{bmatrix}, &
+    \mathbf{K}_0 &= \begin{bmatrix} 0.65 & 0 \\ 0 & 0.25 \end{bmatrix}, \\
+    \mathbf{D} &= \begin{bmatrix} 0.60 & 0.18 \\ 0.18 & 0.20 \end{bmatrix}, &
+    \mathbf{R} &= \begin{bmatrix} 4 & 0 \\ 0 & 0.5 \end{bmatrix}, &
+    \mathbf{Q} &= 0.2\mathbf{I}_2.
+  \end{aligned}
+  \peq{37}
+\end{equation}
+\inwords{
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item Shelf~1 is ``slow'' ($-0.35$, fades slowly); shelf~2 is ``fast'' ($-1.20$, fades quickly).
+  \item $\mathbf{D}$ has $0.18$ off the diagonal \mean{the floor shakes both shelves partly \textit{together}} --- this shared shaking is the opportunity the connections will exploit.
+  \item $\mathbf{R}$ has $4$ for shelf~1 vs.\ $0.5$ for shelf~2 \mean{we care $8\times$ more about keeping shelf~1 still}.
+\end{itemize}}
+
+\begin{calcbox}{Start of Learning ($m=0$, All Connections $=0$) Done by Hand}
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{Physics with controller:} $\mathbf{F} = \mathbf{A} - \mathbf{B}\mathbf{K}_0 = \mathrm{diag}(-0.35 - 0.65,\; -1.20 - 0.25) = \mathrm{diag}(\mathbf{-1.00}, \mathbf{-1.45})$ \mean{both negative $\Rightarrow$ stable}.
+  \item \textbf{Penalty weights:} $\mathbf{L} = \mathrm{diag}(4 + 0.2 \times 0.65^2,\; 0.5 + 0.2\times 0.25^2) = \mathrm{diag}(\mathbf{4.0845}, \mathbf{0.5125})$.
+  \item \textbf{Cloud size $\bm{\Sigma}$ (Eq.~32):} because $\mathbf{F}$ is diagonal, each entry is simply $\Sigma_{ij} = D_{ij} / (|F_{ii}| + |F_{jj}|)$:
+  \[
+    \Sigma_{11} = \tfrac{0.60}{2.00} = \mathbf{0.3000}, \quad
+    \Sigma_{12} = \tfrac{0.18}{2.45} = \mathbf{0.0735}, \quad
+    \Sigma_{22} = \tfrac{0.20}{2.90} = \mathbf{0.0690}.
+  \]
+  \mean{Shelf~1 jiggles much more than shelf~2, and they jiggle partly together because $\Sigma_{12} \neq 0$.}
+  \item \textbf{Starting score:} $J = 4.0845 \times 0.3000 + 0.5125 \times 0.0690 = 1.2254 + 0.0353 = \mathbf{1.2607}$ \mean{matches the paper exactly}.
+  \item \textbf{Price list $\mathbf{P}$ (Eq.~33):} $P_{11} = 4.0845/2.00 = \mathbf{2.042}$, $P_{22} = 0.5125/2.90 = \mathbf{0.177}$, $P_{12}=0$.
+  \item \textbf{Gradient for $a_{12}$ (Eq.~36):} only the top-right entry of $\mathbf{F}$ changes, so $g_1 = 2P_{11}\Sigma_{12} = 2 \times 2.042 \times 0.0735 = \mathbf{+0.300}$.
+  \mean{Positive gradient $\Rightarrow$ making $a_{12}$ bigger makes things worse $\Rightarrow$ the algorithm makes $a_{12}$ \textbf{negative}. It ends at $a_{12} = -1.312$: shelf~2's motion is fed into shelf~1 with the opposite sign, cancelling the shared shaking.}
+\end{enumerate}
+\end{calcbox}
+
+\begin{stepsbox}{Algorithm~1 in Plain Steps (``Careful Downhill Walking'')}
+Repeat 80 times:
+\begin{enumerate}[leftmargin=1.4em, itemsep=1pt]
+  \item Solve for $\bm{\Sigma}$ (cloud size) and $\mathbf{P}$ (price list). Compute score $J$ and gradient $\mathbf{g}$.
+  \item Try a step downhill: $\bm{\theta}_{\text{new}} = \bm{\theta} - 0.8\,\mathbf{g}$, then clip each knob into $[-1.5, 1.5]$.
+  \item \textbf{Safety check:} if the new design is not stable enough \mean{$\alpha > -0.05$}, halve the step and try again.
+  \item \textbf{Improvement check:} if the score did not go down, halve the step and try again.
+  \item If nothing works after 20 halvings, keep the old design.
+\end{enumerate}
+\textit{Analogy:} walking downhill in fog --- take a step, check you are still on safe ground and actually lower; if not, take a smaller step.
+\end{stepsbox}
+
+\begin{codebox}{scripts/linear_ghost_circuit.py}{Steps 3--5 in Code}
+def evaluate_cost_and_grad(theta, D, R, Q, lam=0.04):
+    A, B, K0, F = assemble_system(theta)
+    L = R + K0.T @ Q @ K0
+    Sigma = solve_lyapunov(F, D)        # Eq. (32): cloud size (forward)
+    P = solve_lyapunov(F.T, L)          # Eq. (33): price list (backward)
+    J = float(np.trace(L @ Sigma) + lam * np.dot(theta, theta))
+
+    # Eq. (36): direction to turn each knob
+    grad = np.zeros(4)
+    for i, (dA, dB) in enumerate(zip(DA_LIST, DB_LIST)):
+        Fi = dA - dB @ K0
+        grad[i] = np.trace(P @ (Fi @ Sigma + Sigma @ Fi.T)) + 2.0 * lam * theta[i]
+    return J, grad, Sigma, P
+\end{codebox}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=1.0\textwidth]{figures/pdf_fig3_linear_gc_benchmark.png}
+  \caption{\textbf{Learning the connections between the two shelves (reproduces Paper Fig.~1).}}
+  \label{fig:lin_gc}
+\end{figure}
+
+\begin{figbox}{Figure~\ref*{fig:lin_gc} (Linear Ghost Circuit Learning)}
+\textbf{In all three panels the x-axis is the same:} learning step number $m$ \mean{0 = start, 80 = end}.
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+  \item \textbf{Panel (a) --- Score over time.} y-axis = average shaking-plus-effort score $J$ \mean{lower is better}. Look at how it falls steeply from $1.2607$ during the first $\sim$10 steps, then flattens at $0.9310$. A flat tail means ``learning has finished; no better design nearby''.
+  \item \textbf{Panel (b) --- The four connection knobs.} All four lines start at $0$ \mean{no connection}. They spread apart and settle. Notice they are \textbf{not symmetric}: $a_{12}$ (blue) goes strongly \textbf{negative} while $a_{21}$ (orange) goes \textbf{positive}. This one-way, opposite-sign wiring is exactly what the naive symmetric guess in the calc box above could not find.
+  \item \textbf{Panel (c) --- Safety check.} y-axis = the largest eigenvalue real part \mean{how close to instability}. The red dotted line at $-0.05$ is the danger line: values must stay \textbf{below} it. Both the blue (open-loop $\mathbf{A}$) and orange (closed-loop $\mathbf{F}$) lines stay far below, so the system was \textbf{never unstable} during learning.
+\end{itemize}
+\textbf{Takeaway:} adding learned connections between two unchanged systems lowered the cost by 26\% while staying safely stable --- a working ``Ghost Circuit'' in its simplest form.
+\end{figbox}
+
+% =========================================================================
+% SECTION 5: MECHANICAL MODEL OF THE FISH (EQS. 38–48) — SIMPLIFIED
+% =========================================================================
+\section{Building the Robot Fish Body (Paper Eqs.~38--48)}
+
+\begin{storybox}{The Whole Section in One Story}
+Picture four wooden rulers lying in a line on the water, connected end-to-end by three hinges. Each hinge has
+\begin{itemize}[leftmargin=1.3em, itemsep=0pt]
+  \item a \textbf{spring} \mean{like a door hinge that swings back to closed --- strength $k_i$},
+  \item a \textbf{damper} \mean{like a car shock absorber that resists fast motion --- strength $c_i$},
+  \item a small \textbf{motor} \mean{that can twist the hinge with torque $\tau_i$}.
+\end{itemize}
+This section writes down ``Newton's $F = ma$'' for this wiggly chain. The only things we will later tune are the 3 spring strengths and 3 damper strengths.
+\end{storybox}
+
+\begin{wordbox}{Words You Will Meet in This Section}
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item \textbf{Link} \mean{one rigid segment of the body --- one ruler}.
+  \item \textbf{Generalized coordinates $\mathbf{q}$} \mean{the shortest list of numbers that fully describes the body's pose}.
+  \item \textbf{Torque} \mean{a twisting force, measured in N$\cdot$m}.
+  \item \textbf{Inertia $I$} \mean{how hard it is to start something spinning}.
+  \item \textbf{Jacobian $\mathbf{J}$} \mean{a conversion table: ``if the coordinates change a little, how much does this point on the body move?''}.
+  \item \textbf{Mass matrix $\mathbf{M}(\mathbf{q})$} \mean{how heavy the body feels when you try to move it in each direction; it changes as the body bends}.
+  \item \textbf{Euler--Lagrange equation} \mean{an energy-based recipe that produces $F = ma$ for complicated linked bodies}.
+\end{itemize}
+\end{wordbox}
+
+\subsection{Where Is Every Piece of the Fish? (Paper Eqs.~38--42)}
+
+To describe the fish's pose we need $n + 2$ numbers \mean{for 4 links: 6 numbers}:
+\[
+  \mathbf{q} = (x,\; y,\; \psi,\; \beta_1,\; \beta_2,\; \beta_3).
+\]
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item $(x, y)$ \mean{where the nose is on the water surface}. $+x$ points downstream, so the fish faces upstream when $\psi = 0$.
+  \item $\psi$ \mean{``psi'': which way the head is pointing}.
+  \item $\beta_1, \beta_2, \beta_3$ \mean{``beta'': how much each hinge is bent; $0$ = straight}.
+\end{itemize}
+
+From these six numbers we can find every link:
+\begin{align}
+  \phi_i &\;=\; \psi + \sum_{j < i} \beta_j, \peq{38} \\
+  \mathbf{t}_i &\;=\; (\cos\phi_i,\; \sin\phi_i)^\top, \peq{39} \\
+  \mathbf{r}_i &\;=\; (x, y)^\top + \sum_{j < i} l_j \mathbf{t}_j + \frac{1}{2}l_i \mathbf{t}_i. \peq{40}
+\end{align}
+\inwords{
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item \textbf{Eq.~38:} the direction of link $i$ \mean{$\phi_i$, ``phi''} $=$ head direction $+$ all the hinge bends before it. Like adding up turns while walking.
+  \item \textbf{Eq.~39:} $\mathbf{t}_i$ \mean{a length-1 arrow pointing along link $i$, from head toward tail}.
+  \item \textbf{Eq.~40:} the middle of link $i$ $=$ nose position $+$ the full lengths of all earlier links $+$ half of link $i$ itself.
+\end{itemize}}
+
+\begin{calcbox}{Find the Middle of Link~2 by Hand}
+Links are $l = 0.075$\,m long. Nose at $(0,0)$, facing upstream ($\psi = 0$), hinge~1 bent by $\beta_1 = 30^\circ$:
+\begin{itemize}[leftmargin=1.3em]
+  \item Link~1: $\phi_1 = 0^\circ$, arrow $(1, 0)$, middle $= (0.0375,\; 0)$\,m.
+  \item Link~2: $\phi_2 = 0^\circ + 30^\circ = 30^\circ$, arrow $(\cos30^\circ, \sin30^\circ) = (0.866, 0.500)$.\\
+  Middle $=$ (end of link~1) $+$ half of link~2 $= (0.075, 0) + 0.0375 \times (0.866, 0.500) = \mathbf{(0.1075,\; 0.0188)}$\,m.
+\end{itemize}
+\end{calcbox}
+
+Now, \textbf{energy of motion}. Let $\mathbf{v} = \dot{\mathbf{q}}$ \mean{how fast each of the 6 numbers is changing}. Each link has moving energy $\tfrac12 m v^2$ plus spinning energy $\tfrac12 I \omega^2$:
+\begin{align}
+  \mathcal{T} &\;=\; \frac{1}{2}\sum_{i=1}^n \left[ m_i \dot{\mathbf{r}}_i^\top \dot{\mathbf{r}}_i + I_i \dot{\phi}_i^2 \right] \;=\; \frac{1}{2}\mathbf{v}^\top \mathbf{M}(\mathbf{q})\,\mathbf{v}, \peq{41} \\
+  \mathbf{M}(\mathbf{q}) &\;=\; \sum_{i=1}^n \left( m_i \mathbf{J}_i^\top \mathbf{J}_i + I_i \mathbf{h}_i \mathbf{h}_i^\top \right). \peq{42}
+\end{align}
+\inwords{
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item \textbf{Eq.~41:} total kinetic energy \mean{$\mathcal{T}$, energy of motion} $=$ sum over links of (moving energy $+$ spinning energy). It can be packed into the neat form $\tfrac12\mathbf{v}^\top\mathbf{M}\mathbf{v}$ --- the same as $\tfrac12 m v^2$ but for many directions at once.
+  \item \textbf{Eq.~42:} the mass matrix \mean{$\mathbf{M}$} is built from each link's mass and inertia, converted to the 6 coordinates using the Jacobians $\mathbf{J}_i$ \mean{for moving} and $\mathbf{h}_i$ \mean{for turning}.
+  \item Why it depends on $\mathbf{q}$: a curled-up fish is easier to spin than a straight one \mean{like a figure skater pulling in her arms}.
+\end{itemize}}
+
+\subsection{Springs, Dampers, Motors and Newton's Law (Paper Eqs.~43--48)}
+
+Hinge angles are the last 3 entries of $\mathbf{q}$. A ``picker'' matrix $\mathbf{S}$ grabs them: $\bm{\beta} = \mathbf{S}\mathbf{q}$ \mean{$\mathbf{S}$ ignores $x, y, \psi$ and keeps only $\beta_1, \beta_2, \beta_3$}.
+
+Spring energy is $V_s = \tfrac12\bm{\beta}^\top\mathbf{K}\bm{\beta}$ \mean{like $\tfrac12 kx^2$ for each hinge}; damper loss is $\mathcal{R}_d = \tfrac12\dot{\bm{\beta}}^\top\mathbf{C}\dot{\bm{\beta}}$. Their forces are:
+\begin{equation}
+  -\nabla_{\mathbf{q}} V_s \;=\; -\mathbf{S}^\top \mathbf{K}\bm{\beta},
+  \qquad
+  -\nabla_{\mathbf{v}} \mathcal{R}_d \;=\; -\mathbf{S}^\top \mathbf{C}\dot{\bm{\beta}}.
+  \peq{43}
+\end{equation}
+\inwords{``Spring torque $= -$stiffness $\times$ bend'' \mean{pulls the hinge back to straight}; ``damper torque $= -$damping $\times$ bending speed'' \mean{resists fast bending}. $\mathbf{S}^\top$ puts these torques back into the 6-number list, with zeros for $x, y, \psi$: \textbf{internal springs and motors cannot move the fish's position directly --- only pushing against the water can.}}
+
+Putting everything into the Euler--Lagrange recipe:
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}t}\nabla_{\mathbf{v}}\mathcal{T} - \nabla_{\mathbf{q}}\mathcal{T} + \nabla_{\mathbf{q}} V_s &\;=\; \mathbf{S}^\top\bm{\tau} - \nabla_{\mathbf{v}}\mathcal{R}_d + \mathbf{Q}_f, \peq{44} \\
+  \dot{\mathbf{q}} &\;=\; \mathbf{v}, \peq{45} \\
+  \mathbf{M}(\mathbf{q})\,\dot{\mathbf{v}} + \mathbf{H}(\mathbf{q}, \mathbf{v}) &\;=\; \mathbf{S}^\top(\bm{\tau} - \mathbf{K}\mathbf{S}\mathbf{q} - \mathbf{C}\mathbf{S}\mathbf{v}) + \mathbf{Q}_f. \peq{46}
+\end{align}
+\inwords{Eq.~(46) is the one to remember. Read it left to right:
+\[
+  \underbrace{\text{mass} \times \text{acceleration}}_{\mathbf{M}\dot{\mathbf{v}}}
+  + \underbrace{\text{swing-around forces}}_{\mathbf{H}}
+  = \underbrace{\text{motors}}_{\bm{\tau}}
+  - \underbrace{\text{spring pull}}_{\mathbf{K}\bm{\beta}}
+  - \underbrace{\text{damper drag}}_{\mathbf{C}\dot{\bm{\beta}}}
+  + \underbrace{\text{water push}}_{\mathbf{Q}_f}.
+\]
+Eq.~(45) just says ``velocity is the rate of change of position''.}
+
+The swing-around forces $H_i = \sum_{j,k}\Gamma_{ijk} v_j v_k$ use:
+\begin{equation}
+  \Gamma_{ijk} \;=\; \frac{1}{2}\left( \partial_{q_k} M_{ij} + \partial_{q_j} M_{ik} - \partial_{q_i} M_{jk} \right).
+  \peq{47}
+\end{equation}
+\inwords{$\Gamma$ \mean{``Christoffel symbols''} look scary but mean something simple: \textbf{because the mass matrix changes as the body bends, moving links create extra sideways and outward forces} \mean{like being pushed outward on a spinning merry-go-round}. You never compute these by hand --- the computer does it from $\mathbf{M}$.}
+
+Finally, the 6 design knobs:
+\begin{equation}
+  \bm{\theta} \;=\; (k_1, k_2, k_3,\; c_1, c_2, c_3)^\top.
+  \peq{48}
+\end{equation}
+\inwords{Three spring strengths and three damper strengths. \textbf{These stay fixed during a swim} and only change between swims.}
+
+% =========================================================================
+% SECTION 6: HYDRODYNAMICS (EQS. 49–68) — SIMPLIFIED
+% =========================================================================
+\section{How the Water Pushes the Fish (Paper Eqs.~49--68)}
+
+\begin{storybox}{The Whole Section in One Story}
+The paper first writes the \textbf{full, exact} laws of moving water (Navier--Stokes). These are too expensive to use inside a learning loop that needs thousands of simulations. So it then builds a \textbf{cheap stand-in} \mean{a ``surrogate''}: a moving pattern of sideways gusts whose timing jitters randomly, plus a simple ``drag'' formula for how hard the water pushes each link. The fish simulation in Section~9 uses this cheap version.
+\end{storybox}
+
+\begin{wordbox}{Words You Will Meet in This Section}
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item \textbf{Viscosity $\mu_f$} \mean{how ``sticky'' or thick the fluid is; honey has high viscosity, water low}.
+  \item \textbf{Incompressible} \mean{water cannot be squeezed into a smaller volume}.
+  \item \textbf{Stress} \mean{force per area that the water applies to a surface}.
+  \item \textbf{Vortex / wake} \mean{swirling water left behind an obstacle}.
+  \item \textbf{Streamfunction $\Psi$} \mean{a single ``map'' whose slopes give the water velocity; guarantees water is never created or destroyed}.
+  \item \textbf{Phase $\gamma$} \mean{``gamma'': where we are in the vortex rhythm, like the position of a clock hand}.
+  \item \textbf{Drag} \mean{the push from water flowing past an object}.
+\end{itemize}
+\end{wordbox}
+
+\subsection{The Exact Laws of Water (Paper Eqs.~49--56)}
+
+\begin{align}
+  \rho(\partial_t \mathbf{u} + \mathbf{u}\cdot\nabla\mathbf{u}) &\;=\; -\nabla p_f + \mu_f \nabla^2 \mathbf{u} + \rho\mathbf{g}, \peq{49} \\
+  \nabla \cdot \mathbf{u} &\;=\; 0. \peq{50}
+\end{align}
+\inwords{
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item \textbf{Eq.~49 (Navier--Stokes):} for every tiny drop of water, ``mass $\times$ acceleration $=$ pressure push $+$ sticky friction $+$ gravity''. $\mathbf{u}$ \mean{water velocity}, $p_f$ \mean{water pressure}, $\rho$ \mean{``rho'': water density, 1000\,kg/m$^3$}.
+  \item \textbf{Eq.~50:} ``water in $=$ water out'' at every point \mean{incompressible}.
+\end{itemize}}
+
+At the fish's skin, water sticks to the surface and moves with it \mean{the ``no-slip'' rule}:
+\begin{equation}
+  \mathbf{u}(\mathbf{r}, t) \;=\; \mathbf{J}_i \mathbf{v} + \dot{\phi}_i\,\mathbf{e}_z \times (\mathbf{r} - \mathbf{r}_i), \qquad \mathbf{r} \in \partial B_i.
+  \peq{51}
+\end{equation}
+\inwords{Water velocity on link $i$'s surface $=$ the link's sliding speed $+$ its turning speed $\times$ distance from its centre.}
+
+The water pushes back. Adding up the push over the whole surface of each link gives a force and a twist:
+\begin{align}
+  \bm{\Sigma}_f &\;=\; -p_f \mathbf{I} + \mu_f(\nabla\mathbf{u} + \nabla\mathbf{u}^\top), \peq{52} \\
+  \mathbf{F}_i &\;=\; \int_{\partial B_i} \bm{\Sigma}_f \mathbf{n}\,\mathrm{d}A, \peq{53} \\
+  T_i &\;=\; \int_{\partial B_i} \big[(\mathbf{r} - \mathbf{r}_i) \times (\bm{\Sigma}_f \mathbf{n})\big]_z\,\mathrm{d}A, \peq{54} \\
+  \mathbf{Q}_f &\;=\; \sum_{i=1}^n \left(\mathbf{J}_i^\top \mathbf{F}_i + \mathbf{h}_i T_i\right). \peq{55}
+\end{align}
+\inwords{
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item \textbf{Eq.~52:} stress \mean{$\bm{\Sigma}_f$, push per area} $=$ pressure $+$ sticky friction.
+  \item \textbf{Eqs.~53--54:} total push $\mathbf{F}_i$ and total twist $T_i$ on link $i$ \mean{add up stress over its whole skin}.
+  \item \textbf{Eq.~55:} convert all link pushes and twists into the 6-number list $\mathbf{Q}_f$ that appears in Eq.~(46).
+\end{itemize}}
+
+Why is Eq.~(55) correct? Use ``virtual work'' \mean{work done if the body wiggled a tiny imaginary amount}:
+\begin{equation}
+  \delta W_f \;=\; \sum_{i=1}^n \left(\mathbf{F}_i^\top \delta\mathbf{r}_i + T_i\,\delta\phi_i\right)
+  \;=\; \left[ \sum_{i=1}^n \left(\mathbf{J}_i^\top \mathbf{F}_i + \mathbf{h}_i T_i\right) \right]^\top \delta\mathbf{q}.
+  \peq{56}
+\end{equation}
+\inwords{``Work $=$ force $\times$ distance.'' Because tiny link movements come from tiny coordinate changes via the Jacobians, the force per coordinate must be $\mathbf{J}^\top\mathbf{F} + \mathbf{h}T$. No made-up ``thrust formula'' is needed.}
+
+\subsection{Bernoulli --- Helpful Intuition, but Do Not Add It Twice (Paper Eqs.~57--58)}
+
+\begin{align}
+  p_f + \frac{1}{2}\rho\|\mathbf{u}\|^2 + \rho g z_h &\;=\; B, \peq{57} \\
+  \partial_t \varphi + \frac{1}{2}\|\nabla\varphi\|^2 + p_f/\rho + g z_h &\;=\; B(t). \peq{58}
+\end{align}
+\inwords{Bernoulli's rule: \textbf{where water flows faster, pressure is lower} \mean{why a curved fish body feels a sideways pull}. Eq.~57 is the steady version, Eq.~58 the time-varying version.
+
+\textbf{Warning from the paper:} Bernoulli is already \textit{inside} Navier--Stokes, and it fails inside swirling vortices. So never add a Bernoulli force on top of the full water force --- that would count the same push twice.}
+
+\subsection{The Cheap Stand-In: Moving Gusts with Jittery Timing (Paper Eqs.~59--66)}
+
+\paragraph{Option A --- A few ``water patterns'' (Eqs.~59--60).}
+\begin{align}
+  \mathbf{u}(\mathbf{r}, t) &\;=\; \bar{\mathbf{u}}(\mathbf{r}) + \sum_{j=1}^r a_j(t)\,\bm{\chi}_j(\mathbf{r}), \peq{59} \\
+  \mathrm{d}\mathbf{a} &\;=\; \big[\mathbf{b} + \mathbf{A}\mathbf{a} + \mathcal{N}(\mathbf{a}, \mathbf{a}) + \mathbf{g}_c(\mathbf{q}, \mathbf{v}, \mathbf{a})\big]\mathrm{d}t + \mathbf{G}_a\,\mathrm{d}\mathbf{W}_a. \peq{60}
+\end{align}
+\inwords{\textbf{Eq.~59:} water flow $=$ average flow $+$ a few typical swirl patterns $\bm{\chi}_j$ \mean{``chi'', measured from experiments}, each with a strength $a_j(t)$. Like describing music as a few notes with changing volumes.
+\textbf{Eq.~60:} how those strengths change over time: some steady trend, interactions between patterns, the fish's effect on the water ($\mathbf{g}_c$), and randomness.}
+
+\paragraph{Option B --- The travelling-wave wake used in the experiments (Eqs.~61--65).}
+\begin{align}
+  \Psi(x, y, \gamma) &\;=\; U_0 y + A_w f(y)\cos(\kappa x - \gamma), \peq{61} \\
+  \mathbf{u}_w &\;=\; (\partial_y \Psi,\; -\partial_x \Psi)^\top, \peq{62} \\
+  \mathrm{d}\gamma &\;=\; \Omega_s\,\mathrm{d}t + \sqrt{2 D_\gamma}\,\mathrm{d}W_\gamma. \peq{63}
+\end{align}
+\inwords{
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item \textbf{Eq.~61:} the water ``map'' $\Psi$ $=$ steady river flow ($U_0 y$) $+$ a wave pattern of gusts ($\cos(\kappa x - \gamma)$) that is strongest near the centre line ($f(y)$ \mean{a bell-shaped envelope}). $\kappa$ \mean{``kappa'': how closely packed the gusts are}.
+  \item \textbf{Eq.~62:} water velocity $=$ slopes of the map. This trick automatically keeps water incompressible.
+  \item \textbf{Eq.~63:} the vortex clock $\gamma$ ticks forward at rate $\Omega_s$ \mean{``Omega'': vortex shedding rhythm $=2\pi\times$ frequency} but with random jitter of strength $D_\gamma$ \mean{small $D_\gamma$ = regular metronome; large $D_\gamma$ = scrambled timing}.
+\end{itemize}}
+
+Taking the slopes gives the actual water speeds:
+\begin{align}
+  u_{w,x} &\;=\; U_0 + A_w f'(y)\cos(\kappa x - \gamma), \peq{64} \\
+  u_{w,y} &\;=\; A_w \kappa f(y)\sin(\kappa x - \gamma). \peq{65}
+\end{align}
+\inwords{Downstream speed $=$ river speed $+$ a small wobble. Sideways speed $=$ alternating left/right gusts that travel downstream as $\gamma$ grows. \textbf{These sideways gusts are what the fish must cope with.}}
+
+\paragraph{How hard does the water push each link? (Eq.~66).}
+Let $\mathbf{w}_i$ \mean{relative water speed $=$ water speed minus link speed}. Split it into ``along the link'' $w_t$ and ``across the link'' $w_n$:
+\begin{equation}
+  \mathbf{F}_i \;=\; \frac{1}{2}\rho\Big( C_{t,i} A_{t,i}\,|w_{t,i}|\,w_{t,i}\,\mathbf{t}_i \;+\; C_{n,i} A_{n,i}\,|w_{n,i}|\,w_{n,i}\,\mathbf{n}_i \Big).
+  \peq{66}
+\end{equation}
+\inwords{Standard drag rule: \textbf{push $\approx \tfrac12 \times$ density $\times$ area-factor $\times$ speed$^2$}, in the direction the water is flowing relative to the link. $C_tA_t$ \mean{small: water sliding along the link} and $C_nA_n$ \mean{large: water hitting the flat side, like a paddle}.}
+
+\begin{calcbox}{How Big Is the Water Push? (Eqs.~64--66)}
+Link~1 is at rest at $(0.07, 0)$\,m, pointing along $x$, vortex clock $\gamma = 0$. Using $U_0 = 0.08$\,m/s and gust size $0.22$\,m/s:
+\begin{itemize}[leftmargin=1.3em]
+  \item Water speeds: downstream $u_x = 0.08$\,m/s; sideways $u_y = 0.22 \sin(\tfrac{2\pi}{0.28}\times 0.07) = 0.22\sin(90^\circ) = 0.22$\,m/s.
+  \item Along-link push: $\tfrac12 \times 1000 \times 0.0015 \times 0.08^2 = \mathbf{0.0048}$\,N.
+  \item Sideways push: $\tfrac12 \times 1000 \times 0.0080 \times 0.22^2 = \mathbf{0.194}$\,N.
+\end{itemize}
+The sideways gust push is about \textbf{40 times bigger} \mean{higher speed, squared, and a bigger flat area}. This is why sideways vortices dominate the fish's life.
+\end{calcbox}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/pdf_fig4_fish_kinematics_wake.png}
+  \caption{\textbf{The fish body (left) and the gusty water it swims in (right).}}
+  \label{fig:kin_wake}
+\end{figure}
+
+\begin{figbox}{Figure~\ref*{fig:kin_wake} (Fish Body and Wake)}
+\textbf{Left panel (a) --- the fish seen from above.} Axes are in metres.
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item The \textbf{four blue segments} are the four links \mean{dark = head, light = tail}; the fish is 30\,cm long.
+  \item The \textbf{green dot} is the nose $(x, y)$.
+  \item The \textbf{yellow circles} are the three hinges with angles $\beta_1, \beta_2, \beta_3$ --- this is where the tunable springs and dampers live.
+  \item The \textbf{small orange dots} (2 per link) are where the computer evaluates the water push using Eq.~(66).
+  \item On link~2, the \textbf{green arrow} $\mathbf{t}_2$ points along the body and the \textbf{red arrow} $\mathbf{n}_2$ points sideways --- the two directions used to split the drag.
+\end{itemize}
+\textbf{Right panel (b) --- the water around the fish at one moment.}
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item \textbf{Background colour} = sideways water speed $u_{w,y}$ \mean{red = water moving up ($+y$), blue = water moving down ($-y$), white = no sideways motion}.
+  \item \textbf{Small black arrows} show the water direction at each point.
+  \item The \textbf{yellow line} is the fish.
+  \item As time passes, these red and blue stripes \textbf{slide to the right} \mean{downstream}, so the fish is slapped alternately up and down. If $D_\gamma$ is large, the stripes arrive at irregular times.
+\end{itemize}
+\textbf{Takeaway:} the body must bend in a way that cooperates with these alternating sideways slaps rather than fighting them.
+\end{figbox}
+
+\subsection{Fish $+$ Water as One Random System (Paper Eqs.~67--68)}
+
+\begin{align}
+  \mathrm{d}\mathbf{q} &\;=\; \mathbf{v}\,\mathrm{d}t, \peq{67} \\
+  \mathrm{d}\mathbf{v} &\;=\; \mathbf{M}^{-1}\big[\mathbf{S}^\top(\bm{\tau} - \mathbf{K}\mathbf{S}\mathbf{q} - \mathbf{C}\mathbf{S}\mathbf{v}) + \mathbf{Q}_f - \mathbf{H}\big]\mathrm{d}t \;+\; \mathbf{M}^{-1}\mathbf{G}_F\,\mathrm{d}\mathbf{W}_F. \peq{68}
+\end{align}
+\inwords{This is Eq.~(46) solved for acceleration \mean{divide by mass: $a = F/m$}, written in the ``random'' style of Eq.~(1), plus an optional random-force term. Together with the vortex clock (Eq.~63), the complete state is $\mathbf{z} = (\mathbf{q}, \mathbf{v}, \gamma)$ \mean{pose, speeds, vortex clock}. Randomness enters through the vortex timing and then spreads into the body's motion.}
+
+% =========================================================================
+% SECTION 7: COST, SENSITIVITY, PARTICLES (EQS. 69–82) — SIMPLIFIED
+% =========================================================================
+\section{Scoring the Fish and Deciding How to Change Its Body (Paper Eqs.~69--82)}
+
+\begin{storybox}{The Whole Section in One Story}
+Three questions:
+\begin{enumerate}[leftmargin=1.3em, itemsep=0pt]
+  \item \textbf{How do we score a swim?} \mean{stay near the target, face upstream, do not over-bend, use little motor power}.
+  \item \textbf{Which way should each spring and damper change?} \mean{the gradient}.
+  \item \textbf{How do we compute that cheaply?} \mean{simulate 12 ``clone'' fish with the same random water and compare}.
+\end{enumerate}
+\end{storybox}
+
+\subsection{The Scorecard (Paper Eqs.~69--71)}
+
+\begin{align}
+  e_b^2 &\;=\; w_x(x - x_*)^2 + w_y(y - y_*)^2 + w_\psi\big[1 - \cos(\psi - \psi_*)\big] + w_v\|(\dot{x}, \dot{y})\|^2, \peq{69} \\
+  P_{\text{act}} &\;=\; \sum_{i=1}^{n-1} \big[\tau_i\,\dot{\beta}_i\big]_+, \peq{70} \\
+  \ell &\;=\; P_{\text{act}} \;+\; e_b^2 \;+\; w_\beta \sum_{i=1}^{n-1} \big[|\beta_i| - \beta_{\max}\big]_+^2. \peq{71}
+\end{align}
+\inwords{
+\begin{itemize}[leftmargin=1.2em, itemsep=1pt]
+  \item \textbf{Eq.~69 --- ``How far off am I?''} \mean{$e_b^2$, behaviour error}: distance from target spot $+$ heading error $+$ drifting speed. The $w$'s \mean{weights} say how much each matters. Heading uses $1 - \cos(\cdot)$ \mean{so that turning a full circle counts as zero error}.
+  \item \textbf{Eq.~70 --- ``How hard are my motors working?''} \mean{$P_{\text{act}}$, actuator power}: torque $\times$ bending speed at each hinge, counting \textbf{only positive} values $[\,\cdot\,]_+$ \mean{when water pushes the motor backward, the motor cannot recharge the battery, so we give no credit}.
+  \item \textbf{Eq.~71 --- total penalty rate} \mean{$\ell$}: motor power $+$ position error $+$ a penalty only if a hinge bends past the safe limit $\beta_{\max}$.
+  \item \textbf{No fixed tail motion is required} --- any wiggle that keeps $\ell$ small is fine.
+\end{itemize}}
+
+\begin{calcbox}{Score One Instant of Swimming}
+Weights: $w_x = w_y = 1.5$, $w_\psi = 0.04$, $w_v = 0.015$, $w_\beta = 0.12$, $\beta_{\max} = 1.2$\,rad. The fish is at $(0.06, -0.08)$\,m, heading $0.20$\,rad, drifting at $(0.05, -0.10)$\,m/s; hinge angles $(0.5, 0.8, 1.3)$\,rad, bending speeds $(+2.0, -1.5, +3.0)$\,rad/s, motor torques $(0.020, 0.015, 0.010)$\,N$\cdot$m.
+\begin{enumerate}[leftmargin=1.4em]
+  \item Position error: $1.5(0.06^2 + 0.08^2) + 0.04(1 - \cos 0.2) + 0.015(0.05^2 + 0.10^2) = 0.0150 + 0.0008 + 0.0002 = \mathbf{0.0160}$\,W.
+  \item Motor power: hinge~1: $0.020 \times 2.0 = 0.040$; hinge~2: $0.015 \times (-1.5) = -0.0225 \to \mathbf{0}$ \mean{negative, no credit}; hinge~3: $0.010 \times 3.0 = 0.030$. Total $= \mathbf{0.070}$\,W.
+  \item Over-bending: only hinge~3 exceeds $1.2$ (by $0.1$): $0.12 \times 0.1^2 = \mathbf{0.0012}$\,W.
+  \item Total: $\ell = 0.070 + 0.016 + 0.0012 = \mathbf{0.0872}$\,W. \mean{Most of the penalty here is motor work.}
+\end{enumerate}
+\end{calcbox}
+
+\subsection{Which Way Should Each Spring and Damper Change? (Paper Eqs.~72--78)}
+
+The acceleration ``drift'' from Eq.~(68) is:
+\begin{equation}
+  \mathbf{F}_v \;=\; \mathbf{M}^{-1}\big[\mathbf{S}^\top(\bm{\tau} - \mathbf{K}\bm{\beta} - \mathbf{C}\dot{\bm{\beta}}) + \mathbf{Q}_f - \mathbf{H}\big].
+  \peq{72}
+\end{equation}
+\inwords{Average acceleration of the body $=$ (all forces) $\div$ (mass).}
+
+If we nudge one spring or one damper, the acceleration changes by:
+\begin{align}
+  \partial_{k_i}\mathbf{F}_v &\;=\; -\mathbf{M}^{-1}\mathbf{S}^\top \mathbf{e}_i\,\beta_i, \peq{73} \\
+  \partial_{c_i}\mathbf{F}_v &\;=\; -\mathbf{M}^{-1}\mathbf{S}^\top \mathbf{e}_i\,\dot{\beta}_i. \peq{74}
+\end{align}
+\inwords{``A slightly stiffer spring $i$ adds an extra pull proportional to how bent hinge $i$ is'' \mean{Eq.~73}; ``a slightly stronger damper adds extra drag proportional to how fast hinge $i$ is bending'' \mean{Eq.~74}. $\mathbf{e}_i$ \mean{a list with 1 in position $i$, zeros elsewhere --- ``pick hinge $i$''}.}
+
+Plug these into the master gradient (Eq.~23 of Section~3):
+\begin{align}
+  \partial_{k_i} J_0 &\;=\; -\int_0^T \mathbb{E}_p\!\left[\beta_i\,\mathbf{e}_i^\top \mathbf{S}\mathbf{M}^{-\top}\nabla_{\mathbf{v}} h\right]\mathrm{d}t, \peq{75} \\
+  \partial_{c_i} J_0 &\;=\; -\int_0^T \mathbb{E}_p\!\left[\dot{\beta}_i\,\mathbf{e}_i^\top \mathbf{S}\mathbf{M}^{-\top}\nabla_{\mathbf{v}} h\right]\mathrm{d}t. \peq{76}
+\end{align}
+\inwords{``Should spring $i$ get stiffer? Look, over the whole swim and averaged over all random waters \mean{$\mathbb{E}_p$}, at whether \textbf{hinge bend} tends to line up with \textbf{directions that would raise future penalty}'' \mean{$\nabla_{\mathbf{v}}h$: how future cost changes if speeds change}.
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item If extra spring pull would push the fish toward \textit{lower} future cost $\Rightarrow$ gradient is negative $\Rightarrow$ make the spring stiffer.
+  \item Otherwise $\Rightarrow$ make it softer.
+\end{itemize}
+\textbf{There is no rule like ``softer is always better''} --- it depends on the water and the task.}
+
+Stiffness and damping must stay positive and span a wide range, so the paper rescales each knob onto a $0$-to-$1$ slider using logarithms \mean{log scale = equal steps mean equal \textit{percentage} changes}:
+\begin{align}
+  \xi_i &\;=\; \frac{\log(\theta_i / \theta_{i,\min})}{\log(\theta_{i,\max} / \theta_{i,\min})}, \peq{77} \\
+  \theta_i &\;=\; \theta_{i,\min}\exp\!\left[\xi_i \log\frac{\theta_{i,\max}}{\theta_{i,\min}}\right]. \peq{78}
+\end{align}
+\inwords{\textbf{Eq.~77:} real value $\to$ slider position $\xi$ \mean{``xi'', between 0 and 1}. \textbf{Eq.~78:} slider position $\to$ real value. Slider at 0 = minimum allowed, slider at 1 = maximum allowed.}
+
+\begin{calcbox}{Put Spring $k_1$ on the 0--1 Slider}
+Allowed range $0.006$ to $0.120$; starting value $0.065$:
+\[
+  \xi_1 = \frac{\ln(0.065/0.006)}{\ln(0.120/0.006)} = \frac{\ln 10.83}{\ln 20} = \frac{2.383}{2.996} = \mathbf{0.795}.
+\]
+Moving the slider down by $0.1$ multiplies $k$ by $20^{-0.1} = 0.74$ \mean{a 26\% decrease} anywhere on the slider --- and $k$ can never become negative.
+\end{calcbox}
+
+\subsection{12 Clone Fish Instead of an Impossible Grid (Paper Eqs.~79--82)}
+
+The fish's full state has about 16 numbers. A probability grid with only 20 points per number would need $20^{16} \approx 6.5\times10^{20}$ cells \mean{impossible}. Instead we simulate $N$ random swims \mean{``particles''}:
+\begin{align}
+  \mathbf{z}_{j+1}^{(r)} &\;=\; \mathbf{z}_j^{(r)} + \mathbf{F}_j^{(r)}\,\Delta t + \mathbf{G}_j^{(r)}\sqrt{\Delta t}\,\bm{\epsilon}_j^{(r)}, \peq{79} \\
+  \widehat{p}_N(\mathbf{z}, t) &\;=\; \frac{1}{N}\sum_{r=1}^N \delta\!\left(\mathbf{z} - \mathbf{z}^{(r)}(t)\right), \peq{80} \\
+  \widehat{J}_N &\;=\; \frac{1}{N}\sum_{r=1}^N \left[ \int_0^T \ell(\mathbf{z}^{(r)}(t), t; \bm{\theta})\,\mathrm{d}t + \Phi(\mathbf{z}^{(r)}(T); \bm{\theta}) \right] + \lambda R(\bm{\theta}). \peq{81}
+\end{align}
+\inwords{
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item \textbf{Eq.~79:} step each clone fish $r$ forward in time \mean{same recipe as Eq.~2}.
+  \item \textbf{Eq.~80:} the probability cloud is approximated by ``a dot where each clone is'' \mean{$\delta$ = a single point}.
+  \item \textbf{Eq.~81:} expected score $\approx$ \textbf{average score of the clones}.
+\end{itemize}}
+
+To find which way to move slider $i$, try it slightly up and slightly down \mean{$a = 0.035$}:
+\begin{equation}
+  \widehat{g}_i \;=\; \frac{\widehat{J}(\bm{\xi} + a\mathbf{e}_i) - \widehat{J}(\bm{\xi} - a\mathbf{e}_i)}{2a}.
+  \peq{82}
+\end{equation}
+\inwords{Slope $=$ (score with slider up $-$ score with slider down) $\div$ (distance between them).}
+
+\begin{ideabox}{The ``Same Weather'' Trick (Common Random Numbers)}
+If the ``slider up'' test happened on a calm day and ``slider down'' on a stormy day, you could not tell whether the difference came from the slider or the weather. So both tests use \textbf{exactly the same random water} \mean{same random seeds}. The weather cancels out in the subtraction, and just 12 clones are enough.
+\end{ideabox}
+
+% =========================================================================
+% SECTION 8: SINGLE JOINT (EQS. 83–90) — SIMPLIFIED
+% =========================================================================
+\section{One Hinge in a Gusty Wake: Finding the Sweet Spot (Paper Eqs.~83--90)}
+
+\begin{storybox}{The Whole Section in One Story}
+Think of a \textbf{playground swing}. If you push at the swing's natural rhythm, it goes high with little effort \mean{resonance}. If your pushes come at random times, the swing hardly moves.
+
+Here, a single hinge with a spring is pushed by vortex gusts. The question: \textbf{which spring stiffness lets the hinge absorb the most energy from the gusts --- and what happens when the gust timing becomes irregular?} The paper solves this \textbf{exactly with a formula}, no simulation needed.
+\end{storybox}
+
+\begin{equation}
+  I\,\mathrm{d}u \;=\; (-k\beta - cu + T_w\cos\gamma)\,\mathrm{d}t, \qquad \mathrm{d}\beta \;=\; u\,\mathrm{d}t.
+  \peq{83}
+\end{equation}
+\inwords{``Inertia $\times$ change in spin speed $=$ ($-$spring pull $-$ damper drag $+$ gust twist) $\times$ time.'' $\beta$ \mean{hinge angle}, $u$ \mean{hinge speed}, $T_w\cos\gamma$ \mean{the gust's twist, which goes up and down with the vortex clock $\gamma$}.}
+
+The matching probability-cloud equation for the three numbers $(\beta, u, \gamma)$:
+\begin{equation}
+  \partial_t p \;=\; -\partial_\beta(u\,p) \;-\; \partial_u\!\left(\frac{-k\beta - cu + T_w\cos\gamma}{I}\,p\right) \;-\; \Omega_s\,\partial_\gamma p \;+\; D_\gamma\,\partial_{\gamma\gamma}p.
+  \peq{84}
+\end{equation}
+\inwords{Same Fokker--Planck idea as Section~3: the first two terms move the cloud according to the hinge physics; $-\Omega_s\partial_\gamma p$ \mean{the vortex clock ticking}; $D_\gamma\partial_{\gamma\gamma}p$ \mean{the clock's timing smearing out because of jitter}.}
+
+\paragraph{The clever shortcut.} Instead of solving the whole cloud, we only ask two questions using a ``clock hand'' $e^{\mathrm{i}\gamma}$ \mean{a pointer at angle $\gamma$; $\mathrm{i} = \sqrt{-1}$ is just bookkeeping for angles}:
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item $B = \mathbb{E}[\beta e^{\mathrm{i}\gamma}]$ \mean{on average, how big is the bend, and how in-step is it with the gusts?}
+  \item $U = \mathbb{E}[u e^{\mathrm{i}\gamma}]$ \mean{same question for hinge speed}.
+\end{itemize}
+Define $s = D_\gamma - \mathrm{i}\Omega_s$ \mean{one number holding both ``how fast the rhythm ticks'' ($\Omega_s$) and ``how fast it is forgotten'' ($D_\gamma$)}. Once things have settled:
+\begin{align}
+  0 &\;=\; U - s B, \peq{85} \\
+  0 &\;=\; -k B - c U + T_w / 2 - I s U. \peq{86}
+\end{align}
+\inwords{Two simple balance equations: \textbf{Eq.~85} links speed to bend; \textbf{Eq.~86} is the hinge's force balance (spring, damper, gust, inertia) in ``in-step'' form.}
+
+Solving them gives:
+\begin{align}
+  B &\;=\; \frac{T_w}{2(k + c s + I s^2)}, \peq{87} \\
+  U &\;=\; s B. \peq{88}
+\end{align}
+\inwords{How strongly the hinge follows the gusts $=$ gust strength $\div$ (spring $+$ damping $+$ inertia effects). When the bottom becomes small, the response becomes large \mean{resonance}.}
+
+The average power the hinge absorbs from the water:
+\begin{equation}
+  \boxed{\;
+  \overline{P}_w \;=\; T_w \operatorname{Re} U \;=\; \frac{T_w^2}{2}\operatorname{Re}\frac{s}{k + c s + I s^2}.
+  \;}
+  \peq{89}
+\end{equation}
+\inwords{Power $=$ twist $\times$ speed, averaged. ``Re'' \mean{real part --- the part of the motion that is in step with the push and therefore does work}.}
+
+With perfectly regular gusts ($D_\gamma = 0$):
+\begin{equation}
+  \overline{P}_w \;=\; \frac{T_w^2}{2}\frac{c\,\Omega_s^2}{(k - I\Omega_s^2)^2 + c^2\Omega_s^2}.
+  \peq{90}
+\end{equation}
+\inwords{The textbook resonance formula: power is largest when $k = I\Omega_s^2$ \mean{the hinge's natural rhythm matches the gust rhythm}, because then the $(k - I\Omega_s^2)^2$ term becomes zero.}
+
+\begin{calcbox}{Find the Sweet-Spot Stiffness ($I = 0.002$, $c = 0.012$, $T_w = 0.025$, gusts at $1.5$\,Hz)}
+\begin{enumerate}[leftmargin=1.4em]
+  \item Gust rhythm: $\Omega_s = 2\pi \times 1.5 = 9.425$\,rad/s, so $\Omega_s^2 = 88.83$.
+  \item Sweet spot: $k = I\Omega_s^2 = 0.002 \times 88.83 = \mathbf{0.178}$\,N$\cdot$m/rad.
+  \item Peak power (regular gusts): $T_w^2 / (2c) = 0.000625/0.024 = \mathbf{26.0}$\,mW.
+  \item With jittery timing ($D_\gamma = 2$): Eq.~(89) gives $\mathbf{15.7}$\,mW \mean{simulation check: 16.0\,mW}.
+\end{enumerate}
+\textbf{Caution:} in this one-hinge model, absorbed power is just turned into heat in the damper --- it is \textbf{not} automatically forward thrust.
+\end{calcbox}
+
+\begin{codebox}{scripts/wake_power.py}{Eq.~(89) in Four Lines}
+def analytic_wake_power(k, I=0.002, c=0.012, Tw=0.025, fs=1.5, D_gamma=0.0):
+    Omega_s = 2.0 * np.pi * fs          # gust rhythm (rad/s)
+    s = D_gamma - 1j * Omega_s          # rhythm + jitter in one number
+    return 0.5 * (Tw ** 2) * np.real(s / (k + c * s + I * (s ** 2)))   # Eq. (89)
+\end{codebox}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/pdf_fig5_wake_resonance_mc.png}
+  \caption{\textbf{How much energy one hinge absorbs from the gusts, for different springs and different gust regularity} (reconstructs Paper Fig.~4).}
+  \label{fig:resonance}
+\end{figure}
+
+\begin{figbox}{Figure~\ref*{fig:resonance} (Single-Hinge Resonance)}
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+  \item \textbf{x-axis:} spring stiffness $k$ \mean{left = soft, right = stiff}.
+  \item \textbf{y-axis:} average power the hinge absorbs from the gusts, in milliwatts \mean{higher = the hinge is ``catching'' more of the gusts}.
+  \item \textbf{Each line is a different gust regularity:} blue solid = perfectly regular ($D_\gamma = 0$); green dashed = slightly jittery; orange dash-dot = quite jittery; red dotted = scrambled.
+  \item \textbf{Dots} = results from actual random simulations. They sit on the lines, confirming the formula Eq.~(89) is correct.
+  \item \textbf{Vertical dashed line} = the sweet spot $k = 0.178$.
+\end{itemize}
+\textbf{What to notice:}
+\begin{enumerate}[leftmargin=1.3em, itemsep=1pt]
+  \item With regular gusts (blue), there is a \textbf{tall, sharp peak} --- picking the right spring matters a lot.
+  \item As timing becomes irregular, the peak becomes \textbf{lower and flatter} --- there is less to gain, and the exact spring matters less.
+  \item With scrambled timing (red), the line is almost flat --- no spring can ``catch'' random gusts well.
+\end{enumerate}
+\textbf{Takeaway:} \textbf{the best body depends on the statistics of the water.} This is the core reason to tune the body using probability clouds rather than a single swim.
+\end{figbox}
+
+% =========================================================================
+% SECTION 9: 4-LINK FISH (EQS. 91–98) — SIMPLIFIED
+% =========================================================================
+\section{The Full Experiment: Tuning a 4-Link Robot Fish (Paper Eqs.~91--98)}
+
+\begin{storybox}{The Whole Section in One Story}
+A 30\,cm, 4-link fish swims for 4 seconds in the gusty wake. Its ``brain'' \mean{controller} is \textbf{fixed and simple}. Only its 3 springs and 3 dampers are tuned, over 16 rounds, using 12 clone fish per test. Afterwards, the tuned fish is tested on 64 brand-new random waters it has never seen.
+\end{storybox}
+
+\subsection{The Fixed Brain and the Scorecard (Paper Eqs.~91--93)}
+
+\begin{align}
+  a(x) &= \mathrm{clip}(0.28 + 1.3x,\; 0.12,\; 0.75), \nonumber\\
+  \beta_i^d &= a(x)\sin\!\big(2\pi(1.3)t - 0.9(i - 1)\big) + d_i, \peq{91} \\
+  d_1 &= \mathrm{clip}(-1.2y - 0.45\sin\psi,\; -0.4,\; 0.4), \qquad d_2 = d_3 = 0, \nonumber\\
+  \tau_i &= \mathrm{clip}\!\big(0.055(\beta_i^d - \beta_i) - 0.004\dot{\beta}_i,\; -0.035,\; 0.035\big). \peq{92}
+\end{align}
+\inwords{
+\begin{itemize}[leftmargin=1.2em, itemsep=1pt]
+  \item $\mathrm{clip}(v, \text{low}, \text{high})$ \mean{keep $v$ between low and high}.
+  \item $a(x)$ \mean{flap size}: if washed downstream ($x > 0$), flap bigger; if too far upstream, flap smaller.
+  \item $\beta_i^d$ \mean{the hinge angle the brain \textit{wants}}: a 1.3\,Hz wave that travels from head to tail \mean{each hinge lags the previous by 0.9\,rad}, plus a steering offset.
+  \item $d_1$ \mean{steering at the neck}: turn back toward the centre line and toward facing upstream.
+  \item $\tau_i$ \mean{motor torque}: push toward the wanted angle, slow down fast motion, and never exceed $0.035$\,N$\cdot$m.
+  \item \textbf{The same brain is used for every body}, so any improvement comes from the body alone.
+\end{itemize}}
+
+The full score over 4 seconds \mean{$r$ = distance from target, $r_m$ = worst distance during the swim, $b_m$ = worst hinge bend}:
+\begin{equation}
+  \begin{aligned}
+  J_{\text{fish}} = \mathbb{E}\Bigg[
+    &\int_0^T \!\left(
+      P_{\text{act}} + 1.5 r^2 + 0.04(1 - \cos\psi) + 0.015(\dot{x}^2 + \dot{y}^2) + 0.12\sum_{i=1}^3 [|\beta_i| - 1.2]_+^2
+    \right)\mathrm{d}t \\
+    &+\; 1.5\,r(T)^2 + 3\,[r_m - 0.25]_+^2 + [b_m - 1.2]_+^2
+  \Bigg].
+  \end{aligned}
+  \peq{93}
+\end{equation}
+\inwords{``Average over random waters of: (penalties added up during the swim) $+$ (penalty for where you end up) $+$ (penalty if you ever drifted more than 25\,cm) $+$ (penalty if any hinge ever bent past 1.2\,rad).''
+\textbf{Success} \mean{used in the results table} $=$ never more than 25\,cm from target \textit{and} never bending past 1.2\,rad during the whole 4 seconds.}
+
+\begin{calcbox}{What Does the Brain Command at One Instant?}
+At $t = 0.25$\,s the fish is at $(0.05, 0.10)$\,m, heading $0.10$\,rad; hinge~1 is at $-0.10$\,rad moving at $+1.0$\,rad/s.
+\begin{enumerate}[leftmargin=1.4em]
+  \item Flap size: $a = 0.28 + 1.3 \times 0.05 = \mathbf{0.345}$\,rad.
+  \item Steering: $d_1 = -1.2 \times 0.10 - 0.45\sin(0.10) = \mathbf{-0.165}$\,rad \mean{steer back toward the centre}.
+  \item Wanted angle: $2\pi \times 1.3 \times 0.25 = 2.042$\,rad, so $\beta_1^d = 0.345\sin(2.042) - 0.165 = \mathbf{+0.143}$\,rad.
+  \item Motor torque: $0.055 \times (0.143 + 0.10) - 0.004 \times 1.0 = \mathbf{+0.0093}$\,N$\cdot$m \mean{within the $\pm0.035$ limit}.
+\end{enumerate}
+\end{calcbox}
+
+\subsection{How the Computer Steps Time Forward (Paper Eqs.~94--98)}
+
+At each tiny time step \mean{$\Delta t = 0.008$\,s}, the water push is split into a ``driving'' part and a ``braking'' part:
+\begin{align}
+  \mathbf{Q}_w &\;=\; \sum_{i,a} \mathbf{J}_{i,a}^\top \mathbf{R}_{i,a}\,\mathbf{u}_w, \peq{94} \\
+  \mathbf{D}_f &\;=\; \sum_{i,a} \mathbf{J}_{i,a}^\top \mathbf{R}_{i,a}\,\mathbf{J}_{i,a}. \peq{95}
+\end{align}
+\inwords{$\mathbf{Q}_w$ \mean{push from the moving water itself}; $\mathbf{D}_f$ \mean{water resistance to the fish's own motion --- like moving your hand through a pool}. Water push $= \mathbf{Q}_w - \mathbf{D}_f\mathbf{v}$. The sum runs over 4 links $\times$ 2 drag points.}
+
+To stay stable even with stiff springs, the update uses the \textit{new} velocity for springs and dampers \mean{``semi-implicit'' step}:
+\begin{align}
+  \mathbf{M}_{\text{step}} &\;=\; \mathbf{M} + \Delta t\big(\mathbf{S}^\top\mathbf{C}\mathbf{S} + \mathbf{D}_f\big) + \Delta t^2\,\mathbf{S}^\top\mathbf{K}\mathbf{S}, \peq{96} \\
+  \mathbf{M}_{\text{step}}\,\mathbf{v}^+ &\;=\; \mathbf{M}\mathbf{v} + \Delta t\big(\mathbf{S}^\top\bm{\tau} - \mathbf{S}^\top\mathbf{K}\mathbf{S}\mathbf{q} + \mathbf{Q}_w - \mathbf{H}\big), \peq{97} \\
+  \mathbf{q}^+ &\;=\; \mathbf{q} + \Delta t\,\mathbf{v}^+. \peq{98}
+\end{align}
+\inwords{
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item \textbf{Eq.~96:} an ``effective mass'' that includes damping and spring effects for this step.
+  \item \textbf{Eq.~97:} solve one small $6\times6$ equation to get the new velocity $\mathbf{v}^+$.
+  \item \textbf{Eq.~98:} move the body using the new velocity.
+\end{itemize}
+\textit{Why?} A simple ``use the old velocity'' step can overshoot and blow up with stiff springs; this version stays calm.}
+
+\begin{codebox}{scripts/fish_fpk_simulation.py}{One Time Step (Eqs.~94--98)}
+for i in range(N_LINKS):                       # each link
+    ti, ni = t_vecs[i], n_vecs[i]              # along / across directions
+    for alpha in GAUSS_S:                      # 2 drag points per link
+        pos_a, Ja = pt_jac(i, alpha)
+        uw = wake_velocity(pos_a, gamma)       # water speed here
+        w_rel = uw - Ja @ v                    # water speed relative to the link
+        wt, wn = abs(float(ti @ w_rel)), abs(float(ni @ w_rel))
+        R_ia = 0.25 * RHO * (CT_AT * wt * np.outer(ti, ti) + CN_AN * wn * np.outer(ni, ni))
+        Qw += Ja.T @ (R_ia @ uw)               # Eq. (94) driving push
+        Df += Ja.T @ R_ia @ Ja                 # Eq. (95) braking
+
+M_step = M + dt*(S_MAT.T @ C_mat @ S_MAT + Df) + (dt**2)*(S_MAT.T @ K_mat @ S_MAT) # Eq.(96)
+rhs = M @ v + dt * (S_MAT.T @ tau - S_MAT.T @ K_mat @ beta + Qw - H)               # Eq.(97)
+v = np.linalg.solve(M_step, rhs)
+q = q + dt * v                                                                     # Eq.(98)
+\end{codebox}
+
+\subsection{What the Fish Learned and How Well It Works}
+
+Starting with all springs at $0.065$ and all dampers at $0.010$, after 16 rounds the fish ended up with:
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{Stiff front and middle} ($k_1 = k_2 = 0.120$, the maximum allowed) \mean{keeps the head pointing into the gusts instead of being folded sideways}.
+  \item \textbf{Extra damping in the middle} ($c_2 = 0.018$, the maximum) \mean{calms violent mid-body swinging}.
+  \item \textbf{Soft, loose tail} ($k_3 = 0.044$, $c_3 = 0.0015$) \mean{lets the tail swing freely with little internal friction}.
+\end{itemize}
+This front-stiff, tail-flexible pattern resembles real fish. Note that some knobs hit their limits, so the paper does not claim this is the best possible body.
+
+\begin{table}[!htb]
+  \centering
+  \small
+  \caption{\textbf{Results on 64 new random waters (Paper Table~I).} ``$\to$'' means ``before tuning $\to$ after tuning''.}
+  \label{tab:results}
+  \vspace{4pt}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{What we measure} & \textbf{Regular vortex wake} & \textbf{Scrambled-timing wake (control)} \\
+    \midrule
+    Total score \mean{lower = better} & $0.2516 \to \mathbf{0.2018}$ ($-19.8\%$) & $0.2067 \to 0.1844$ ($-10.8\%$) \\
+    Motor work, J \mean{lower = better} & $0.0851 \to \mathbf{0.0587}$ ($-31.1\%$) & $0.0745 \to 0.0514$ ($-31.0\%$) \\
+    Average worst drift, m & $0.2149 \to \mathbf{0.2005}$ & $0.1951 \to 0.1970$ \\
+    Success rate & $68.75\% \to \mathbf{87.50\%}$ ($+18.75$) & $92.19\% \to 92.19\%$ ($+0$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/beginner_fig4_fish_anatomy_results.png}\\[8pt]
+  \includegraphics[width=0.47\textwidth]{figures/paper_fig5_fish_learning.png}\hfill
+  \includegraphics[width=0.49\textwidth]{figures/paper_fig6_validation_bars.png}
+  \caption{\textbf{What the 4-link fish learned, how learning progressed, and how it performed on new waters.}}
+  \label{fig:fish_res}
+\end{figure}
+
+\begin{figbox}{Figure~\ref*{fig:fish_res} (Fish Learning and Results)}
+\textbf{Top --- summary picture.}
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item The \textbf{four blue boxes} are the links \mean{head on the left}; \textbf{yellow circles} are hinges.
+  \item The \textbf{coloured labels} under each hinge show each spring ($k$) and damper ($c$) value \textit{before $\to$ after}, with arrows $\uparrow$/$\downarrow$ meaning stiffer/softer.
+  \item The \textbf{bar chart} compares before (grey) and after (green) as a percentage of ``before''. Shorter green bars are better: failures fell from 31\% to 12.5\%, motor work fell 31\%, total score fell 20\%.
+\end{itemize}
+\textbf{Bottom-left --- learning over 16 rounds} \mean{original Paper Fig.~5}. x-axis = round number.
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item \textit{Top plot:} training score falling from 0.239 to 0.204.
+  \item \textit{Middle plot:} springs. $k_1$ and $k_2$ (blue, orange, overlapping) shoot up to the maximum 0.12 within 2 rounds; $k_3$ (green, tail) rises a little then slowly falls to 0.044.
+  \item \textit{Bottom plot:} dampers. $c_2$ (orange, middle) rises to the maximum; $c_1$ (blue) and especially $c_3$ (green, tail) fall.
+\end{itemize}
+\textbf{Bottom-right --- test on 64 new waters} \mean{original Paper Fig.~6}.
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item \textit{Left bars:} score; \textit{right bars:} motor work. ``Baseline'' = before, ``Learned'' = after.
+  \item \textbf{Blue bars} = regular vortex wake \mean{what the fish trained on}; \textbf{orange bars} = scrambled-timing wake \mean{a control test never used in training}.
+  \item Both colours drop after learning. The drop in \textit{work} is similar for both colours --- an important clue discussed in the next section.
+\end{itemize}
+\end{figbox}
+
+% =========================================================================
+% SECTION 10: ENERGY & GHOST CIRCUIT SCORE (EQS. 99–100) — SIMPLIFIED
+% =========================================================================
+\section{Honest Bookkeeping: Is It Really a Ghost Circuit? (Paper Eqs.~99--100)}
+
+\begin{storybox}{The Whole Section in One Story}
+The fish improved. But \textit{why}? Two possible explanations:
+\begin{enumerate}[leftmargin=1.3em, itemsep=0pt]
+  \item \textbf{Real Ghost Circuit:} the body learned to ride the \textbf{timing} of the vortices.
+  \item \textbf{Ordinary efficiency:} the springs simply stopped fighting the brain's own swimming rhythm --- this would help in \textit{any} water.
+\end{enumerate}
+This section gives the tools to tell them apart, and the paper is honest that its evidence is \textbf{mixed}.
+\end{storybox}
+
+\paragraph{Where does the energy go? (Eq.~99)}
+\begin{equation}
+  \dot{E}_b \;=\; \underbrace{\bm{\tau}^\top \mathbf{S}\mathbf{v}}_{\text{motor power}}
+  \;-\; \underbrace{(\mathbf{S}\mathbf{v})^\top \mathbf{C}(\mathbf{S}\mathbf{v})}_{\text{damper heat}\,\ge 0}
+  \;+\; \underbrace{P_f}_{\text{water power}},
+  \qquad P_f = \mathbf{v}^\top \mathbf{Q}_f.
+  \peq{99}
+\end{equation}
+\inwords{``Change in the body's energy \mean{motion $+$ spring energy} $=$ energy from motors $-$ energy lost as heat in dampers $+$ energy from the water.'' Like a bank account: deposits, withdrawals, balance.
+
+Two traps the paper warns about:
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item Changing spring stiffness \textit{during} a swim secretly adds or removes energy \mean{$\tfrac12\bm{\beta}^\top\dot{\mathbf{K}}\bm{\beta}$} --- that is why the body is frozen during swims.
+  \item Adding artificial random forces also injects fake energy --- so it must be tracked separately from real water power.
+\end{itemize}}
+
+\paragraph{The Ghost Circuit Score (Eq.~100)}
+\begin{equation}
+  \boxed{\;
+  \Gamma_{\mathcal{B}}(\bm{\theta}) \;=\; \Pr(\mathcal{B} \mid \bm{\theta},\; \text{regular wake}) \;-\; \Pr(\mathcal{B} \mid \bm{\theta},\; \text{scrambled-timing wake}).
+  \;}
+  \peq{100}
+\end{equation}
+\inwords{$\Gamma$ \mean{``Gamma''} $=$ (chance of success when vortices are regular) $-$ (chance of success when vortex timing is scrambled but everything else is similar). $\mathcal{B}$ \mean{``success'' = hold station, stay within bend limits, and stay under a motor-work budget}.
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt]
+  \item If the body truly uses vortex \textbf{timing}, it should do clearly better in regular water $\Rightarrow$ $\Gamma$ goes up after learning.
+  \item The paper compares before vs.\ after: $\Gamma(\bm{\theta}^*) - \Gamma(\bm{\theta}_0)$ \mean{did learning increase this gap?}.
+\end{itemize}}
+
+\begin{calcbox}{Rough Ghost Circuit Score from the Results Table}
+Using only the success rates in Table~\ref{tab:results} \mean{an illustration --- the paper's full $\mathcal{B}$ also includes a work budget}:
+\begin{itemize}[leftmargin=1.3em]
+  \item Before: $\Gamma_0 = 0.6875 - 0.9219 = -0.234$.
+  \item After: $\Gamma^* = 0.8750 - 0.9219 = -0.047$.
+  \item Change: $\Gamma^* - \Gamma_0 = \mathbf{+0.19}$.
+\end{itemize}
+Learning helped \textbf{only} in the regular wake \mean{success unchanged in the scrambled wake}, so the gap moved in the Ghost Circuit direction.
+\end{calcbox}
+
+\begin{takeawaybox}{What the Paper Does and Does NOT Claim}
+\textbf{Evidence for a wake-timing benefit:} success improved by $+18.75$ points in regular water but $0$ points in scrambled water.
+
+\textbf{Evidence against ``free energy from vortices'':}
+\begin{itemize}[leftmargin=1.3em, itemsep=1pt]
+  \item Motor work dropped by $\sim$31\% in \textit{both} waters \mean{so most of the energy saving is ordinary efficiency, not vortex riding}.
+  \item The net energy given by the water stayed slightly negative \mean{the water took energy, it did not give any}.
+  \item The water model is simplified \mean{one-way: water pushes fish, but fish does not change the water}.
+\end{itemize}
+\textbf{Next step proposed by the paper:} full 3D water simulations or real water-tank experiments, checking that the advantage \textbf{disappears specifically} when vortex timing is scrambled.
+\end{takeawaybox}
+
+% =========================================================================
+% SECTION 11: SUMMARY TABLE & GLOSSARY — SIMPLIFIED
+% =========================================================================
+\section{Quick Summary of All 100 Equations and Scripts}
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\caption{Every equation group in one line, in plain words.}\\
+\toprule
+\textbf{Paper Eqs.} & \textbf{Topic} & \textbf{In plain words} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Paper Eqs.} & \textbf{Topic} & \textbf{In plain words} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1--4 & Random motion & Change $=$ steady push $+$ random kick (kick grows with $\sqrt{\text{time}}$). \\
+5--9 & Probability cloud & The cloud of possible states drifts and spreads; total probability stays 100\%. \\
+10--14 & Simple example & A spring-like pull back to zero sets how wide the cloud becomes. \\
+15--17 & Score & Average penalty over the cloud; no fixed path required. \\
+18--20 & Future cost $h$ & ``From here, how much trouble will I get into?'' --- computed backward in time. \\
+21--23 & Master gradient & Forward cloud $\times$ backward cost $=$ which way to change each body knob. \\
+24--25 & Slow update & Change the body a little between swims, within allowed limits. \\
+\midrule
+26--29 & Two connected boxes & Two unchanged systems plus tunable cross-connections. \\
+30--36 & Two balance equations & Cloud size $\bm{\Sigma}$ forward, price list $\mathbf{P}$ backward $\Rightarrow$ exact gradient. \\
+37 & Benchmark & Score $1.2607 \to 0.9310$ ($-26\%$), always stable. \\
+\midrule
+38--42 & Fish geometry & Where each link is; how heavy the body feels. \\
+43--48 & Fish $F=ma$ & Motors, springs, dampers, water push; 6 tunable knobs. \\
+49--58 & Exact water & Navier--Stokes, no-slip, total push; do not double-count Bernoulli. \\
+59--66 & Cheap water & Moving sideways gusts with jittery timing; simple drag rule. \\
+67--68 & Fish $+$ water & One combined random system $(\mathbf{q}, \mathbf{v}, \gamma)$. \\
+\midrule
+69--71 & Scorecard & Drift error $+$ positive motor power $+$ over-bend penalty. \\
+72--78 & Body gradient \& sliders & Stiffer/softer depends on bend vs.\ future-cost direction; log 0--1 sliders. \\
+79--82 & Clone fish & 12 simulated swims with the same random water replace an impossible grid. \\
+\midrule
+83--90 & One-hinge resonance & Best spring matches gust rhythm; jitter lowers and flattens the peak. \\
+91--98 & 4-link experiment & Fixed brain, tuned body, semi-implicit stepping; $-31\%$ motor work. \\
+99--100 & Honest checks & Energy bookkeeping; regular-vs-scrambled success gap. \\
+\end{longtable}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.68\textwidth}@{}}
+\caption{Mini-glossary of symbols used from Section~4 onward.}\\
+\toprule
+\textbf{Symbol / word} & \textbf{Meaning} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol / word} & \textbf{Meaning} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\bm{\theta}$ (theta) & The list of adjustable body knobs (connections, or springs and dampers). \\
+$\bm{\xi}$ (xi) & The same knobs on 0--1 sliders. \\
+$\mathbf{F}$ & System behaviour after the controller is switched on. \\
+$\bm{\Sigma}$ (Sigma) & Size and shape of the shaking cloud (covariance). \\
+$\mathbf{P}$ & ``Price list'': future cost caused by each kind of disturbance. \\
+$\alpha$ (alpha) & Largest eigenvalue real part; must be negative for stability. \\
+$\mathbf{q}, \mathbf{v}$ & Fish pose (6 numbers) and their speeds. \\
+$\beta_i$ (beta) & Bend angle of hinge $i$. \\
+$k_i, c_i$ & Spring stiffness and damper strength of hinge $i$. \\
+$\tau_i$ (tau) & Motor torque at hinge $i$. \\
+$\mathbf{M}$ & Mass matrix: how heavy the body feels in each direction. \\
+$\mathbf{Q}_f$ & Water push, written for the 6 coordinates. \\
+$\gamma$ (gamma) & Vortex clock: where we are in the gust rhythm. \\
+$\Omega_s$ (Omega) & How fast vortices are shed (rad/s). \\
+$D_\gamma$ & Timing jitter of the vortices (0 = perfectly regular). \\
+$\ell$ (ell) & Penalty rate at one instant. \\
+$h$ & Expected future penalty from the current state. \\
+$\Gamma_{\mathcal{B}}$ (Gamma) & Ghost Circuit score: success in regular wake minus success in scrambled wake. \\
+\end{longtable}
+\normalsize
+
+\begin{takeawaybox}{Run the Companion Scripts Yourself}
+All scripts are in \texttt{scripts/} and need only \texttt{numpy}:
+\begin{enumerate}[leftmargin=1.4em, itemsep=1pt]
+  \item \texttt{python3 scripts/fpk\_scalar\_ou.py} --- random paths vs.\ exact cloud (Eqs.~1--14).
+  \item \texttt{python3 scripts/linear\_ghost\_circuit.py} --- the two-shelf example, reproduces $1.2607 \to 0.9310$ (Eqs.~26--37).
+  \item \texttt{python3 scripts/wake\_power.py} --- one-hinge resonance formula vs.\ simulation (Eqs.~83--90).
+  \item \texttt{python3 scripts/fish\_fpk\_simulation.py} --- the 4-link fish in gusty water (Eqs.~38--98).
+\end{enumerate}
+\end{takeawaybox}
+
+\end{document}

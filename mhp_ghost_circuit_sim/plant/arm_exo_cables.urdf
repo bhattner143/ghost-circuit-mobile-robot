@@ -1,0 +1,1187 @@
+<?xml version="1.0"?>
+<!-- Collapsed SolidCraft URDF → onshape-to-robot link style -->
+<robot name="arm_exo_cables_solidcraft_flat">
+  <!-- Collapsed from SolidCraft flat URDF to onshape-to-robot style (one link per DOF body; parts as visual/collision) -->
+  <link name="base_link_aka_shoulder_transmission">
+    <!-- body root was base_link_aka_shoulder_transmission__1_; 20 parts merged -->
+    <inertial>
+      <origin xyz="-0.06956178006401473 9.971295193779312e-05 0.043343627359211365" rpy="0 0 0" />
+      <mass value="0.4438688982037077" />
+      <inertia ixx="0.0006272209878902275" ixy="1.0151686787172363e-06" ixz="-0.00019536149528765235" iyy="0.0010329754723243459" iyz="1.3134642729504559e-06" izz="0.000963676700688221" />
+    </inertial>
+    <!-- Part Shoulder_Tranmission_System_3 -->
+    <visual>
+      <origin xyz="0.27 -1.90933475280319e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Shoulder_Tranmission_System_3.stl" />
+      </geometry>
+      <material name="Shoulder_Tranmission_System_3_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <!-- Part Shoulder_Tranmission_System_2 -->
+    <visual>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Shoulder_Tranmission_System_2.stl" />
+      </geometry>
+      <material name="Shoulder_Tranmission_System_2_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <!-- Part T5_16mm_Width__100mm_centre__2x_30T -->
+    <visual>
+      <origin xyz="-0.07961464968152901 -1.90933483606992e-09 0.0933003650964726" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-T5_16mm_Width__100mm_centre__2x_30T.stl" />
+      </geometry>
+      <material name="T5_16mm_Width__100mm_centre__2x_30T_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <!-- Part T5_16mm_Width__100mm_centre__2x_30T -->
+    <collision>
+      <origin xyz="-0.07961464968152901 -1.90933483606992e-09 0.0933003650964726" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-T5_16mm_Width__100mm_centre__2x_30T.stl" />
+      </geometry>
+    </collision>
+    <!-- Part NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_3 -->
+    <visual>
+      <origin xyz="0.045 -1.90933458626974e-09 0.122900000000003" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_3.stl" />
+      </geometry>
+      <material name="NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_3 -->
+    <collision>
+      <origin xyz="0.045 -1.90933458626974e-09 0.122900000000003" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part M10_Threaded_Shaft_2 -->
+    <visual>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-M10_Threaded_Shaft_2.stl" />
+      </geometry>
+      <material name="M10_Threaded_Shaft_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part M10_Threaded_Shaft_2 -->
+    <collision>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-M10_Threaded_Shaft_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 6000_2Z_C3_1___10_mm_ID_26_mm_OD -->
+    <visual>
+      <origin xyz="0.045 -1.90933466953646e-09 0.00399999999999357" rpy="-3.08148791101958e-33 -3.08148791101959e-33 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD_2.stl" />
+      </geometry>
+      <material name="6000_2Z_C3_1___10_mm_ID_26_mm_OD_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part 6000_2Z_C3_1___10_mm_ID_26_mm_OD -->
+    <collision>
+      <origin xyz="0.045 -1.90933466953646e-09 0.00399999999999357" rpy="-3.08148791101958e-33 -3.08148791101959e-33 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 6000_2Z_C3_1___10_mm_ID_26_mm_OD_3 -->
+    <visual>
+      <origin xyz="-0.08 -1.90933483606992e-09 0.07070000000002141" rpy="-1.38777878078143e-17 -1.168048289091346e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD.stl" />
+      </geometry>
+      <material name="6000_2Z_C3_1___10_mm_ID_26_mm_OD_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part 6000_2Z_C3_1___10_mm_ID_26_mm_OD_3 -->
+    <collision>
+      <origin xyz="-0.08 -1.90933483606992e-09 0.07070000000002141" rpy="-1.38777878078143e-17 -1.168048289091346e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD.stl" />
+      </geometry>
+    </collision>
+    <!-- Part Axles -->
+    <visual>
+      <origin xyz="-0.43 -1.90933484316891e-09 0.251800000000026" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Axles.stl" />
+      </geometry>
+      <material name="Axles_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <!-- Part Axles -->
+    <collision>
+      <origin xyz="-0.43 -1.90933484316891e-09 0.251800000000026" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Axles.stl" />
+      </geometry>
+    </collision>
+    <!-- Part NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_2 -->
+    <visual>
+      <origin xyz="0.045 -1.90933458626974e-09 0.122900000000003" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_2.stl" />
+      </geometry>
+      <material name="NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_2 -->
+    <collision>
+      <origin xyz="0.045 -1.90933458626974e-09 0.122900000000003" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 6000_2Z_C3_1___10_mm_ID_26_mm_OD_2 -->
+    <visual>
+      <origin xyz="0.045 -1.90933458626974e-09 0.116900000000009" rpy="5.978086547377751e-31 -4.672193156365288e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD.stl" />
+      </geometry>
+      <material name="6000_2Z_C3_1___10_mm_ID_26_mm_OD_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part 6000_2Z_C3_1___10_mm_ID_26_mm_OD_2 -->
+    <collision>
+      <origin xyz="0.045 -1.90933458626974e-09 0.116900000000009" rpy="5.978086547377751e-31 -4.672193156365288e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 3D_AK80_8 -->
+    <visual>
+      <origin xyz="-0.08 -1.90933478055877e-09 0.00790000000002589" rpy="0.0 1.5707963267948966 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-3D-AK80-8.stl" />
+      </geometry>
+      <material name="3D_AK80_8_color">
+        <color rgba="0.23529411852359772 0.23529411852359772 0.23529411852359772 1" />
+      </material>
+    </visual>
+    <!-- Part 3D_AK80_8 -->
+    <collision>
+      <origin xyz="-0.08 -1.90933478055877e-09 0.00790000000002589" rpy="0.0 1.5707963267948966 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-3D-AK80-8.stl" />
+      </geometry>
+    </collision>
+    <!-- Part Shoulder_Tranmission_System -->
+    <visual>
+      <origin xyz="0.27 -1.90933464178089e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Shoulder_Tranmission_System.stl" />
+      </geometry>
+      <material name="Shoulder_Tranmission_System_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <!-- Part M10_Threaded_Shaft -->
+    <visual>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-M10_Threaded_Shaft.stl" />
+      </geometry>
+      <material name="M10_Threaded_Shaft_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part M10_Threaded_Shaft -->
+    <collision>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-M10_Threaded_Shaft.stl" />
+      </geometry>
+    </collision>
+    <!-- Part M5_Threaded_Shaft_2 -->
+    <visual>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-M5_Threaded_Shaft_2.stl" />
+      </geometry>
+      <material name="M5_Threaded_Shaft_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part M5_Threaded_Shaft_2 -->
+    <collision>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-M5_Threaded_Shaft_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD -->
+    <visual>
+      <origin xyz="0.045 -1.90933458626974e-09 0.122900000000003" rpy="5.978086547377751e-31 -4.672193156365288e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD.stl" />
+      </geometry>
+      <material name="NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD -->
+    <collision>
+      <origin xyz="0.045 -1.90933458626974e-09 0.122900000000003" rpy="5.978086547377751e-31 -4.672193156365288e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 6000_2Z_C3_1___10_mm_ID_26_mm_OD_1 -->
+    <visual>
+      <origin xyz="-0.08 -1.90933461402531e-09 0.116900000000009" rpy="2.98904327368892e-31 -2.33609657818267e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD.stl" />
+      </geometry>
+      <material name="6000_2Z_C3_1___10_mm_ID_26_mm_OD_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part 6000_2Z_C3_1___10_mm_ID_26_mm_OD_1 -->
+    <collision>
+      <origin xyz="-0.08 -1.90933461402531e-09 0.116900000000009" rpy="2.98904327368892e-31 -2.33609657818267e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD.stl" />
+      </geometry>
+    </collision>
+    <!-- Part M5_Threaded_Shaft -->
+    <visual>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-M5_Threaded_Shaft.stl" />
+      </geometry>
+      <material name="M5_Threaded_Shaft_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part M5_Threaded_Shaft -->
+    <collision>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-M5_Threaded_Shaft.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="upper_arm">
+    <!-- body root was upper_arm_exo__1_; 60 parts merged -->
+    <inertial>
+      <origin xyz="0.051315 0.000627 0.077743" rpy="0 0 0" />
+      <mass value="2.395918" />
+      <inertia ixx="0.0141781919" ixy="-0.0007242176" ixz="0.0050672323" iyy="0.0470101325" iyz="0.0001091861" izz="0.0469400568" />
+    </inertial>
+    <!-- Part lower_elbow_joint -->
+    <visual>
+      <origin xyz="0.3999999982069563 0.047071065902710756 0.04000000000000298" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-lower_elbow_joint.stl" />
+      </geometry>
+      <material name="lower_elbow_joint_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <!-- Part Steel_V_Groove_Guide_Pulley___4x13x6mm_6 -->
+    <visual>
+      <origin xyz="0.34956667601554403 -0.0344500019091564 0.047600000000003" rpy="4.11310023212397e-17 1.0973576364416099e-32 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+      <material name="Steel_V_Groove_Guide_Pulley___4x13x6mm_6_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part Steel_V_Groove_Guide_Pulley___4x13x6mm_6 -->
+    <collision>
+      <origin xyz="0.34956667601554403 -0.0344500019091564 0.047600000000003" rpy="4.11310023212397e-17 1.0973576364416099e-32 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part drive_axle -->
+    <visual>
+      <origin xyz="0.22500000000000603 -1.9093345862697302e-09 0.126800000000016" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-drive_axle.stl" />
+      </geometry>
+      <material name="drive_axle_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <!-- Part drive_axle -->
+    <collision>
+      <origin xyz="0.22500000000000603 -1.9093345862697302e-09 0.126800000000016" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-drive_axle.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 626_2RS___6mm_ID_19mm_OD_4 -->
+    <visual>
+      <origin xyz="0.39999999820695903 0.0470710659027077 0.06890000000000299" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+      <material name="626_2RS___6mm_ID_19mm_OD_4_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part 626_2RS___6mm_ID_19mm_OD_4 -->
+    <collision>
+      <origin xyz="0.39999999820695903 0.0470710659027077 0.06890000000000299" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part Upper_Cables_2 -->
+    <visual>
+      <origin xyz="0.400599758402847 0.04707097261824831 0.04000013266694999" rpy="9.970516759154751e-18 -5.55111512312578e-17 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Upper_Cables_2.stl" />
+      </geometry>
+      <material name="Upper_Cables_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part Upper_Cables_2 -->
+    <collision>
+      <origin xyz="0.400599758402847 0.04707097261824831 0.04000013266694999" rpy="9.970516759154751e-18 -5.55111512312578e-17 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Upper_Cables_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part left_acrylic -->
+    <visual>
+      <origin xyz="0.39999999820695703 0.0470710659027113 0.04000000000000298" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_acrylic.stl" />
+      </geometry>
+      <material name="left_acrylic_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <!-- Part left_acrylic -->
+    <collision>
+      <origin xyz="0.39999999820695703 0.0470710659027113 0.04000000000000298" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_acrylic.stl" />
+      </geometry>
+    </collision>
+    <!-- Part shoulder_axis -->
+    <visual>
+      <origin xyz="0.39999999820695703 0.0470710659027113 0.04000000000000298" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-shoulder_axis.stl" />
+      </geometry>
+      <material name="shoulder_axis_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <!-- Part shoulder_axis -->
+    <collision>
+      <origin xyz="0.39999999820695703 0.0470710659027113 0.04000000000000298" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-shoulder_axis.stl" />
+      </geometry>
+    </collision>
+    <!-- Part Steel_V_Groove_Guide_Pulley___4x13x6mm_5 -->
+    <visual>
+      <origin xyz="0.360376119337395 -0.0226535645201942 0.047600000000003" rpy="4.11310023212397e-17 1.0973576364416099e-32 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+      <material name="Steel_V_Groove_Guide_Pulley___4x13x6mm_5_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part Steel_V_Groove_Guide_Pulley___4x13x6mm_5 -->
+    <collision>
+      <origin xyz="0.360376119337395 -0.0226535645201942 0.047600000000003" rpy="4.11310023212397e-17 1.0973576364416099e-32 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part right_acrylic -->
+    <visual>
+      <origin xyz="0.39999999820694604 0.0471710659028448 0.04000000000000298" rpy="1.14402882439013e-45 1.9730143288085585e-48 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_acrylic.stl" />
+      </geometry>
+      <material name="right_acrylic_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <!-- Part right_acrylic -->
+    <collision>
+      <origin xyz="0.39999999820694604 0.0471710659028448 0.04000000000000298" rpy="1.14402882439013e-45 1.9730143288085585e-48 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_acrylic.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 626_2RS___6mm_ID_19mm_OD_3 -->
+    <visual>
+      <origin xyz="0.39999999820695903 0.047071065902707605 0.076600000000003" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+      <material name="626_2RS___6mm_ID_19mm_OD_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part 626_2RS___6mm_ID_19mm_OD_3 -->
+    <collision>
+      <origin xyz="0.39999999820695903 0.047071065902707605 0.076600000000003" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part Steel_V_Groove_Guide_Pulley___4x13x6mm_4 -->
+    <visual>
+      <origin xyz="-0.04092429982631786 -0.0344500019091565 0.047500000000002984" rpy="4.24320449282234e-17 1.1125391753697898e-32 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+      <material name="Steel_V_Groove_Guide_Pulley___4x13x6mm_4_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part Steel_V_Groove_Guide_Pulley___4x13x6mm_4 -->
+    <collision>
+      <origin xyz="-0.04092429982631786 -0.0344500019091565 0.047500000000002984" rpy="4.24320449282234e-17 1.1125391753697898e-32 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part drive_spool -->
+    <visual>
+      <origin xyz="0.22500000000000603 -1.9093345862697302e-09 0.126800000000016" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-drive_spool.stl" />
+      </geometry>
+      <material name="drive_spool_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <!-- Part drive_spool -->
+    <collision>
+      <origin xyz="0.22500000000000603 -1.9093345862697302e-09 0.126800000000016" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-drive_spool.stl" />
+      </geometry>
+    </collision>
+    <!-- Part upper_elbow_joint -->
+    <visual>
+      <origin xyz="0.39999999820695703 0.0470710659027113 0.04000000000000298" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-upper_elbow_joint.stl" />
+      </geometry>
+      <material name="upper_elbow_joint_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <!-- Part lower_drive_system -->
+    <visual>
+      <origin xyz="0.39999999820695703 0.0470710659027113 0.04000000000000298" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-lower_drive_system.obj" />
+      </geometry>
+      <material name="lower_drive_system_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <!-- Part coupling -->
+    <visual>
+      <origin xyz="0.39999999820695703 0.0470710659027113 0.04000000000000298" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-coupling.stl" />
+      </geometry>
+      <material name="coupling_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part coupling -->
+    <collision>
+      <origin xyz="0.39999999820695703 0.0470710659027113 0.04000000000000298" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-coupling.stl" />
+      </geometry>
+    </collision>
+    <!-- Part Steel_V_Groove_Guide_Pulley___4x13x6mm_3 -->
+    <visual>
+      <origin xyz="0.329999998206955 0.0344499980908455 0.03240000000000298" rpy="4.11310023212397e-17 1.0973576364416099e-32 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+      <material name="Steel_V_Groove_Guide_Pulley___4x13x6mm_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part Steel_V_Groove_Guide_Pulley___4x13x6mm_3 -->
+    <collision>
+      <origin xyz="0.329999998206955 0.0344499980908455 0.03240000000000298" rpy="4.11310023212397e-17 1.0973576364416099e-32 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 626_2RS___6mm_ID_19mm_OD_2_2 -->
+    <visual>
+      <origin xyz="0.39999999820695903 0.0470710659027077 0.003400000000002984" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+      <material name="626_2RS___6mm_ID_19mm_OD_2_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part 626_2RS___6mm_ID_19mm_OD_2_2 -->
+    <collision>
+      <origin xyz="0.39999999820695903 0.0470710659027077 0.003400000000002984" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part Steel_V_Groove_Guide_Pulley___4x13x6mm_2 -->
+    <visual>
+      <origin xyz="0.35312853687754603 0.016590194008559104 0.03240000000000298" rpy="4.11310023212403e-17 1.0973576364416299e-32 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+      <material name="Steel_V_Groove_Guide_Pulley___4x13x6mm_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part Steel_V_Groove_Guide_Pulley___4x13x6mm_2 -->
+    <collision>
+      <origin xyz="0.35312853687754603 0.016590194008559104 0.03240000000000298" rpy="4.11310023212403e-17 1.0973576364416299e-32 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part upper_drive_system -->
+    <visual>
+      <origin xyz="0.399999998206932 0.0470710659027087 0.04000000000000298" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-upper_drive_system.stl" />
+      </geometry>
+      <material name="upper_drive_system_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <!-- Part 626_2RS___6mm_ID_19mm_OD_2 -->
+    <visual>
+      <origin xyz="-0.0595000017930805 -1.90915798101154e-09 0.07220000000000301" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-626-2RS_-_6mm_ID_19mm_OD.stl" />
+      </geometry>
+      <material name="626_2RS___6mm_ID_19mm_OD_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part 626_2RS___6mm_ID_19mm_OD_2 -->
+    <collision>
+      <origin xyz="-0.0595000017930805 -1.90915798101154e-09 0.07220000000000301" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-626-2RS_-_6mm_ID_19mm_OD.stl" />
+      </geometry>
+    </collision>
+    <!-- Part Steel_V_Groove_Guide_Pulley___4x13x6mm_1 -->
+    <visual>
+      <origin xyz="-0.04092429982631987 0.0344499980908455 0.032500000000003" rpy="4.11310023212409e-17 1.0973576364416299e-32 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+      <material name="Steel_V_Groove_Guide_Pulley___4x13x6mm_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part Steel_V_Groove_Guide_Pulley___4x13x6mm_1 -->
+    <collision>
+      <origin xyz="-0.04092429982631987 0.0344499980908455 0.032500000000003" rpy="4.11310023212409e-17 1.0973576364416299e-32 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 626_2RS___6mm_ID_19mm_OD_1_2 -->
+    <visual>
+      <origin xyz="0.39999999820695903 0.0470710659027077 0.011100000000006993" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+      <material name="626_2RS___6mm_ID_19mm_OD_1_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part 626_2RS___6mm_ID_19mm_OD_1_2 -->
+    <collision>
+      <origin xyz="0.39999999820695903 0.0470710659027077 0.011100000000006993" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part strut -->
+    <visual>
+      <origin xyz="0.39999999820695703 0.0470710659027113 0.04000000000000298" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-strut.stl" />
+      </geometry>
+      <material name="strut_color">
+        <color rgba="0.9607843160629272 0.9607843160629272 0.9647058844566345 1" />
+      </material>
+    </visual>
+    <!-- Part strut -->
+    <collision>
+      <origin xyz="0.39999999820695703 0.0470710659027113 0.04000000000000298" rpy="1.23259516440781e-32 8.17547364161071e-48 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-strut.stl" />
+      </geometry>
+    </collision>
+    <!-- Part Upper_Cables -->
+    <visual>
+      <origin xyz="0.400599758730094 0.0470711591871696 0.039999867877498985" rpy="-9.970516759154642e-18 -5.55111512312578e-17 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-Upper_Cables.stl" />
+      </geometry>
+      <material name="Upper_Cables_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part 626_2RS___6mm_ID_19mm_OD_1 -->
+    <visual>
+      <origin xyz="-0.059500001793056 -1.90915538239577e-09 0.007800000000002999" rpy="-1.00718327123346e-45 1.76297738954516e-50 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-626-2RS_-_6mm_ID_19mm_OD.stl" />
+      </geometry>
+      <material name="626_2RS___6mm_ID_19mm_OD_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part 626_2RS___6mm_ID_19mm_OD_1 -->
+    <collision>
+      <origin xyz="-0.059500001793056 -1.90915538239577e-09 0.007800000000002999" rpy="-1.00718327123346e-45 1.76297738954516e-50 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-626-2RS_-_6mm_ID_19mm_OD.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 685___________1 -->
+    <visual>
+      <origin xyz="-0.0595000017930561 -1.9091554448458304e-09 0.10000000000000298" rpy="-1.5707963267948966 -0.0 -1.13446652046626e-32" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-685______-____1.stl" />
+      </geometry>
+      <material name="685___________1_color">
+        <color rgba="0.9725490212440491 0.529411792755127 0.003921568859368563 1" />
+      </material>
+    </visual>
+    <!-- Part 685___________1 -->
+    <collision>
+      <origin xyz="-0.0595000017930561 -1.9091554448458304e-09 0.10000000000000298" rpy="-1.5707963267948966 -0.0 -1.13446652046626e-32" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-685______-____1.stl" />
+      </geometry>
+    </collision>
+    <!-- Part MANIFOLD_SOLID_BREP_263_stp__C0207000184____________A_stp_1_ -->
+    <visual>
+      <origin xyz="-0.0225711937222297 0.085137482303545 0.132699994582748" rpy="-3.141592653589793 -2.95046875279062e-16 0.8377580846686427" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-MANIFOLD_SOLID_BREP_263_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_263_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.9725490212440491 0.529411792755127 0.003921568859368563 1" />
+      </material>
+    </visual>
+    <!-- Part MANIFOLD_SOLID_BREP_267_stp__C0207000184____________A_stp_1_ -->
+    <visual>
+      <origin xyz="-0.0225711937222297 0.085137482303545 0.132699994582748" rpy="-3.141592653589793 -2.95046875279062e-16 0.8377580846686427" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-MANIFOLD_SOLID_BREP_267_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_267_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.9803921580314636 0.7137255072593689 0.003921568859368563 1" />
+      </material>
+    </visual>
+    <!-- Part MANIFOLD_SOLID_BREP_264_stp__C0207000184____________A_stp_1_ -->
+    <visual>
+      <origin xyz="-0.0225711937222297 0.085137482303545 0.132699994582748" rpy="-3.141592653589793 -2.95046875279062e-16 0.8377580846686427" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-MANIFOLD_SOLID_BREP_264_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_264_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.615686297416687 0.8117647171020508 0.929411768913269 1" />
+      </material>
+    </visual>
+    <!-- Part MANIFOLD_SOLID_BREP_264_stp__C0207000184____________A_stp_1_ -->
+    <collision>
+      <origin xyz="-0.0225711937222297 0.085137482303545 0.132699994582748" rpy="-3.141592653589793 -2.95046875279062e-16 0.8377580846686427" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-MANIFOLD_SOLID_BREP_264_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+    </collision>
+    <!-- Part MANIFOLD_SOLID_BREP_287_stp__C0207000184____________A_stp_1_ -->
+    <visual>
+      <origin xyz="-0.0225711937222297 0.085137482303545 0.132699994582748" rpy="-3.141592653589793 -2.95046875279062e-16 0.8377580846686427" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-MANIFOLD_SOLID_BREP_287_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_287_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.7686274647712708 0.886274516582489 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <!-- Part MANIFOLD_SOLID_BREP_270_stp__C0207000184____________A_stp_1_ -->
+    <visual>
+      <origin xyz="-0.0225711937222297 0.085137482303545 0.132699994582748" rpy="-3.141592653589793 -2.95046875279062e-16 0.8377580846686427" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-MANIFOLD_SOLID_BREP_270_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_270_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.49803921580314636 0.49803921580314636 0.49803921580314636 1" />
+      </material>
+    </visual>
+    <!-- Part MANIFOLD_SOLID_BREP_266_stp__C0207000184____________A_stp_1_ -->
+    <visual>
+      <origin xyz="-0.0225711937222297 0.085137482303545 0.132699994582748" rpy="-3.141592653589793 -2.95046875279062e-16 0.8377580846686427" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-MANIFOLD_SOLID_BREP_266_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_266_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.9176470637321472 0.9176470637321472 0.9176470637321472 1" />
+      </material>
+    </visual>
+    <!-- Part MANIFOLD_SOLID_BREP_265_stp__C0207000184____________A_stp_1_ -->
+    <visual>
+      <origin xyz="-0.0225711937222297 0.085137482303545 0.132699994582748" rpy="-3.141592653589793 -2.95046875279062e-16 0.8377580846686427" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-MANIFOLD_SOLID_BREP_265_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_265_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.23137255012989044 0.3803921639919281 0.7058823704719543 1" />
+      </material>
+    </visual>
+    <!-- Part MANIFOLD_SOLID_BREP_269_stp__C0207000184____________A_stp_1_ -->
+    <visual>
+      <origin xyz="-0.0225711937222297 0.085137482303545 0.132699994582748" rpy="-3.141592653589793 -2.95046875279062e-16 0.8377580846686427" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-MANIFOLD_SOLID_BREP_269_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_269_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.9803921580314636 0.7137255072593689 0.003921568859368563 1" />
+      </material>
+    </visual>
+    <!-- Part MANIFOLD_SOLID_BREP_268_stp__C0207000184____________A_stp_1_ -->
+    <visual>
+      <origin xyz="-0.0225711937222297 0.085137482303545 0.132699994582748" rpy="-3.141592653589793 -2.95046875279062e-16 0.8377580846686427" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-MANIFOLD_SOLID_BREP_268_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_268_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.6470588445663452 0.6470588445663452 0.6470588445663452 1" />
+      </material>
+    </visual>
+    <!-- Part _________1 -->
+    <visual>
+      <origin xyz="-0.059500001793056 -1.90915533382352e-09 0.140700000000003" rpy="-1.5707963267948966 6.133534349514049e-17 0.052359877559811814" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-_________1.stl" />
+      </geometry>
+      <material name="_________1_color">
+        <color rgba="0.9176470637321472 0.9176470637321472 0.9176470637321472 1" />
+      </material>
+    </visual>
+    <!-- Part _________1 -->
+    <collision>
+      <origin xyz="-0.059500001793056 -1.90915533382352e-09 0.140700000000003" rpy="-1.5707963267948966 6.133534349514049e-17 0.052359877559811814" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-_________1.stl" />
+      </geometry>
+    </collision>
+    <!-- Part _________6 -->
+    <visual>
+      <origin xyz="-0.0595000017930561 -1.90915538933467e-09 0.11850000000000299" rpy="1.5707963267948966 1.2130510418629496e-17 -2.827433388230831" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-_________6.stl" />
+      </geometry>
+      <material name="_________6_color">
+        <color rgba="0.49803921580314636 0.49803921580314636 0.49803921580314636 1" />
+      </material>
+    </visual>
+    <!-- Part _______________5 -->
+    <visual>
+      <origin xyz="-0.0595000017930562 -1.9091554448458304e-09 0.08950000000000302" rpy="1.5707963267948966 -2.82710073708994e-16 2.436799292321133" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-__________-____5.stl" />
+      </geometry>
+      <material name="_______________5_color">
+        <color rgba="0.6470588445663452 0.6470588445663452 0.6470588445663452 1" />
+      </material>
+    </visual>
+    <!-- Part _________5 -->
+    <visual>
+      <origin xyz="-0.059500001793056 -1.90915533382352e-09 0.092500000000004" rpy="1.5707963267948966 1.2130510418629496e-17 -2.827433388230831" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-_________5.stl" />
+      </geometry>
+      <material name="_________5_color">
+        <color rgba="0.7686274647712708 0.886274516582489 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <!-- Part _______C0207000185____________A_stp_1_ -->
+    <visual>
+      <origin xyz="-0.022701511451388698 0.0852548209036088 0.132699994582748" rpy="-3.141592653589793 -1.5626899720093152e-16 0.8377580846686414" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-_______C0207000185-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="_______C0207000185____________A_stp_1__color">
+        <color rgba="0.23137255012989044 0.3803921639919281 0.7058823704719543 1" />
+      </material>
+    </visual>
+    <!-- Part right_spacer -->
+    <visual>
+      <origin xyz="0.22500000000000003 9.99980908000311e-05 0.126800000000016" rpy="1.16318720183212e-45 1.9730143288085667e-48 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_spacer.stl" />
+      </geometry>
+      <material name="right_spacer_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <!-- Part left_l_bracket -->
+    <visual>
+      <origin xyz="0.22500000000007003 -0.00270000190897538 0.12680000000007197" rpy="3.141592653589793 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_l_bracket.stl" />
+      </geometry>
+      <material name="left_l_bracket_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <!-- Part left_l_bracket -->
+    <collision>
+      <origin xyz="0.22500000000007003 -0.00270000190897538 0.12680000000007197" rpy="3.141592653589793 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_l_bracket.stl" />
+      </geometry>
+    </collision>
+    <!-- Part left_mounting -->
+    <visual>
+      <origin xyz="0.22500000000007003 -0.00270000190897538 0.126600000000072" rpy="3.141592653589793 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_mounting.stl" />
+      </geometry>
+      <material name="left_mounting_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <!-- Part left_mounting -->
+    <collision>
+      <origin xyz="0.22500000000007003 -0.00270000190897538 0.126600000000072" rpy="3.141592653589793 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_mounting.stl" />
+      </geometry>
+    </collision>
+    <!-- Part left_pulley -->
+    <visual>
+      <origin xyz="0.22500000000007003 -0.00270000190897538 0.12580000000007396" rpy="3.141592653589793 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_pulley.stl" />
+      </geometry>
+      <material name="left_pulley_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <!-- Part left_pulley -->
+    <collision>
+      <origin xyz="0.22500000000007003 -0.00270000190897538 0.12580000000007396" rpy="3.141592653589793 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_pulley.stl" />
+      </geometry>
+    </collision>
+    <!-- Part right_l_bracket -->
+    <visual>
+      <origin xyz="0.22500000000000003 0.000299998090800058 0.126800000000016" rpy="0.0 -0.0 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_l_bracket.stl" />
+      </geometry>
+      <material name="right_l_bracket_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <!-- Part right_l_bracket -->
+    <collision>
+      <origin xyz="0.22500000000000003 0.000299998090800058 0.126800000000016" rpy="0.0 -0.0 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_l_bracket.stl" />
+      </geometry>
+    </collision>
+    <!-- Part right_pulley -->
+    <visual>
+      <origin xyz="0.22500000000000003 0.000299998090800058 0.125800000000017" rpy="0.0 -0.0 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_pulley.stl" />
+      </geometry>
+      <material name="right_pulley_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <!-- Part right_pulley -->
+    <collision>
+      <origin xyz="0.22500000000000003 0.000299998090800058 0.125800000000017" rpy="0.0 -0.0 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_pulley.stl" />
+      </geometry>
+    </collision>
+    <!-- Part left_spacer -->
+    <visual>
+      <origin xyz="0.22500000000007003 -0.00250000190897537 0.12680000000007197" rpy="3.141592653589793 1.94289029309402e-16 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_spacer.stl" />
+      </geometry>
+      <material name="left_spacer_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <!-- Part left_motor_v1_2 -->
+    <visual>
+      <origin xyz="0.017897203965261302 -0.0882972076673371 0.117600000000016" rpy="0.0 -0.0 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_motor_v1.stl" />
+      </geometry>
+      <material name="left_motor_v1_2_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <!-- Part left_motor_v1_2 -->
+    <collision>
+      <origin xyz="0.017897203965261302 -0.0882972076673371 0.117600000000016" rpy="0.0 -0.0 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_motor_v1.stl" />
+      </geometry>
+    </collision>
+    <!-- Part right_mounting -->
+    <visual>
+      <origin xyz="0.22500000000000003 0.000299998090800058 0.12660000000001598" rpy="0.0 -0.0 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_mounting.stl" />
+      </geometry>
+      <material name="right_mounting_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <!-- Part right_mounting -->
+    <collision>
+      <origin xyz="0.22500000000000003 0.000299998090800058 0.12660000000001598" rpy="0.0 -0.0 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_mounting.stl" />
+      </geometry>
+    </collision>
+    <!-- Part left_motor_v1_1 -->
+    <visual>
+      <origin xyz="0.017897203965331704 0.0858972038491618 0.11760000000007198" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_motor_v1.stl" />
+      </geometry>
+      <material name="left_motor_v1_1_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <!-- Part left_motor_v1_1 -->
+    <collision>
+      <origin xyz="0.017897203965331704 0.0858972038491618 0.11760000000007198" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_motor_v1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="lower_arm">
+    <!-- body root was lower_arm__1_; 12 parts merged -->
+    <inertial>
+      <origin xyz="0.127972 -0.028664 0.028105" rpy="0 0 0" />
+      <mass value="0.480015" />
+      <inertia ixx="0.000386448185" ixy="0.000512214061" ixz="0.000117447419" iyy="0.00593971507" iyz="-1.66539136e-05" izz="0.00603448234" />
+    </inertial>
+    <!-- Part MHP_Arm_00_Elbow_Roller_v1 -->
+    <visual>
+      <origin xyz="0.0 0.0 0.025900000000002976" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-MHP_Arm_00_Elbow_Roller_v1.stl" />
+      </geometry>
+      <material name="MHP_Arm_00_Elbow_Roller_v1_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <!-- Part MHP_Arm_00_Elbow_Roller_v1 -->
+    <collision>
+      <origin xyz="0.0 0.0 0.025900000000002976" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-MHP_Arm_00_Elbow_Roller_v1.stl" />
+      </geometry>
+    </collision>
+    <!-- Part left_upper -->
+    <visual>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_upper.stl" />
+      </geometry>
+      <material name="left_upper_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <!-- Part left_upper -->
+    <collision>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_upper.stl" />
+      </geometry>
+    </collision>
+    <!-- Part end_effector -->
+    <visual>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-end_effector.stl" />
+      </geometry>
+      <material name="end_effector_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <!-- Part right_upper -->
+    <visual>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_upper.stl" />
+      </geometry>
+      <material name="right_upper_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <!-- Part right_upper -->
+    <collision>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_upper.stl" />
+      </geometry>
+    </collision>
+    <!-- Part left_lower -->
+    <visual>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_lower.stl" />
+      </geometry>
+      <material name="left_lower_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <!-- Part left_lower -->
+    <collision>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-left_lower.stl" />
+      </geometry>
+    </collision>
+    <!-- Part upper_elbow -->
+    <visual>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-upper_elbow.stl" />
+      </geometry>
+      <material name="upper_elbow_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <!-- Part exosleeve_elbow_spool_v2 -->
+    <visual>
+      <origin xyz="0.20508388218796264 0.04507225820694053 0.11270000000001566" rpy="-1.2246467991473532e-16 1.2246467991473532e-16 -2.4492935982947064e-16" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-exosleeve_elbow_spool_v2.stl" />
+      </geometry>
+      <material name="exosleeve_elbow_spool_v2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part right_lower -->
+    <visual>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_lower.stl" />
+      </geometry>
+      <material name="right_lower_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <!-- Part right_lower -->
+    <collision>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-right_lower.stl" />
+      </geometry>
+    </collision>
+    <!-- Part lower_strut -->
+    <visual>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-lower_strut.stl" />
+      </geometry>
+      <material name="lower_strut_color">
+        <color rgba="0.9607843160629272 0.9607843160629272 0.9647058844566345 1" />
+      </material>
+    </visual>
+    <!-- Part lower_strut -->
+    <collision>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-lower_strut.stl" />
+      </geometry>
+    </collision>
+    <!-- Part elbow_axis -->
+    <visual>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-elbow_axis.stl" />
+      </geometry>
+      <material name="elbow_axis_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <!-- Part elbow_axis -->
+    <collision>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-elbow_axis.stl" />
+      </geometry>
+    </collision>
+    <!-- Part lower_elbow -->
+    <visual>
+      <origin xyz="0.0 0.0 0.02590000000000299" rpy="1.84889274661167e-32 1.36845553156715e-47 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/arm_exo_cables_solidcraft_flat-lower_elbow.stl" />
+      </geometry>
+      <material name="lower_elbow_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="jt_upper_base" type="revolute">
+    <origin xyz="0.045 0.0 0.12490000000000001" rpy="0.0 -0.0 0.0" />
+    <parent link="base_link_aka_shoulder_transmission" />
+    <child link="upper_arm" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1000" velocity="10" />
+  </joint>
+  <joint name="jt_lower_upper" type="revolute">
+    <origin xyz="0.399999998206959 0.0470710659027077 0.014099999999999994" rpy="0.0 -0.0 0.0" />
+    <parent link="upper_arm" />
+    <child link="lower_arm" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1000" velocity="10" />
+  </joint>
+</robot>
