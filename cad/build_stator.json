@@ -1,0 +1,401 @@
+[
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 68.0,
+      "height": 19.0,
+      "base": [
+        -46.276,
+        0.0,
+        0.0
+      ],
+      "axis": "X",
+      "body_name": "wrist_stator_housing"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 54.0,
+      "height": 30.0,
+      "base": [
+        0.0,
+        0.0,
+        -15.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.box",
+    "params": {
+      "length": 32.0,
+      "width": 44.0,
+      "height": 30.0,
+      "corner": [
+        -32.0,
+        -22.0,
+        -15.0
+      ],
+      "operation": "join",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 60.2,
+      "height": 16.224,
+      "base": [
+        -47.5,
+        0.0,
+        0.0
+      ],
+      "axis": "X",
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 44.0,
+      "height": 6.0,
+      "base": [
+        -32.5,
+        0.0,
+        0.0
+      ],
+      "axis": "X",
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 37.5,
+      "height": 34.0,
+      "base": [
+        0.0,
+        0.0,
+        -17.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 42.05,
+      "height": 9.0,
+      "base": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 42.05,
+      "height": 9.0,
+      "base": [
+        0.0,
+        0.0,
+        -17.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.4,
+      "height": 16.0,
+      "base": [
+        -38.776,
+        -16.97056274847714,
+        -16.970562748477143
+      ],
+      "axis": [
+        0.0,
+        -0.7071067811865475,
+        -0.7071067811865476
+      ],
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.6,
+      "height": 8.0,
+      "base": [
+        -38.776,
+        -22.910259710444137,
+        -22.91025971044414
+      ],
+      "axis": [
+        0.0,
+        -0.7071067811865475,
+        -0.7071067811865476
+      ],
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.4,
+      "height": 16.0,
+      "base": [
+        -38.776,
+        1.4695761589768238e-15,
+        -24.0
+      ],
+      "axis": [
+        0.0,
+        6.123233995736766e-17,
+        -1.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.6,
+      "height": 8.0,
+      "base": [
+        -38.776,
+        1.9839278146187122e-15,
+        -32.4
+      ],
+      "axis": [
+        0.0,
+        6.123233995736766e-17,
+        -1.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.4,
+      "height": 16.0,
+      "base": [
+        -38.776,
+        16.970562748477143,
+        -16.97056274847714
+      ],
+      "axis": [
+        0.0,
+        0.7071067811865476,
+        -0.7071067811865475
+      ],
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.6,
+      "height": 8.0,
+      "base": [
+        -38.776,
+        22.91025971044414,
+        -22.910259710444137
+      ],
+      "axis": [
+        0.0,
+        0.7071067811865476,
+        -0.7071067811865475
+      ],
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.4,
+      "height": 16.0,
+      "base": [
+        -38.776,
+        16.970562748477143,
+        16.97056274847714
+      ],
+      "axis": [
+        0.0,
+        0.7071067811865476,
+        0.7071067811865475
+      ],
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.6,
+      "height": 8.0,
+      "base": [
+        -38.776,
+        22.91025971044414,
+        22.910259710444137
+      ],
+      "axis": [
+        0.0,
+        0.7071067811865476,
+        0.7071067811865475
+      ],
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.4,
+      "height": 16.0,
+      "base": [
+        -38.776,
+        1.4695761589768238e-15,
+        24.0
+      ],
+      "axis": [
+        0.0,
+        6.123233995736766e-17,
+        1.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.6,
+      "height": 8.0,
+      "base": [
+        -38.776,
+        1.9839278146187122e-15,
+        32.4
+      ],
+      "axis": [
+        0.0,
+        6.123233995736766e-17,
+        1.0
+      ],
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 4.4,
+      "height": 16.0,
+      "base": [
+        -38.776,
+        -16.97056274847714,
+        16.970562748477143
+      ],
+      "axis": [
+        0.0,
+        -0.7071067811865475,
+        0.7071067811865476
+      ],
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 8.6,
+      "height": 8.0,
+      "base": [
+        -38.776,
+        -22.910259710444137,
+        22.91025971044414
+      ],
+      "axis": [
+        0.0,
+        -0.7071067811865475,
+        0.7071067811865476
+      ],
+      "operation": "cut",
+      "targets": [
+        "wrist_stator_housing"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "wrist_stator_housing"
+      ],
+      "color": "#1f6feb",
+      "pbr": {
+        "metallic": 0.65,
+        "roughness": 0.3,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

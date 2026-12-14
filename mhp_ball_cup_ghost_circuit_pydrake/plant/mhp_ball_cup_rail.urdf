@@ -1,0 +1,2682 @@
+<?xml version="1.0"?>
+<robot name="mhp_ball_cup_rail">
+  <!-- Collapsed SolidCraft Open-Tree URDF (+Y rail slider_jt; passive wrist loop closed in PyDrake/Isaac) -->
+  <link name="base_link_aka_shoulder_transmission">
+    <!-- body root was base_link; 83 CAD parts merged -->
+    <inertial>
+      <origin xyz="0.4108080508910338 0.0044845618824520895 0.021298489173841997" rpy="0 0 0" />
+      <mass value="1.5" />
+      <inertia ixx="0.17564810464225736" ixy="-0.0015597882761394855" ixz="-0.0007865221386611172" iyy="0.045511737348373854" iyz="-0.00020119927606730866" izz="0.21946128441836615" />
+    </inertial>
+    <visual>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_Spacers_1__Body4.stl" />
+      </geometry>
+      <material name="Base_Spacers_1__Body4_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_Spacers_1__Body4.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_Spacers_1__Body3.stl" />
+      </geometry>
+      <material name="Base_Spacers_1__Body3_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_Spacers_1__Body3.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_Spacers_1__Body6.stl" />
+      </geometry>
+      <material name="Base_Spacers_1__Body6_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_Spacers_1__Body6.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_Spacers_1__Body5.stl" />
+      </geometry>
+      <material name="Base_Spacers_1__Body5_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_Spacers_1__Body5.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.546889998004747 -0.523000000000009 0.052999999999991" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Thin_Nut_ISO_4035_-_M5_Steel_6_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Thin_Nut_ISO_4035___M5_Steel_6_Plain_1__Body1_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.549589998004747 -0.523000000000009 0.0529999999999913" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Thin_Nut_ISO_4035_-_M5_Steel_6_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Thin_Nut_ISO_4035___M5_Steel_6_Plain_1__Body1_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.579889998004746 -0.523000000000009 0.0529999999999927" rpy="0.0 -1.5707963267948966 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Button_Head_Screw_ISO_7380-1_-_M5_x_40_Steel_4_6_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Button_Head_Screw_ISO_7380_1___M5_x_40_Steel_4_6_Plain_1__Body1_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.579889998004746 -0.523000000000009 0.0529999999999927" rpy="0.0 -1.5707963267948966 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Button_Head_Screw_ISO_7380-1_-_M5_x_40_Steel_4_6_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004748 -0.5 0.0529999999999943" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-DIP_BRK02_IdlerSide_1__Body2.stl" />
+      </geometry>
+      <material name="DIP_BRK02_IdlerSide_1__Body2_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004748 -0.5 0.0529999999999943" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-DIP_BRK02_IdlerSide_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.561739998004747 -0.523 0.0529999999999942" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-605-ZZ_v2_1__Body2.stl" />
+      </geometry>
+      <material name="605_ZZ_v2_1__Body2_2_color">
+        <color rgba="0.8980392217636108 0.8980392217636108 0.8980392217636108 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.561739998004747 -0.523 0.0529999999999942" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-605-ZZ_v2_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.561739998004747 -0.523 0.0529999999999942" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-605-ZZ_v2_1__Body3.stl" />
+      </geometry>
+      <material name="605_ZZ_v2_1__Body3_2_color">
+        <color rgba="0.8980392217636108 0.8980392217636108 0.8980392217636108 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.561739998004747 -0.523 0.0529999999999942" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-605-ZZ_v2_1__Body1.stl" />
+      </geometry>
+      <material name="605_ZZ_v2_1__Body1_2_color">
+        <color rgba="0.8980392217636108 0.8980392217636108 0.8980392217636108 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.561739998004747 -0.523 0.0529999999999942" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-605-ZZ_v2_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.567739998004748 -0.523000000000008 0.0529999999999921" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-605-ZZ_v2_1__Body1.stl" />
+      </geometry>
+      <material name="605_ZZ_v2_1__Body1_1_color">
+        <color rgba="0.8980392217636108 0.8980392217636108 0.8980392217636108 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.567739998004748 -0.523000000000008 0.0529999999999921" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-605-ZZ_v2_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.567739998004748 -0.523000000000008 0.0529999999999921" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-605-ZZ_v2_1__Body3.stl" />
+      </geometry>
+      <material name="605_ZZ_v2_1__Body3_1_color">
+        <color rgba="0.8980392217636108 0.8980392217636108 0.8980392217636108 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.567739998004748 -0.523000000000008 0.0529999999999921" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-605-ZZ_v2_1__Body2.stl" />
+      </geometry>
+      <material name="605_ZZ_v2_1__Body2_1_color">
+        <color rgba="0.8980392217636108 0.8980392217636108 0.8980392217636108 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.567739998004748 -0.523000000000008 0.0529999999999921" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-605-ZZ_v2_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.568239998004747 -0.523 0.0529999999999944" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-TBTI-GT-3MR-30-6-5_1__Body1.stl" />
+      </geometry>
+      <material name="TBTI_GT_3MR_30_6_5_1__Body1_color">
+        <color rgba="0.9607843160629272 0.9607843160629272 0.9647058844566345 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.568239998004747 -0.523 0.0529999999999944" rpy="0.0 -1.5707963267948966 -3.217912047937108e-16" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-TBTI-GT-3MR-30-6-5_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_Spacers_1__Body2.stl" />
+      </geometry>
+      <material name="Base_Spacers_1__Body2_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_Spacers_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_Spacers_1__Body1.stl" />
+      </geometry>
+      <material name="Base_Spacers_1__Body1_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_Spacers_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.47189 -0.5325 0.0677499999999897" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Countersunk_Head_Screw_ISO_10642_-_M5_x_30_Steel_8_8_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Countersunk_Head_Screw_ISO_10642___M5_x_30_Steel_8_8_Plain_1__Body1_6_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.47189 -0.5325 0.0677499999999897" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Countersunk_Head_Screw_ISO_10642_-_M5_x_30_Steel_8_8_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 0.5 0.0529999999999945" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-DIP_BRK02_MotorSide_1__Body6.stl" />
+      </geometry>
+      <material name="DIP_BRK02_MotorSide_1__Body6_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 0.5 0.0529999999999945" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-DIP_BRK02_MotorSide_1__Body6.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.553039998004747 0.46285 0.0819499999999936" rpy="2.0841035840019445e-15 5.0418063698489703e-14 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-OMRON-V_106_1A4_OMRON-V_106_1A4_V_106_1A4_BASE_Imported1_1__Body1.stl" />
+      </geometry>
+      <material name="OMRON_V_106_1A4_OMRON_V_106_1A4_V_106_1A4_BASE_Imported1_1__Body1_color">
+        <color rgba="0.250980406999588 0.250980406999588 0.250980406999588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.553039998004747 0.46285 0.0819499999999936" rpy="2.0841035840019445e-15 5.0418063698489703e-14 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-OMRON-V_106_1A4_OMRON-V_106_1A4_V_106_1A4_BASE_Imported1_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.553039998004747 0.46285 0.0819499999999936" rpy="2.0841035840019445e-15 5.0418063698489703e-14 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-OMRON-V_106_1A4_OMRON-V_106_1A4_V_106_1A4_ACTUATOR_Imported1_1__Body1.stl" />
+      </geometry>
+      <material name="OMRON_V_106_1A4_OMRON_V_106_1A4_V_106_1A4_ACTUATOR_Imported1_1__Body1_color">
+        <color rgba="0.7490196228027344 0.7490196228027344 0.7490196228027344 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.553039998004747 0.46285 0.0819499999999936" rpy="2.0841035840019445e-15 5.0418063698489703e-14 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-OMRON-V_106_1A4_OMRON-V_106_1A4_V_106_1A4_ACTUATOR_Imported1_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 0.5 0.0529999999999945" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Shaft_1__Body1.stl" />
+      </geometry>
+      <material name="Shaft_1__Body1_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 0.5 0.0529999999999945" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Shaft_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.596627519152475 0.523 0.041246561123665" rpy="3.1415926535897927 5.08066417595901e-14 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Set_Screw_Flat_Point_BS_4168-2_-_M4_x_8_Steel_4_6_Plain_v1_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Set_Screw_Flat_Point_BS_4168_2___M4_x_8_Steel_4_6_Plain_v1_1__Body1_2_color">
+        <color rgba="0.45098039507865906 0.45098039507865906 0.45098039507865906 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.596627519152475 0.523 0.041246561123665" rpy="3.1415926535897927 5.08066417595901e-14 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Set_Screw_Flat_Point_BS_4168-2_-_M4_x_8_Steel_4_6_Plain_v1_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.600239998004747 0.523 0.0529999999999961" rpy="0.0 -1.5707963267948966 -2.7478019859472968e-15" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-TBP-GT-3MR-20-6-8_1__Body1.stl" />
+      </geometry>
+      <material name="TBP_GT_3MR_20_6_8_1__Body1_color">
+        <color rgba="0.9607843160629272 0.9607843160629272 0.9647058844566345 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.59635883273871 0.534728014677947 0.0529999999999961" rpy="0.0 -1.5707963267948966 -1.5707963267948999" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Set_Screw_Flat_Point_BS_4168-2_-_M4_x_8_Steel_4_6_Plain_v1_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Set_Screw_Flat_Point_BS_4168_2___M4_x_8_Steel_4_6_Plain_v1_1__Body1_1_color">
+        <color rgba="0.45098039507865906 0.45098039507865906 0.45098039507865906 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.59635883273871 0.534728014677947 0.0529999999999961" rpy="0.0 -1.5707963267948966 -1.5707963267948999" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Set_Screw_Flat_Point_BS_4168-2_-_M4_x_8_Steel_4_6_Plain_v1_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.5452399980047481 0.523 0.0529999999999934" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Bearing_8x16x5mm_1__Body1.stl" />
+      </geometry>
+      <material name="Bearing_8x16x5mm_1__Body1_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.5452399980047481 0.523 0.0529999999999934" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Bearing_8x16x5mm_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.574239998004747 0.523 0.0529999999999947" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Bearing_8x16x5mm_1__Body1.stl" />
+      </geometry>
+      <material name="Bearing_8x16x5mm_1__Body1_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.574239998004747 0.523 0.0529999999999947" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Bearing_8x16x5mm_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.550239998004748 0.522999999999992 0.052999999999995905" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-TBP-GT-3MR-30-6-8_1__Body1.stl" />
+      </geometry>
+      <material name="TBP_GT_3MR_30_6_8_1__Body1_color">
+        <color rgba="0.9607843160629272 0.9607843160629272 0.9647058844566345 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.555396280548883 0.511209542374517 0.0529999999999963" rpy="0.0 -1.5707963267948966 1.570796326794894" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Set_Screw_Flat_Point_BS_4168-2_-_M5_x_8_Steel_4_6_Plain_v1_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Set_Screw_Flat_Point_BS_4168_2___M5_x_8_Steel_4_6_Plain_v1_1__Body1_2_color">
+        <color rgba="0.45098039507865906 0.45098039507865906 0.45098039507865906 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.555396280548883 0.511209542374517 0.0529999999999963" rpy="0.0 -1.5707963267948966 1.570796326794894" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Set_Screw_Flat_Point_BS_4168-2_-_M5_x_8_Steel_4_6_Plain_v1_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.555081518552615 0.522999999999992 0.0411754177083463" rpy="-3.1415926535897927 -5.00849967935837e-14 -2.69229083471601e-15" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Set_Screw_Flat_Point_BS_4168-2_-_M5_x_8_Steel_4_6_Plain_v1_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Set_Screw_Flat_Point_BS_4168_2___M5_x_8_Steel_4_6_Plain_v1_1__Body1_1_color">
+        <color rgba="0.45098039507865906 0.45098039507865906 0.45098039507865906 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.555081518552615 0.522999999999992 0.0411754177083463" rpy="-3.1415926535897927 -5.00849967935837e-14 -2.69229083471601e-15" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Set_Screw_Flat_Point_BS_4168-2_-_M5_x_8_Steel_4_6_Plain_v1_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.623239998004747 0.433 0.0529999999999991" rpy="0.0 1.5707963267948966 -2.7478019859472904e-15" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Maxon_EC-Max_317278_Spur_Gear_18_teeth_1__Body1.stl" />
+      </geometry>
+      <material name="Maxon_EC_Max_317278_Spur_Gear_18_teeth_1__Body1_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.731539998004747 0.513 0.0530000000000026" rpy="0.0 1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Maxon_EC-Max_317278_Motor_1__Body1.stl" />
+      </geometry>
+      <material name="Maxon_EC_Max_317278_Motor_1__Body1_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.731539998004747 0.513 0.0530000000000026" rpy="0.0 1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Maxon_EC-Max_317278_Motor_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.571239998004748 0.47304620309119705 0.0362514219213137" rpy="0.0 -1.5707963267948966 1.570796326794894" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Connector_1__Body1.stl" />
+      </geometry>
+      <material name="Connector_1__Body1_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.571239998004748 0.47304620309119705 0.0362514219213137" rpy="0.0 -1.5707963267948966 1.570796326794894" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Connector_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.579239998004747 0.47300000000000003 0.05299999999999621" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Bearing_8x16x5mm_1__Body1.stl" />
+      </geometry>
+      <material name="Bearing_8x16x5mm_1__Body1_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.579239998004747 0.47300000000000003 0.05299999999999621" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Bearing_8x16x5mm_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 0.5 0.0529999999999945" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-DIP_BRK02_MotorSide_1__Body1.stl" />
+      </geometry>
+      <material name="DIP_BRK02_MotorSide_1__Body1_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 0.5 0.0529999999999945" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-DIP_BRK02_MotorSide_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.598504678628755 0.48829460607677905 0.052999999999996" rpy="0.0 -1.5707963267948966 -1.570796326794899" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Set_Screw_Flat_Point_BS_4168-2_-_M5_x_12_Steel_4_6_Plain_v1_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Set_Screw_Flat_Point_BS_4168_2___M5_x_12_Steel_4_6_Plain_v1_1__Body1_2_color">
+        <color rgba="0.45098039507865906 0.45098039507865906 0.45098039507865906 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.598504678628755 0.48829460607677905 0.052999999999996" rpy="0.0 -1.5707963267948966 -1.570796326794899" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Set_Screw_Flat_Point_BS_4168-2_-_M5_x_12_Steel_4_6_Plain_v1_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.603239998004747 0.47300000000000003 0.05299999999999621" rpy="0.0 -1.5707963267948966 -2.7478019859472968e-15" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-TBP-GT-3MR-40-6-8_1__Body1.stl" />
+      </geometry>
+      <material name="TBP_GT_3MR_40_6_8_1__Body1_color">
+        <color rgba="0.9607843160629272 0.9607843160629272 0.9647058844566345 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.598266444228007 0.47300000000000003 0.0376754303898268" rpy="3.1415926535897927 5.06956194571276e-14 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Set_Screw_Flat_Point_BS_4168-2_-_M5_x_12_Steel_4_6_Plain_v1_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Set_Screw_Flat_Point_BS_4168_2___M5_x_12_Steel_4_6_Plain_v1_1__Body1_1_color">
+        <color rgba="0.45098039507865906 0.45098039507865906 0.45098039507865906 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.598266444228007 0.47300000000000003 0.0376754303898268" rpy="3.1415926535897927 5.06956194571276e-14 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Set_Screw_Flat_Point_BS_4168-2_-_M5_x_12_Steel_4_6_Plain_v1_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 0.5 0.0529999999999945" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-DIP_BRK02_MotorSide_1__Body7.stl" />
+      </geometry>
+      <material name="DIP_BRK02_MotorSide_1__Body7_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.564739998004747 0.5 0.0529999999999945" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Closed_Loop_GT3MR_Belt_1__Body1.stl" />
+      </geometry>
+      <material name="Closed_Loop_GT3MR_Belt_1__Body1_color">
+        <color rgba="0.7843137383460999 0.5568627715110779 0.027450980618596077 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 0.5 0.0529999999999945" rpy="0.0 -1.5707963267948966 3.1415926535897905" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Closed_Loop_GT3MR_Belt_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.47189 -2.42058977029114e-15 0.0677499999999897" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Countersunk_Head_Screw_ISO_10642_-_M5_x_30_Steel_8_8_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Countersunk_Head_Screw_ISO_10642___M5_x_30_Steel_8_8_Plain_1__Body1_5_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.47189 -2.42058977029114e-15 0.0677499999999897" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Countersunk_Head_Screw_ISO_10642_-_M5_x_30_Steel_8_8_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="0.0 1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-2020_T-V-Slot_1__Body1.stl" />
+      </geometry>
+      <material name="2020_T_V_Slot_1__Body1_color">
+        <color rgba="0.9607843160629272 0.9607843160629272 0.9647058844566345 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="0.0 1.5707963267948966 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-2020_T-V-Slot_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.30689 -2.38264269425415e-15 0.0677499999999813" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Countersunk_Head_Screw_ISO_10642_-_M5_x_30_Steel_8_8_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Countersunk_Head_Screw_ISO_10642___M5_x_30_Steel_8_8_Plain_1__Body1_4_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.30689 -2.38264269425415e-15 0.0677499999999813" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Countersunk_Head_Screw_ISO_10642_-_M5_x_30_Steel_8_8_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_1__Body1.stl" />
+      </geometry>
+      <material name="Base_1__Body1_color">
+        <color rgba="0 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_1__Body2.stl" />
+      </geometry>
+      <material name="Base_1__Body2_color">
+        <color rgba="0 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Base_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.47189 0.5325 0.0677499999999895" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Countersunk_Head_Screw_ISO_10642_-_M5_x_30_Steel_8_8_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Countersunk_Head_Screw_ISO_10642___M5_x_30_Steel_8_8_Plain_1__Body1_3_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.47189 0.5325 0.0677499999999895" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Countersunk_Head_Screw_ISO_10642_-_M5_x_30_Steel_8_8_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.30689 0.5325 0.0677499999999814" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Countersunk_Head_Screw_ISO_10642_-_M5_x_30_Steel_8_8_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Countersunk_Head_Screw_ISO_10642___M5_x_30_Steel_8_8_Plain_1__Body1_2_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.30689 0.5325 0.0677499999999814" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Countersunk_Head_Screw_ISO_10642_-_M5_x_30_Steel_8_8_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.30689 -0.5325 0.0677499999999813" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Countersunk_Head_Screw_ISO_10642_-_M5_x_30_Steel_8_8_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Countersunk_Head_Screw_ISO_10642___M5_x_30_Steel_8_8_Plain_1__Body1_1_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.30689 -0.5325 0.0677499999999813" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Countersunk_Head_Screw_ISO_10642_-_M5_x_30_Steel_8_8_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Belt_1__Body1.stl" />
+      </geometry>
+      <material name="Belt_1__Body1_color">
+        <color rgba="0.7843137383460999 0.5568627715110779 0.027450980618596077 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.564739998004747 -2.44249065417535e-15 0.0529999999999945" rpy="5.012756305337e-14 -5.22667693689185e-24 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Belt_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.27 -1.90933475280319e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Shoulder_Tranmission_System_3.stl" />
+      </geometry>
+      <material name="Shoulder_Tranmission_System_3_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.07961464968152901 -1.90933483606992e-09 0.0933003650964726" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-T5_16mm_Width__100mm_centre__2x_30T.stl" />
+      </geometry>
+      <material name="T5_16mm_Width__100mm_centre__2x_30T_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.07961464968152901 -1.90933483606992e-09 0.0933003650964726" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-T5_16mm_Width__100mm_centre__2x_30T.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.045 -1.90933458626974e-09 0.122900000000003" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_3.stl" />
+      </geometry>
+      <material name="NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.045 -1.90933458626974e-09 0.122900000000003" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_3.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-M10_Threaded_Shaft_2.stl" />
+      </geometry>
+      <material name="M10_Threaded_Shaft_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-M10_Threaded_Shaft_2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.43 -1.90933484316891e-09 0.251800000000026" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Axles.stl" />
+      </geometry>
+      <material name="Axles_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.43 -1.90933484316891e-09 0.251800000000026" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Axles.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.045 -1.90933466953646e-09 0.00399999999999357" rpy="-3.08148791101958e-33 -3.08148791101959e-33 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD_2.stl" />
+      </geometry>
+      <material name="6000_2Z_C3_1___10_mm_ID_26_mm_OD_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.045 -1.90933466953646e-09 0.00399999999999357" rpy="-3.08148791101958e-33 -3.08148791101959e-33 -3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD_2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.08 -1.90933483606992e-09 0.07070000000002141" rpy="-1.38777878078143e-17 -1.168048289091346e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD.stl" />
+      </geometry>
+      <material name="6000_2Z_C3_1___10_mm_ID_26_mm_OD_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.08 -1.90933483606992e-09 0.07070000000002141" rpy="-1.38777878078143e-17 -1.168048289091346e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.045 -1.90933458626974e-09 0.122900000000003" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_2.stl" />
+      </geometry>
+      <material name="NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.045 -1.90933458626974e-09 0.122900000000003" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.045 -1.90933458626974e-09 0.116900000000009" rpy="5.978086547377751e-31 -4.672193156365288e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD.stl" />
+      </geometry>
+      <material name="6000_2Z_C3_1___10_mm_ID_26_mm_OD_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.045 -1.90933458626974e-09 0.116900000000009" rpy="5.978086547377751e-31 -4.672193156365288e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.045 -1.90933458626974e-09 0.122900000000003" rpy="5.978086547377751e-31 -4.672193156365288e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD.stl" />
+      </geometry>
+      <material name="NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.045 -1.90933458626974e-09 0.122900000000003" rpy="5.978086547377751e-31 -4.672193156365288e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-NTB2035AS_Thrust_20_mm_ID_Roller_Bearing__35_mm_OD.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Shoulder_Tranmission_System_2.stl" />
+      </geometry>
+      <material name="Shoulder_Tranmission_System_2_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.08 -1.90933478055877e-09 0.00790000000002589" rpy="0.0 1.5707963267948966 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-3D-AK80-8.stl" />
+      </geometry>
+      <material name="3D_AK80_8_color">
+        <color rgba="0.23529411852359772 0.23529411852359772 0.23529411852359772 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.08 -1.90933478055877e-09 0.00790000000002589" rpy="0.0 1.5707963267948966 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-3D-AK80-8.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-M10_Threaded_Shaft.stl" />
+      </geometry>
+      <material name="M10_Threaded_Shaft_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-M10_Threaded_Shaft.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-M5_Threaded_Shaft_2.stl" />
+      </geometry>
+      <material name="M5_Threaded_Shaft_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-M5_Threaded_Shaft_2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.27 -1.90933464178089e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Shoulder_Tranmission_System.stl" />
+      </geometry>
+      <material name="Shoulder_Tranmission_System_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-M5_Threaded_Shaft.stl" />
+      </geometry>
+      <material name="M5_Threaded_Shaft_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.27 -1.90933458626974e-09 0.251800000000015" rpy="0.0 -0.0 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-M5_Threaded_Shaft.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.08 -1.90933461402531e-09 0.116900000000009" rpy="2.98904327368892e-31 -2.33609657818267e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD.stl" />
+      </geometry>
+      <material name="6000_2Z_C3_1___10_mm_ID_26_mm_OD_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.08 -1.90933461402531e-09 0.116900000000009" rpy="2.98904327368892e-31 -2.33609657818267e-31 3.141592653589793" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-6000-2Z_C3_1_-_10_mm_ID_26_mm_OD.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.2873800000000001 0.6 -0.01" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Part_1.stl" />
+      </geometry>
+      <material name="Part_1_color">
+        <color rgba="0.615686297416687 0.8117647171020508 0.929411768913269 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.2873800000000001 0.6 -0.01" rpy="0.0 -0.0 0.0" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Part_1.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="upper_arm">
+    <!-- body root was upper_arm_exo__1_; 57 CAD parts merged -->
+    <inertial>
+      <origin xyz="0.00037754070345660606 0.048031263096136076 0.1090744819803749" rpy="0 0 0" />
+      <mass value="2.396" />
+      <inertia ixx="0.026211438804565442" ixy="0.0003424379442318054" ixz="-9.145889869961682e-05" iyy="0.017315944257942452" iyz="0.0034113987802343705" izz="0.032399359717370686" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0851374832227611 -0.022571192089679858 0.15619999458274803" rpy="-3.141592653589793 -2.950468752790621e-16 2.4085544114635393" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-MANIFOLD_SOLID_BREP_267_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_267_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.9803921580314636 0.7137255072593689 0.003921568859368563 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0851374832227611 -0.022571192089679858 0.15619999458274803" rpy="-3.141592653589793 -2.950468752790621e-16 2.4085544114635393" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-MANIFOLD_SOLID_BREP_264_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_264_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.615686297416687 0.8117647171020508 0.929411768913269 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0851374832227611 -0.022571192089679858 0.15619999458274803" rpy="-3.141592653589793 -2.950468752790621e-16 2.4085544114635393" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-MANIFOLD_SOLID_BREP_264_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.0851374832227611 -0.022571192089679858 0.15619999458274803" rpy="-3.141592653589793 -2.950468752790621e-16 2.4085544114635393" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-MANIFOLD_SOLID_BREP_266_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_266_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.9176470637321472 0.9176470637321472 0.9176470637321472 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0851374832227611 -0.022571192089679858 0.15619999458274803" rpy="-3.141592653589793 -2.950468752790621e-16 2.4085544114635393" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-MANIFOLD_SOLID_BREP_265_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_265_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.23137255012989044 0.3803921639919281 0.7058823704719543 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0851374832227611 -0.022571192089679858 0.15619999458274803" rpy="-3.141592653589793 -2.950468752790621e-16 2.4085544114635393" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-MANIFOLD_SOLID_BREP_287_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_287_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.7686274647712708 0.886274516582489 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0851374832227611 -0.022571192089679858 0.15619999458274803" rpy="-3.141592653589793 -2.950468752790621e-16 2.4085544114635393" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-MANIFOLD_SOLID_BREP_269_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_269_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.9803921580314636 0.7137255072593689 0.003921568859368563 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0851374832227611 -0.022571192089679858 0.15619999458274803" rpy="-3.141592653589793 -2.950468752790621e-16 2.4085544114635393" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-MANIFOLD_SOLID_BREP_268_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_268_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.6470588445663452 0.6470588445663452 0.6470588445663452 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0851374832227611 -0.022571192089679858 0.15619999458274803" rpy="-3.141592653589793 -2.950468752790621e-16 2.4085544114635393" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-MANIFOLD_SOLID_BREP_263_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_263_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.9725490212440491 0.529411792755127 0.003921568859368563 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0851374832227611 -0.022571192089679858 0.15619999458274803" rpy="-3.141592653589793 -2.950468752790621e-16 2.4085544114635393" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-MANIFOLD_SOLID_BREP_270_stp__C0207000184-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="MANIFOLD_SOLID_BREP_270_stp__C0207000184____________A_stp_1__color">
+        <color rgba="0.49803921580314636 0.49803921580314636 0.49803921580314636 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="9.89938866990947e-10 -0.05950000016050591 0.12350000000000298" rpy="-1.5707963267948966 7.14006380065587e-33 1.5707963267948968" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-685______-____1.stl" />
+      </geometry>
+      <material name="685___________1_color">
+        <color rgba="0.9725490212440491 0.529411792755127 0.003921568859368563 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="9.89938866990947e-10 -0.05950000016050591 0.12350000000000298" rpy="-1.5707963267948966 7.14006380065587e-33 1.5707963267948968" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-685______-____1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="9.899388184186897e-10 -0.059500000160505995 0.11300000000000303" rpy="1.5707963267948966 -2.827100737089931e-16 -2.2755896880635555" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-__________-____5.stl" />
+      </geometry>
+      <material name="_______________5_color">
+        <color rgba="0.6470588445663452 0.6470588445663452 0.6470588445663452 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.08525482182282526 -0.022701509818838988 0.15619999458274803" rpy="-3.141592653589793 -1.5626899720093224e-16 2.4085544114635384" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-_______C0207000185-__________-A_stp_1_.stl" />
+      </geometry>
+      <material name="_______C0207000185____________A_stp_1__color">
+        <color rgba="0.23137255012989044 0.3803921639919281 0.7058823704719543 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="9.899387351519628e-10 -0.05950000016050594 0.142000000000003" rpy="1.5707963267948966 1.2130510418629504e-17 -1.2566370614359321" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-_________6.stl" />
+      </geometry>
+      <material name="_________6_color">
+        <color rgba="0.49803921580314636 0.49803921580314636 0.49803921580314636 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="9.899387004574933e-10 -0.0595000001605058 0.116000000000004" rpy="1.5707963267948966 1.2130510418629504e-17 -1.2566370614359321" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-_________5.stl" />
+      </geometry>
+      <material name="_________5_color">
+        <color rgba="0.7686274647712708 0.886274516582489 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="9.899387837242202e-10 -0.059500000160505856 0.164200000000003" rpy="-1.5707963267948966 6.133534349514061e-17 1.6231562043547108" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-_________1.stl" />
+      </geometry>
+      <material name="_________1_color">
+        <color rgba="0.9176470637321472 0.9176470637321472 0.9176470637321472 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="9.899387837242202e-10 -0.059500000160505856 0.164200000000003" rpy="-1.5707963267948966 6.133534349514061e-17 1.6231562043547108" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-_________1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.04707106682192713 0.39999999983950757 0.06350000000000298" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_acrylic.stl" />
+      </geometry>
+      <material name="left_acrylic_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.04707106682192713 0.39999999983950757 0.06350000000000298" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_acrylic.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.047071066821923496 0.3999999998395077 0.100100000000003" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+      <material name="626_2RS___6mm_ID_19mm_OD_4_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.047071066821923496 0.3999999998395077 0.100100000000003" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.034449999010061655 0.3299999998395046 0.05590000000000299" rpy="4.113100232123965e-17 1.8488927466117464e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+      <material name="Steel_V_Groove_Guide_Pulley___4x13x6mm_6_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.034449999010061655 0.3299999998395046 0.05590000000000299" rpy="4.113100232123965e-17 1.8488927466117464e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.04707106682192713 0.39999999983950757 0.06350000000000298" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-shoulder_axis.stl" />
+      </geometry>
+      <material name="shoulder_axis_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.04707106682192713 0.39999999983950757 0.06350000000000298" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-shoulder_axis.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.022653563600978213 0.36037612096994504 0.07110000000000301" rpy="4.113100232123965e-17 1.8488927466117464e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+      <material name="Steel_V_Groove_Guide_Pulley___4x13x6mm_5_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.022653563600978213 0.36037612096994504 0.07110000000000301" rpy="4.113100232123965e-17 1.8488927466117464e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.03445000098994092 -0.04092429819376709 0.07100000000000299" rpy="4.2432044928223434e-17 4.930380657631324e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+      <material name="Steel_V_Groove_Guide_Pulley___4x13x6mm_4_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.03445000098994092 -0.04092429819376709 0.07100000000000299" rpy="4.2432044928223434e-17 4.930380657631324e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.04707106682192713 0.39999999983950757 0.06350000000000298" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-lower_drive_system.stl" />
+      </geometry>
+      <material name="lower_drive_system_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.04707106682192713 0.39999999983950757 0.06350000000000298" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-coupling.stl" />
+      </geometry>
+      <material name="coupling_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.04707106682192713 0.39999999983950757 0.06350000000000298" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-coupling.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.016590194927776282 0.35312853851009796 0.05590000000000299" rpy="4.1131002321240237e-17 1.5407439555097887e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+      <material name="Steel_V_Groove_Guide_Pulley___4x13x6mm_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.016590194927776282 0.35312853851009796 0.05590000000000299" rpy="4.1131002321240237e-17 1.5407439555097887e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.047071066821925744 0.3999999998394809 0.06350000000000298" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-upper_drive_system.stl" />
+      </geometry>
+      <material name="upper_drive_system_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.047071066821923496 0.3999999998395077 0.034600000000007" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+      <material name="626_2RS___6mm_ID_19mm_OD_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.047071066821923496 0.3999999998395077 0.034600000000007" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.047071160106385346 0.4005997603626452 0.06349986787749899" rpy="-9.970516759154662e-18 -5.551115123125785e-17 -1.5707963267948937" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Upper_Cables_2.stl" />
+      </geometry>
+      <material name="Upper_Cables_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="9.901182859706203e-10 0.22500000163255665 0.15030000000001603" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-drive_axle.stl" />
+      </geometry>
+      <material name="drive_axle_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="9.901182859706203e-10 0.22500000163255665 0.15030000000001603" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-drive_axle.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.04717106682205993 0.39999999983949697 0.06350000000000298" rpy="5.934114607152425e-33 -1.0539141484273112e-32 -1.5707963267948937" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_acrylic.stl" />
+      </geometry>
+      <material name="right_acrylic_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.04717106682205993 0.39999999983949697 0.06350000000000298" rpy="5.934114607152425e-33 -1.0539141484273112e-32 -1.5707963267948937" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_acrylic.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="9.901182859706203e-10 0.22500000163255665 0.15030000000001603" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-drive_spool.stl" />
+      </geometry>
+      <material name="drive_spool_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="9.901182859706203e-10 0.22500000163255665 0.15030000000001603" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-drive_spool.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.047071066821923496 0.3999999998395077 0.02690000000000299" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+      <material name="626_2RS___6mm_ID_19mm_OD_2_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.047071066821923496 0.3999999998395077 0.02690000000000299" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.04707106682192713 0.39999999983950757 0.06350000000000298" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-lower_elbow_joint.stl" />
+      </geometry>
+      <material name="lower_elbow_joint_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.03445000098994015 0.34956667764809485 0.07110000000000301" rpy="4.113100232123965e-17 1.8488927466117464e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+      <material name="Steel_V_Groove_Guide_Pulley___4x13x6mm_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.03445000098994015 0.34956667764809485 0.07110000000000301" rpy="4.113100232123965e-17 1.8488927466117464e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.047071066821924384 0.3999999998395082 0.092400000000003" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+      <material name="626_2RS___6mm_ID_19mm_OD_1_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.047071066821924384 0.3999999998395082 0.092400000000003" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-626-2RS_-_6mm_ID_19mm_OD_2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.047070973537463465 0.4005997600353962 0.06350013266695" rpy="9.970516759154708e-18 -5.5511151231257784e-17 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Upper_Cables.stl" />
+      </geometry>
+      <material name="Upper_Cables_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.047070973537463465 0.4005997600353962 0.06350013266695" rpy="9.970516759154708e-18 -5.5511151231257784e-17 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Upper_Cables.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.04707106682192713 0.39999999983950757 0.06350000000000298" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-upper_elbow_joint.stl" />
+      </geometry>
+      <material name="upper_elbow_joint_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="9.899424960324588e-10 -0.05950000016052963 0.09570000000000302" rpy="-5.9341146071502246e-33 1.0539141484273075e-32 1.5707963267948994" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-626-2RS_-_6mm_ID_19mm_OD.stl" />
+      </geometry>
+      <material name="626_2RS___6mm_ID_19mm_OD_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="9.899424960324588e-10 -0.05950000016052963 0.09570000000000302" rpy="-5.9341146071502246e-33 1.0539141484273075e-32 1.5707963267948994" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-626-2RS_-_6mm_ID_19mm_OD.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.03444999901006092 -0.04092429819376923 0.056000000000003006" rpy="4.113100232124091e-17 -4.0059342843254506e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+      <material name="Steel_V_Groove_Guide_Pulley___4x13x6mm_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.03444999901006092 -0.04092429819376923 0.056000000000003006" rpy="4.113100232124091e-17 -4.0059342843254506e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Steel_V-Groove_Guide_Pulley_-_4x13x6mm.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.04707106682192713 0.39999999983950757 0.06350000000000298" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-strut.stl" />
+      </geometry>
+      <material name="strut_color">
+        <color rgba="0.9607843160629272 0.9607843160629272 0.9647058844566345 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.04707106682192713 0.39999999983950757 0.06350000000000298" rpy="1.8260066251229396e-32 -1.0539141484273063e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-strut.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="9.899399702750777e-10 -0.05950000016050505 0.031300000000003006" rpy="5.9341146071502246e-33 -1.0539141484273075e-32 -1.5707963267948937" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-626-2RS_-_6mm_ID_19mm_OD.stl" />
+      </geometry>
+      <material name="626_2RS___6mm_ID_19mm_OD_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="9.899399702750777e-10 -0.05950000016050505 0.031300000000003006" rpy="5.9341146071502246e-33 -1.0539141484273075e-32 -1.5707963267948937" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-626-2RS_-_6mm_ID_19mm_OD.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.002700000989758887 0.22500000163262066 0.150300000000072" rpy="-3.141592653589793 -1.0539141484273099e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_l_bracket.stl" />
+      </geometry>
+      <material name="left_l_bracket_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.002700000989758887 0.22500000163262066 0.150300000000072" rpy="-3.141592653589793 -1.0539141484273099e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_l_bracket.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.0002999990100155392 0.22500000163255043 0.14930000000001703" rpy="5.934114607151272e-33 -1.0539141484273096e-32 -1.5707963267948943" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_pulley.stl" />
+      </geometry>
+      <material name="right_pulley_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0002999990100155392 0.22500000163255043 0.14930000000001703" rpy="5.934114607151272e-33 -1.0539141484273096e-32 -1.5707963267948943" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_pulley.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.002700000989758887 0.22500000163262066 0.14930000000007398" rpy="-3.141592653589793 -1.0539141484273092e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_pulley.stl" />
+      </geometry>
+      <material name="left_pulley_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.002700000989758887 0.22500000163262066 0.14930000000007398" rpy="-3.141592653589793 -1.0539141484273092e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_pulley.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.000299999010014651 0.2250000016325499 0.15030000000001603" rpy="5.934114607151272e-33 -1.0539141484273096e-32 -1.5707963267948943" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_l_bracket.stl" />
+      </geometry>
+      <material name="right_l_bracket_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.000299999010014651 0.2250000016325499 0.15030000000001603" rpy="5.934114607151272e-33 -1.0539141484273096e-32 -1.5707963267948943" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_l_bracket.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.08589720476837655 0.017897205597882975 0.141100000000072" rpy="5.9341146071512886e-33 -1.0539141484273092e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_motor_v1.stl" />
+      </geometry>
+      <material name="left_motor_v1_2_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.08589720476837655 0.017897205597882975 0.141100000000072" rpy="5.9341146071512886e-33 -1.0539141484273092e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_motor_v1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-9.999901001498529e-05 0.22500000163255107 0.15030000000001603" rpy="5.934114607152447e-33 -1.0539141484273094e-32 -1.570796326794895" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_spacer.stl" />
+      </geometry>
+      <material name="right_spacer_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.0025000009897580347 0.22500000163262143 0.150300000000072" rpy="-3.141592653589793 1.9428902930940306e-16 -1.5707963267948937" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_spacer.stl" />
+      </geometry>
+      <material name="left_spacer_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.08829720674812186 0.017897205597814384 0.141100000000016" rpy="5.934114607151272e-33 -1.0539141484273096e-32 -1.5707963267948943" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_motor_v1.stl" />
+      </geometry>
+      <material name="left_motor_v1_1_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.08829720674812186 0.017897205597814384 0.141100000000016" rpy="5.934114607151272e-33 -1.0539141484273096e-32 -1.5707963267948943" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_motor_v1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.0027000009897594004 0.22500000163262152 0.150100000000072" rpy="-3.141592653589793 -1.0539141484273092e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_mounting.stl" />
+      </geometry>
+      <material name="left_mounting_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0027000009897594004 0.22500000163262152 0.150100000000072" rpy="-3.141592653589793 -1.0539141484273092e-32 -1.5707963267948963" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_mounting.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.0002999990100155392 0.22500000163255043 0.150100000000016" rpy="5.934114607151272e-33 -1.0539141484273096e-32 -1.5707963267948943" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_mounting.stl" />
+      </geometry>
+      <material name="right_mounting_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0002999990100155392 0.22500000163255043 0.150100000000016" rpy="5.934114607151272e-33 -1.0539141484273096e-32 -1.5707963267948943" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_mounting.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="lower_arm">
+    <!-- body root was lower_arm__1_; 14 CAD parts merged -->
+    <inertial>
+      <origin xyz="0.035987309334457054 0.1800479256538639 0.004867140687601603" rpy="0 0 0" />
+      <mass value="0.575" />
+      <inertia ixx="0.0030795976636518014" ixy="-0.00011187967878829359" ixz="-3.6157913380220795e-06" iyy="0.00031118168314654937" iyz="-1.5014728860843639e-05" izz="0.003181627223465087" />
+    </inertial>
+    <visual>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_lower.stl" />
+      </geometry>
+      <material name="left_lower_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_lower.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-lower_strut.stl" />
+      </geometry>
+      <material name="lower_strut_color">
+        <color rgba="0.9607843160629272 0.9607843160629272 0.9647058844566345 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-lower_strut.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-lower_elbow.stl" />
+      </geometry>
+      <material name="lower_elbow_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_upper.stl" />
+      </geometry>
+      <material name="left_upper_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-left_upper.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-end_effector.stl" />
+      </geometry>
+      <material name="end_effector_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_upper.stl" />
+      </geometry>
+      <material name="right_upper_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_upper.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-elbow_axis.stl" />
+      </geometry>
+      <material name="elbow_axis_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-elbow_axis.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-upper_elbow.stl" />
+      </geometry>
+      <material name="upper_elbow_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_lower.stl" />
+      </geometry>
+      <material name="right_lower_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.2932603910371654e-06 6.44520814603311e-06 0.005000000000002985" rpy="2.7343300292016156e-32 1.5780234337043613e-32 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-right_lower.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="1.2932603911108842e-06 6.445208145994252e-06 0.005000000000002974" rpy="4.661240957245123e-32 -1.5780234337043517e-32 1.5707963267934162" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-MHP_Arm_00_Elbow_Roller_v1.stl" />
+      </geometry>
+      <material name="MHP_Arm_00_Elbow_Roller_v1_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.17499870494885789 -0.047064622595292344 0.09180000000001495" rpy="1.3338464162436244e-16 8.628166150854817e-32 3.141592653540697" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-exosleeve_elbow_spool_v2.stl" />
+      </geometry>
+      <material name="exosleeve_elbow_spool_v2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.037102936036120825 0.35128240034726876 0.005" rpy="-4.939146733495688e-48 -2.414726177023801e-48 1.5707326542803126" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-wrist_stator_housing.stl" />
+      </geometry>
+      <material name="wrist_stator_housing_color">
+        <color rgba="0.12156862765550613 0.43529412150382996 0.9215686321258545 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="cup_gantry">
+    <!-- body root was DIP_BRK02_Gantry_1__1_; 83 CAD parts merged -->
+    <inertial>
+      <origin xyz="-0.07358028195849452 -0.00623387787195735 0.0008775009335616877" rpy="0 0 0" />
+      <mass value="0.42" />
+      <inertia ixx="0.0008809690500351115" ixy="-0.00017671495219997503" ixz="-2.0047820690022613e-05" iyy="0.0026711224346113644" iyz="4.756020574592673e-06" izz="0.0026761401361090464" />
+    </inertial>
+    <visual>
+      <origin xyz="0.01619986633546734 -0.019849998003660496 -0.031109929055682203" rpy="-1.5707963267948952 1.2015462409753486e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Washer_ISO_7089_-_5_Steel_100_HV_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Washer_ISO_7089___5_Steel_100_HV_Plain_1__Body1_4_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01619986633546734 -0.019849998003660496 -0.031109929055682203" rpy="-1.5707963267948952 1.2015462409753486e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Washer_ISO_7089_-_5_Steel_100_HV_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948957 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-6mm_Spacer_1__Body1.stl" />
+      </geometry>
+      <material name="6mm_Spacer_1__Body1_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948957 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-6mm_Spacer_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948957 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-6mm_Spacer_1__Body2.stl" />
+      </geometry>
+      <material name="6mm_Spacer_1__Body2_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948957 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-6mm_Spacer_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.01619986633546714 -0.019849998003734548 0.029530070944322702" rpy="-1.5707963267948952 1.2015462409753486e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Washer_ISO_7089_-_5_Steel_100_HV_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Washer_ISO_7089___5_Steel_100_HV_Plain_1__Body1_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01619986633546714 -0.019849998003734548 0.029530070944322702" rpy="-1.5707963267948952 1.2015462409753486e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Washer_ISO_7089_-_5_Steel_100_HV_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00319986633546724 -0.019949998003743086 0.03763007094432369" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body2_8_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.00319986633546724 -0.019949998003743086 0.03763007094432369" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00319986633546724 -0.019949998003743086 0.03763007094432369" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body3_8_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.00319986633546724 -0.019949998003743086 0.03763007094432369" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.00319986633546724 -0.019949998003743086 0.03763007094432369" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body1_8_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.00319986633546724 -0.019949998003743086 0.03763007094432369" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.01619986633546934 0.01985000199626763 0.030320070944370104" rpy="-1.5707963267948957 1.2015462409753486e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Washer_ISO_7089_-_5_Steel_100_HV_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Washer_ISO_7089___5_Steel_100_HV_Plain_1__Body1_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01619986633546934 0.01985000199626763 0.030320070944370104" rpy="-1.5707963267948957 1.2015462409753486e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Washer_ISO_7089_-_5_Steel_100_HV_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.002000133664532888 -0.019949998003669256 -0.02300992905568043" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body1_7_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.002000133664532888 -0.019949998003669256 -0.02300992905568043" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.002000133664532888 -0.019949998003669256 -0.02300992905568043" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body2_7_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.002000133664532888 -0.019949998003669256 -0.02300992905568043" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.002000133664532888 -0.019949998003669256 -0.02300992905568043" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body3_7_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.002000133664532888 -0.019949998003669256 -0.02300992905568043" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.003199866335468836 0.019750001996256872 0.038420070944370534" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body1_6_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.003199866335468836 0.019750001996256872 0.038420070944370534" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.003199866335468836 0.019750001996256872 0.038420070944370534" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body2_6_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.003199866335468836 0.019750001996256872 0.038420070944370534" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.003199866335468836 0.019750001996256872 0.038420070944370534" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body3_6_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.003199866335468836 0.019750001996256872 0.038420070944370534" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.01109986633546934 0.01985000199626763 0.030320070944369323" rpy="-1.5707963267960985 -6.12323400174918e-17 3.1415926535897434" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-V-Slot_Wheel_1__Body1.stl" />
+      </geometry>
+      <material name="V_Slot_Wheel_1__Body1_4_color">
+        <color rgba="0.15294118225574493 0.15294118225574493 0.15294118225574493 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01109986633546934 0.01985000199626763 0.030320070944369323" rpy="-1.5707963267960985 -6.12323400174918e-17 3.1415926535897434" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-V-Slot_Wheel_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.003199866335467136 -0.019949998003670255 -0.023009929055680133" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body2_5_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.003199866335467136 -0.019949998003670255 -0.023009929055680133" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.003199866335467136 -0.019949998003670255 -0.023009929055680133" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body1_5_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.003199866335467136 -0.019949998003670255 -0.023009929055680133" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.003199866335467136 -0.019949998003670255 -0.023009929055680133" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body3_5_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.003199866335467136 -0.019949998003670255 -0.023009929055680133" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.0031998663354692314 0.019750001996330813 -0.0222199290556314" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body1_4_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0031998663354692314 0.019750001996330813 -0.0222199290556314" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.0031998663354692314 0.019750001996330813 -0.0222199290556314" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body2_4_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0031998663354692314 0.019750001996330813 -0.0222199290556314" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.0031998663354692314 0.019750001996330813 -0.0222199290556314" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body3_4_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0031998663354692314 0.019750001996330813 -0.0222199290556314" rpy="-1.570796326796099 -6.123234001883878e-17 3.141592653589742" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.002000133664530765 0.019750001996331812 -0.022219929055631207" rpy="-1.570796326796099 -6.1232340017771e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body3_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.002000133664530765 0.019750001996331812 -0.022219929055631207" rpy="-1.570796326796099 -6.1232340017771e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.002000133664530765 0.019750001996331812 -0.022219929055631207" rpy="-1.570796326796099 -6.1232340017771e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body1_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.002000133664530765 0.019750001996331812 -0.022219929055631207" rpy="-1.570796326796099 -6.1232340017771e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.002000133664530765 0.019750001996331812 -0.022219929055631207" rpy="-1.570796326796099 -6.1232340017771e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body2_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.002000133664530765 0.019750001996331812 -0.022219929055631207" rpy="-1.570796326796099 -6.1232340017771e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.0020001336645327494 -0.019949998003743086 0.03763007094432347" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body2_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0020001336645327494 -0.019949998003743086 0.03763007094432347" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.0020001336645327494 -0.019949998003743086 0.03763007094432347" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body3_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0020001336645327494 -0.019949998003743086 0.03763007094432347" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.0020001336645327494 -0.019949998003743086 0.03763007094432347" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body1_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0020001336645327494 -0.019949998003743086 0.03763007094432347" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.003000133664531182 0.01985000199626763 0.030320070944370326" rpy="-1.570796326794898 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Nut_DIN_985_-_M5_Steel_6_Plain_1__Body6.stl" />
+      </geometry>
+      <material name="Hexagon_Nut_DIN_985___M5_Steel_6_Plain_1__Body6_4_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.003000133664531182 0.01985000199626763 0.030320070944370326" rpy="-1.570796326794898 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Nut_DIN_985_-_M5_Steel_6_Plain_1__Body6.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.003000133664531182 0.01985000199626763 0.030320070944370326" rpy="-1.570796326794898 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Nut_DIN_985_-_M5_Steel_6_Plain_1__Body5.stl" />
+      </geometry>
+      <material name="Hexagon_Nut_DIN_985___M5_Steel_6_Plain_1__Body5_4_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0030001336645329724 -0.019849998003659497 -0.031109929055682203" rpy="1.5707963267948977 1.2015462409753486e-12 -1.5707963267949447" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Nut_DIN_985_-_M5_Steel_6_Plain_1__Body6.stl" />
+      </geometry>
+      <material name="Hexagon_Nut_DIN_985___M5_Steel_6_Plain_1__Body6_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0030001336645329724 -0.019849998003659497 -0.031109929055682203" rpy="1.5707963267948977 1.2015462409753486e-12 -1.5707963267949447" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Nut_DIN_985_-_M5_Steel_6_Plain_1__Body6.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.0030001336645329724 -0.019849998003659497 -0.031109929055682203" rpy="1.5707963267948977 1.2015462409753486e-12 -1.5707963267949447" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Nut_DIN_985_-_M5_Steel_6_Plain_1__Body5.stl" />
+      </geometry>
+      <material name="Hexagon_Nut_DIN_985___M5_Steel_6_Plain_1__Body5_3_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0015001336645319718 1.9963058983663018e-09 -0.0014999290556556438" rpy="1.5707963267948957 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-V-Slot_Gantry_Plate_-_Large_-_127x88mm_1__Body1.stl" />
+      </geometry>
+      <material name="V_Slot_Gantry_Plate___Large___127x88mm_1__Body1_color">
+        <color rgba="0.09803921729326248 0.09803921729326248 0.09803921729326248 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0015001336645319718 1.9963058983663018e-09 -0.0014999290556556438" rpy="1.5707963267948957 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-V-Slot_Gantry_Plate_-_Large_-_127x88mm_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.0020001336645311674 0.01975000199625787 0.038420070944371096" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body1_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0020001336645311674 0.01975000199625787 0.038420070944371096" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.0020001336645311674 0.01975000199625787 0.038420070944371096" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body2_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0020001336645311674 0.01975000199625787 0.038420070944371096" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.0020001336645311674 0.01975000199625787 0.038420070944371096" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+      <material name="WB_V_Slot_MotionRail_Wheel_Bearing_625_2RS_1__Body3_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0020001336645311674 0.01975000199625787 0.038420070944371096" rpy="-1.5707963267960985 -6.12323400177587e-17 3.141592653589743" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-WB_V-Slot_MotionRail_Wheel_Bearing_625-2RS_1__Body3.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.01719986633546714 -0.019849998003734548 0.02953007094432159" rpy="-1.5707963267948952 1.2015462409753486e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Button_Head_Screw_ISO_7380-1_-_M5_x_25_Steel_4_6_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Button_Head_Screw_ISO_7380_1___M5_x_25_Steel_4_6_Plain_1__Body1_4_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01719986633546714 -0.019849998003734548 0.02953007094432159" rpy="-1.5707963267948952 1.2015462409753486e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Button_Head_Screw_ISO_7380-1_-_M5_x_25_Steel_4_6_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.011099866335469333 0.01985000199634146 -0.030319929055633188" rpy="-1.570796326796099 -6.123234001750406e-17 3.1415926535897434" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-V-Slot_Wheel_1__Body1.stl" />
+      </geometry>
+      <material name="V_Slot_Wheel_1__Body1_3_color">
+        <color rgba="0.15294118225574493 0.15294118225574493 0.15294118225574493 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.011099866335469333 0.01985000199634146 -0.030319929055633188" rpy="-1.570796326796099 -6.123234001750406e-17 3.1415926535897434" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-V-Slot_Wheel_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.011099866335467341 -0.019849998003660496 -0.031109929055682703" rpy="-1.5707963267960985 -6.12323400174918e-17 3.1415926535897434" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-V-Slot_Wheel_1__Body1.stl" />
+      </geometry>
+      <material name="V_Slot_Wheel_1__Body1_2_color">
+        <color rgba="0.15294118225574493 0.15294118225574493 0.15294118225574493 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.011099866335467341 -0.019849998003660496 -0.031109929055682703" rpy="-1.5707963267960985 -6.12323400174918e-17 3.1415926535897434" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-V-Slot_Wheel_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.017199866335467336 -0.019849998003660496 -0.031109929055682925" rpy="-1.5707963267948952 1.2015462409753486e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Button_Head_Screw_ISO_7380-1_-_M5_x_25_Steel_4_6_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Button_Head_Screw_ISO_7380_1___M5_x_25_Steel_4_6_Plain_1__Body1_3_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.017199866335467336 -0.019849998003660496 -0.031109929055682925" rpy="-1.5707963267948952 1.2015462409753486e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Button_Head_Screw_ISO_7380-1_-_M5_x_25_Steel_4_6_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.0030001336645330556 -0.019849998003734548 0.029530070944322983" rpy="1.5707963267948977 1.2015462409753486e-12 -1.5707963267949447" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Nut_DIN_985_-_M5_Steel_6_Plain_1__Body5.stl" />
+      </geometry>
+      <material name="Hexagon_Nut_DIN_985___M5_Steel_6_Plain_1__Body5_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0030001336645330556 -0.019849998003734548 0.029530070944322983" rpy="1.5707963267948977 1.2015462409753486e-12 -1.5707963267949447" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Nut_DIN_985_-_M5_Steel_6_Plain_1__Body6.stl" />
+      </geometry>
+      <material name="Hexagon_Nut_DIN_985___M5_Steel_6_Plain_1__Body6_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0030001336645330556 -0.019849998003734548 0.029530070944322983" rpy="1.5707963267948977 1.2015462409753486e-12 -1.5707963267949447" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Nut_DIN_985_-_M5_Steel_6_Plain_1__Body6.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.0009998663354671422 -0.019849998003733327 0.030320070944322323" rpy="3.1415926535897922 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Eccentric-Spacer-6mm_1__Body1.stl" />
+      </geometry>
+      <material name="Eccentric_Spacer_6mm_1__Body1_2_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009998663354671422 -0.019849998003733327 0.030320070944322323" rpy="3.1415926535897922 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Eccentric-Spacer-6mm_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.0009998663354671283 -0.019849998003662606 -0.030319929055681705" rpy="3.1415926535897922 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Eccentric-Spacer-6mm_1__Body1.stl" />
+      </geometry>
+      <material name="Eccentric_Spacer_6mm_1__Body1_1_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009998663354671283 -0.019849998003662606 -0.030319929055681705" rpy="3.1415926535897922 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Eccentric-Spacer-6mm_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.017199866335469334 0.01985000199634146 -0.030319929055632786" rpy="-1.5707963267948957 1.2023229634117172e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Button_Head_Screw_ISO_7380-1_-_M5_x_25_Steel_4_6_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Button_Head_Screw_ISO_7380_1___M5_x_25_Steel_4_6_Plain_1__Body1_2_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.017199866335469334 0.01985000199634146 -0.030319929055632786" rpy="-1.5707963267948957 1.2023229634117172e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Button_Head_Screw_ISO_7380-1_-_M5_x_25_Steel_4_6_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.01719986633546934 0.01985000199626763 0.030320070944369545" rpy="-1.5707963267948957 1.2015462409753486e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Button_Head_Screw_ISO_7380-1_-_M5_x_25_Steel_4_6_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Hexagon_Socket_Button_Head_Screw_ISO_7380_1___M5_x_25_Steel_4_6_Plain_1__Body1_1_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01719986633546934 0.01985000199626763 0.030320070944369545" rpy="-1.5707963267948957 1.2015462409753486e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Socket_Button_Head_Screw_ISO_7380-1_-_M5_x_25_Steel_4_6_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.003000133664530974 0.01985000199634246 -0.030319929055633188" rpy="-1.570796326794898 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Nut_DIN_985_-_M5_Steel_6_Plain_1__Body5.stl" />
+      </geometry>
+      <material name="Hexagon_Nut_DIN_985___M5_Steel_6_Plain_1__Body5_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.003000133664530974 0.01985000199634246 -0.030319929055633188" rpy="-1.570796326794898 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Nut_DIN_985_-_M5_Steel_6_Plain_1__Body6.stl" />
+      </geometry>
+      <material name="Hexagon_Nut_DIN_985___M5_Steel_6_Plain_1__Body6_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.003000133664530974 0.01985000199634246 -0.030319929055633188" rpy="-1.570796326794898 -1.2015274260231234e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Nut_DIN_985_-_M5_Steel_6_Plain_1__Body6.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.01109986633546714 -0.019849998003734548 0.029530070944321814" rpy="-1.5707963267960985 -6.12323400174918e-17 3.1415926535897434" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-V-Slot_Wheel_1__Body1.stl" />
+      </geometry>
+      <material name="V_Slot_Wheel_1__Body1_1_color">
+        <color rgba="0.15294118225574493 0.15294118225574493 0.15294118225574493 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01109986633546714 -0.019849998003734548 0.029530070944321814" rpy="-1.5707963267960985 -6.12323400174918e-17 3.1415926535897434" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-V-Slot_Wheel_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.016199866335469333 0.01985000199634146 -0.030319929055632494" rpy="-1.5707963267948957 1.2023229634117172e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Washer_ISO_7089_-_5_Steel_100_HV_Plain_1__Body1.stl" />
+      </geometry>
+      <material name="Washer_ISO_7089___5_Steel_100_HV_Plain_1__Body1_1_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.016199866335469333 0.01985000199634146 -0.030319929055632494" rpy="-1.5707963267948957 1.2023229634117172e-12 -1.5707963267949456" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Washer_ISO_7089_-_5_Steel_100_HV_Plain_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Belt_Clamp_1__Body5.stl" />
+      </geometry>
+      <material name="Belt_Clamp_1__Body5_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Belt_Clamp_1__Body5.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Belt_Clamp_1__Body4.stl" />
+      </geometry>
+      <material name="Belt_Clamp_1__Body4_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Belt_Clamp_1__Body4.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Belt_Clamp_1__Body2.stl" />
+      </geometry>
+      <material name="Belt_Clamp_1__Body2_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Belt_Clamp_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Belt_Clamp_1__Body1.stl" />
+      </geometry>
+      <material name="Belt_Clamp_1__Body1_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Belt_Clamp_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Prints_1__Body1.stl" />
+      </geometry>
+      <material name="Prints_1__Body1_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.002711345641581289 1.9962002397733157e-09 0.08469496458969164" rpy="-1.570796326794898 -1.201731856387278e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-3GT-6mm_90_deg_Mirror__1__Body1.stl" />
+      </geometry>
+      <material name="3GT_6mm_90_deg_Mirror__1__Body1_color">
+        <color rgba="0.7843137383460999 0.5568627715110779 0.027450980618596077 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.002711345641581289 1.9962002397733157e-09 0.08469496458969164" rpy="-1.570796326794898 -1.201731856387278e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-3GT-6mm_90_deg_Mirror__1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Cup___Ball_1__Body1.stl" />
+      </geometry>
+      <material name="Cup___Ball_1__Body1_color">
+        <color rgba="0.9647058844566345 0.9647058844566345 0.9529411792755127 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Limit_Pusher_1__Body2.stl" />
+      </geometry>
+      <material name="Limit_Pusher_1__Body2_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Limit_Pusher_1__Body2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Limit_Pusher_1__Body1.stl" />
+      </geometry>
+      <material name="Limit_Pusher_1__Body1_color">
+        <color rgba="0.6274510025978088 0.6274510025978088 0.6274510025978088 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-1.3366453187335647e-07 1.9963051212101846e-09 7.094434475302114e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Limit_Pusher_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.018000133664533294 -0.02124999800374894 0.04400007106353147" rpy="9.508025550786931e-16 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Thin_Nut_ISO_4035_-_M5_Steel_6_Plain_1__Body1_2.stl" />
+      </geometry>
+      <material name="Hexagon_Thin_Nut_ISO_4035___M5_Steel_6_Plain_1__Body1_2_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.00020013366614149674 2.161707016057335e-09 7.094434394616655e-08" rpy="1.5707963267948977 1.2014690457966607e-12 -1.5707963416960191" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Shield_1__Body1.stl" />
+      </geometry>
+      <material name="Shield_1__Body1_color">
+        <color rgba="0.24705882370471954 0.24705882370471954 0.24705882370471954 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.00020013366614149674 2.161707016057335e-09 7.094434394616655e-08" rpy="1.5707963267948977 1.2014690457966607e-12 -1.5707963416960191" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Shield_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.533000133664534 -0.00999999800367084 7.094433132692757e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-2020_T-V-Slot_1__Body1_2.stl" />
+      </geometry>
+      <material name="2020_T_V_Slot_1__Body1_2_color">
+        <color rgba="0.9607843160629272 0.9607843160629272 0.9647058844566345 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.533000133664534 -0.00999999800367084 7.094433132692757e-08" rpy="1.5707963267948977 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-2020_T-V-Slot_1__Body1_2.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.018000133664533097 -0.02124999800369483 -0.000999928936471001" rpy="-3.1415926535897922 1.201731856387278e-12 -1.5707963267949467" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-Hexagon_Thin_Nut_ISO_4035_-_M5_Steel_6_Plain_1__Body1_2.stl" />
+      </geometry>
+      <material name="Hexagon_Thin_Nut_ISO_4035___M5_Steel_6_Plain_1__Body1_1_2_color">
+        <color rgba="0.7960784435272217 0.7960784435272217 0.7960784435272217 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="-0.002711345641581204 1.996404876081215e-09 -0.08469482270100095" rpy="1.5707963267948957 -1.201731856387278e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-3GT-6mm_90_deg_1__Body1.stl" />
+      </geometry>
+      <material name="3GT_6mm_90_deg_1__Body1_color">
+        <color rgba="0.7843137383460999 0.5568627715110779 0.027450980618596077 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.002711345641581204 1.996404876081215e-09 -0.08469482270100095" rpy="1.5707963267948957 -1.201731856387278e-12 1.5707963267948466" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-3GT-6mm_90_deg_1__Body1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.100745 0.05735000000104805 -1.70103930940968e-14" rpy="1.5707963267948966 -1.022595006086848 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-wrist_post_rotor.stl" />
+      </geometry>
+      <material name="wrist_post_rotor_color">
+        <color rgba="0.8313725590705872 0.6274510025978088 0.09019608050584793 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.100745 0.05735000000104805 -1.70103930940968e-14" rpy="1.5707963267948966 -1.022595006086848 -1.5707963267948966" />
+      <geometry>
+        <mesh filename="package://assets/mhp_ball_cup_flat-wrist_post_rotor.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="slider_jt" type="prismatic">
+    <origin xyz="0.56474 -0.037126 0.064155" rpy="0.0 1.5707963267948966 1.5707963267948966" />
+    <parent link="base_link_aka_shoulder_transmission" />
+    <child link="cup_gantry" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.35000000000000003" upper="0.42" effort="1000" velocity="10" />
+  </joint>
+  <joint name="jt_upper_base" type="revolute">
+    <origin xyz="0.045 0.0 0.1014" rpy="-4.821066699289198e-49 3.493318762432253e-48 -2.596418007060464" />
+    <parent link="base_link_aka_shoulder_transmission" />
+    <child link="upper_arm" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1000" velocity="10" />
+  </joint>
+  <joint name="jt_lower_upper" type="revolute">
+    <origin xyz="-0.04706474817221761 0.400001813095248 0.0585" rpy="-5.738566715345444e-48 6.116456431854943e-48 2.0482803588688756" />
+    <parent link="upper_arm" />
+    <child link="lower_arm" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1000" velocity="10" />
+  </joint>
+</robot>

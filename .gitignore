@@ -17,3 +17,6 @@ __pycache__/
 *.synctex.gz
 *.toc
 *.listing
+
+# Large generated static Meshcat HTML recordings (>100 MB GitHub limit; regenerate via run_demo_sim.py)
+mhp_ball_cup_ghost_circuit_pydrake/outputs/*_3d.html

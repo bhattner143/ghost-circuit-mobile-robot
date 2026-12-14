@@ -1,0 +1,112 @@
+{
+  "cable_audit": {
+    "max_cable_alignment_err_mm": 0.006570513340934422,
+    "max_wrist_closure_err_mm": 8.384831439439433e-09,
+    "poses": [
+      {
+        "y_slider_m": 0.02,
+        "drive_spool_err_mm": 4.088117589685021e-07,
+        "right_pulley_err_mm": 6.190307338305565e-07,
+        "left_pulley_err_mm": 6.028784813133416e-07,
+        "exo_spool_err_mm": 0.0065705133408993,
+        "elbow_roller_err_mm": 0.0065705133408993,
+        "wrist_closure_err_mm": 1.7659662152511331e-09,
+        "ak60_lower_len_mm": 1004.1435990275318,
+        "ak60_upper_len_mm": 994.9669554207676,
+        "dm03_yellow_len_mm": 502.6128534286395,
+        "dm04_blue_len_mm": 438.5284280752382
+      },
+      {
+        "y_slider_m": 0.18,
+        "drive_spool_err_mm": 4.0881175955365027e-07,
+        "right_pulley_err_mm": 6.190307341479858e-07,
+        "left_pulley_err_mm": 6.028784801371298e-07,
+        "exo_spool_err_mm": 0.0065705133408319495,
+        "elbow_roller_err_mm": 0.0065705133408319495,
+        "wrist_closure_err_mm": 1.3877787807814457e-13,
+        "ak60_lower_len_mm": 1001.2869562658517,
+        "ak60_upper_len_mm": 997.8239647650382,
+        "dm03_yellow_len_mm": 501.34398769674993,
+        "dm04_blue_len_mm": 439.79749375996727
+      },
+      {
+        "y_slider_m": 0.36,
+        "drive_spool_err_mm": 4.088117484689993e-07,
+        "right_pulley_err_mm": 6.190307215585348e-07,
+        "left_pulley_err_mm": 6.028784520216393e-07,
+        "exo_spool_err_mm": 0.006570513340934422,
+        "elbow_roller_err_mm": 0.006570513340934422,
+        "wrist_closure_err_mm": 8.384831439439433e-09,
+        "ak60_lower_len_mm": 989.6291916480974,
+        "ak60_upper_len_mm": 1009.4826065315319,
+        "dm03_yellow_len_mm": 496.16590558865335,
+        "dm04_blue_len_mm": 444.9762640403301
+      }
+    ]
+  },
+  "wrist_yaw_sweep_deg": 24.997800053003886,
+  "untuned": {
+    "dtheta_deg": 0.55,
+    "kd_esc": 0.08,
+    "dm_kd": 0.2,
+    "max_wrist_err_mm": 0.004038234577141564,
+    "passes": [
+      {
+        "pass": 1,
+        "peak_ball_deg": 42.482565055887896,
+        "zone_slack_frac": 1.0,
+        "zone_track_rmse_mm": 45.01373379149058,
+        "max_dm_tau_nm": 1.7115428120511091,
+        "max_ak_tau_nm": 0.7127790564547373
+      },
+      {
+        "pass": 2,
+        "peak_ball_deg": 40.272164229537765,
+        "zone_slack_frac": 1.0,
+        "zone_track_rmse_mm": 44.186724883934104,
+        "max_dm_tau_nm": 1.674106883076174,
+        "max_ak_tau_nm": 0.6768695191612305
+      },
+      {
+        "pass": 3,
+        "peak_ball_deg": 42.04903308191523,
+        "zone_slack_frac": 1.0,
+        "zone_track_rmse_mm": 44.746936740921626,
+        "max_dm_tau_nm": 1.694477234381744,
+        "max_ak_tau_nm": 0.6900771875637001
+      }
+    ]
+  },
+  "tuned": {
+    "dtheta_deg": 4.5,
+    "kd_esc": 0.8,
+    "dm_kd": 1.5,
+    "max_wrist_err_mm": 0.0037615093038752493,
+    "passes": [
+      {
+        "pass": 1,
+        "peak_ball_deg": 30.476564704771295,
+        "zone_slack_frac": 0.5495867768595041,
+        "zone_track_rmse_mm": 39.430422021487,
+        "max_dm_tau_nm": 2.4191063815854204,
+        "max_ak_tau_nm": 0.9303586888699831
+      },
+      {
+        "pass": 2,
+        "peak_ball_deg": 40.242025509170944,
+        "zone_slack_frac": 0.4318181818181818,
+        "zone_track_rmse_mm": 31.937063605003534,
+        "max_dm_tau_nm": 2.1820773861611844,
+        "max_ak_tau_nm": 1.045131235176233
+      },
+      {
+        "pass": 3,
+        "peak_ball_deg": 36.09881417633093,
+        "zone_slack_frac": 0.4318181818181818,
+        "zone_track_rmse_mm": 32.063784522080596,
+        "max_dm_tau_nm": 2.1812519656842126,
+        "max_ak_tau_nm": 1.03561289638793
+      }
+    ]
+  }
+}

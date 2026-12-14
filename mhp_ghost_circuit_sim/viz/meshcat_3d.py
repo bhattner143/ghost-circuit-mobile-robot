@@ -63,14 +63,27 @@ from mhp_cable.exo_damiao_cables import DAMIAO_PULLEY_R, compute_both_exo_cables
 
 SPRING_L0_EXO_M = 0.04751
 SPRING_N_COILS_EXO = 12
-SPRING_N_HALVES = 2 * SPRING_N_COILS_EXO  # 24 half-wave zigzag wire segments
-SPRING_AMPLITUDE_M = 0.0042
-SPRING_TUBE_RADIUS_M = 0.00065
-SPRING_FRACTION_CAP = 0.42
-# Constant physical wire length per zigzag half-coil segment: sqrt((L0/24)^2 + (2*A0)^2)
-SPRING_WIRE_SEG_M = float(
-    np.hypot(SPRING_L0_EXO_M / SPRING_N_HALVES, 2.0 * SPRING_AMPLITUDE_M)
+SPRING_PTS_PER_COIL = 12
+SPRING_N_HELIX_SEGS = SPRING_N_COILS_EXO * SPRING_PTS_PER_COIL
+SPRING_LEAD_LEN0_M = 0.0022
+SPRING_COIL_L0_M = SPRING_L0_EXO_M - 2.0 * SPRING_LEAD_LEN0_M
+SPRING_AMPLITUDE_M = 0.0044
+SPRING_TUBE_RADIUS_M = 0.00062
+SPRING_FRACTION_CAP = 0.35
+EXO_STRETCH_VIZ_GAIN = 9.0
+
+_DTHETA = 2.0 * float(np.pi) / SPRING_PTS_PER_COIL
+_TWO_SIN_HALF = 2.0 * float(np.sin(0.5 * _DTHETA))
+SPRING_HELIX_CHORD_M = float(
+    np.hypot(SPRING_COIL_L0_M / SPRING_N_HELIX_SEGS, SPRING_AMPLITUDE_M * _TWO_SIN_HALF)
 )
+SPRING_HELIX_CYL_LEN_M = float(
+    SPRING_HELIX_CHORD_M + 2.0 * SPRING_TUBE_RADIUS_M * np.tan(0.5 * _DTHETA)
+)
+SPRING_HOOK_CHORD_M = float(np.hypot(SPRING_LEAD_LEN0_M, SPRING_AMPLITUDE_M))
+SPRING_HOOK_CYL_LEN_M = float(SPRING_HOOK_CHORD_M + SPRING_TUBE_RADIUS_M)
+_COLLAR_RADIUS_M, _COLLAR_LEN_M = 0.0019, 0.0026
+_COLLAR_RGBA = DrakeRgba(0.20, 0.23, 0.28, 1.0)
 
 # Pre-allocated fixed cylinder pool sizes & lengths [m]
 # Every MHP piece except piece 8 (elbow wrap) has fixed arc length across all poses;
@@ -132,6 +145,31 @@ def _sample_polyline(pts: np.ndarray, s_vals: np.ndarray) -> tuple[np.ndarray, n
     return pos_out, tan_out
 
 
+def _set_prop(
+    meshcat: Meshcat,
+    path: str,
+    prop: str,
+    value: object,
+    t_rec: float,
+    apply_base: bool,
+) -> None:
+    if apply_base:
+        meshcat.SetProperty(path, prop, value)
+    meshcat.SetProperty(path, prop, value, time_in_recording=t_rec)
+
+
+def _set_xform(
+    meshcat: Meshcat,
+    path: str,
+    X: RigidTransform,
+    t_rec: float,
+    apply_base: bool,
+) -> None:
+    if apply_base:
+        meshcat.SetTransform(path, X)
+    meshcat.SetTransform(path, X, time_in_recording=t_rec)
+
+
 def _place_flush_cylinders_on_polyline(
     meshcat: Meshcat,
     prefix: str,
@@ -139,47 +177,39 @@ def _place_flush_cylinders_on_polyline(
     n_segs: int,
     cyl_len: float,
     t_rec: float,
+    apply_base: bool = False,
 ) -> None:
     """Place `n_segs` fixed-length cylinders along polyline without protruding past ends."""
     arr = np.asarray(pts, dtype=float)
     if len(arr) < 2:
         for j in range(n_segs):
-            meshcat.SetProperty(f"{prefix}/seg_{j}", "visible", False, time_in_recording=t_rec)
+            _set_prop(meshcat, f"{prefix}/seg_{j}", "visible", False, t_rec, apply_base)
         return
     diffs = np.diff(arr, axis=0)
     total = float(np.sum(np.linalg.norm(diffs, axis=1)))
     if total < 1e-4:
         for j in range(n_segs):
-            meshcat.SetProperty(f"{prefix}/seg_{j}", "visible", False, time_in_recording=t_rec)
+            _set_prop(meshcat, f"{prefix}/seg_{j}", "visible", False, t_rec, apply_base)
         return
 
     half_l = 0.5 * float(cyl_len)
     if total <= cyl_len + 1e-6:
-        # Arc shorter than one cylinder: place first cyl slightly inset at mid-tangent, hide rest
         mid_pt, mid_tan = _sample_polyline(arr, np.array([0.5 * total]))
         p1 = mid_pt[0] - half_l * mid_tan[0]
         p2 = mid_pt[0] + half_l * mid_tan[0]
-        meshcat.SetProperty(f"{prefix}/seg_0", "visible", True, time_in_recording=t_rec)
-        meshcat.SetTransform(
-            f"{prefix}/seg_0", _xform_from_endpoints(p1, p2), time_in_recording=t_rec
-        )
+        _set_prop(meshcat, f"{prefix}/seg_0", "visible", True, t_rec, apply_base)
+        _set_xform(meshcat, f"{prefix}/seg_0", _xform_from_endpoints(p1, p2), t_rec, apply_base)
         for j in range(1, n_segs):
-            meshcat.SetProperty(f"{prefix}/seg_{j}", "visible", False, time_in_recording=t_rec)
+            _set_prop(meshcat, f"{prefix}/seg_{j}", "visible", False, t_rec, apply_base)
         return
 
-    # Distribute centers from half_l to (total - half_l) so both ends stay flush!
     centers_s = np.linspace(half_l, total - half_l, n_segs)
-    span_needed = centers_s[1] - centers_s[0] if n_segs > 1 else total
     c_pts, c_tans = _sample_polyline(arr, centers_s)
-    # Hide unused extra segments only if dense; otherwise keep all n_segs visible along the curve
-    _ = span_needed
     for j in range(n_segs):
         p1 = c_pts[j] - half_l * c_tans[j]
         p2 = c_pts[j] + half_l * c_tans[j]
-        meshcat.SetProperty(f"{prefix}/seg_{j}", "visible", True, time_in_recording=t_rec)
-        meshcat.SetTransform(
-            f"{prefix}/seg_{j}", _xform_from_endpoints(p1, p2), time_in_recording=t_rec
-        )
+        _set_prop(meshcat, f"{prefix}/seg_{j}", "visible", True, t_rec, apply_base)
+        _set_xform(meshcat, f"{prefix}/seg_{j}", _xform_from_endpoints(p1, p2), t_rec, apply_base)
 
 
 def _split_free_span(
@@ -195,29 +225,51 @@ def _split_free_span(
     return p0, p0 + t0 * (p1 - p0), p0 + t1 * (p1 - p0), p1
 
 
-def _constant_wire_zigzag_vertices(pa: np.ndarray, pb: np.ndarray) -> np.ndarray:
-    """25 vertices forming 24 segments of constant wire length `SPRING_WIRE_SEG_M`."""
-    pa = np.asarray(pa, dtype=float)
-    pb = np.asarray(pb, dtype=float)
+def _constant_wire_helix_points(pa: np.ndarray, pb: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Return 3D 12-coil constant-wire helix points (N+1, 3) and unit axis u between pa and pb."""
+    pa, pb = np.asarray(pa, dtype=float), np.asarray(pb, dtype=float)
     axis = pb - pa
     L = float(np.linalg.norm(axis))
     u = axis / max(L, 1e-9)
-    # Radial perpendicular vector in the horizontal plane (World Z cross u)
     n_hat = np.cross(np.array([0.0, 0.0, 1.0]), u)
-    n_norm = float(np.linalg.norm(n_hat))
-    if n_norm < 1e-6:
+    if float(np.linalg.norm(n_hat)) < 1e-6:
         n_hat = np.cross(np.array([0.0, 1.0, 0.0]), u)
-        n_norm = float(np.linalg.norm(n_hat))
-    n_hat = n_hat / max(n_norm, 1e-9)
+    n_hat = n_hat / max(float(np.linalg.norm(n_hat)), 1e-9)
+    b_hat = np.cross(u, n_hat)
 
-    h = L / SPRING_N_HALVES
-    amp = 0.5 * float(np.sqrt(max(SPRING_WIRE_SEG_M**2 - h**2, 1e-8)))
-    ts = np.linspace(0.0, 1.0, SPRING_N_HALVES + 1)
-    verts = np.zeros((SPRING_N_HALVES + 1, 3), dtype=float)
-    for k, s in enumerate(ts):
-        offset = 0.0 if (k == 0 or k == SPRING_N_HALVES) else ((-1.0 if (k % 2 == 1) else 1.0) * amp)
-        verts[k] = pa + s * axis + offset * n_hat
-    return verts
+    d_lead = SPRING_LEAD_LEN0_M
+    R = SPRING_AMPLITUDE_M
+    for _ in range(6):
+        L_coil = max(L - 2.0 * d_lead, 1e-4)
+        step_ax = min(L_coil / SPRING_N_HELIX_SEGS, SPRING_HELIX_CHORD_M - 1e-7)
+        trans = float(np.sqrt(max(SPRING_HELIX_CHORD_M**2 - step_ax**2, 1e-12)))
+        R = trans / _TWO_SIN_HALF
+        d_lead = float(np.sqrt(max(SPRING_HOOK_CHORD_M**2 - R**2, 1e-12)))
+    L_coil = max(L - 2.0 * d_lead, 1e-4)
+
+    frac = np.linspace(0.0, 1.0, SPRING_N_HELIX_SEGS + 1)
+    theta = 2.0 * np.pi * SPRING_N_COILS_EXO * frac
+    helix_pts = (
+        pa[None, :]
+        + (d_lead + L_coil * frac)[:, None] * u[None, :]
+        + (R * np.cos(theta))[:, None] * n_hat[None, :]
+        + (R * np.sin(theta))[:, None] * b_hat[None, :]
+    )
+    return helix_pts, u
+
+
+def _update_taut_slack_segment(
+    meshcat: Meshcat,
+    seg_path: str,
+    p1: np.ndarray,
+    p2: np.ndarray,
+    is_slack: bool,
+    t_rec: float,
+    apply_base: bool,
+) -> None:
+    _set_xform(meshcat, seg_path, _xform_from_endpoints(p1, p2), t_rec, apply_base)
+    _set_prop(meshcat, f"{seg_path}/taut", "visible", not is_slack, t_rec, apply_base)
+    _set_prop(meshcat, f"{seg_path}/slack", "visible", is_slack, t_rec, apply_base)
 
 
 class AnimatedMhpCableRig:
@@ -231,12 +283,13 @@ class AnimatedMhpCableRig:
         upper_cfg,
         bump_y: float = 0.27,
         bump_width: float = 0.045,
-        radius_m: float = 0.0015,
+        radius_m: float = 0.00115,
     ) -> None:
         self.meshcat = meshcat
         self.cfg = cfg
         self.lower_cfg = lower_cfg
         self.upper_cfg = upper_cfg
+        self._base_initialized = False
 
         # 1. Pre-allocate MHP AK60 drive cable tubes (NO springs on AK60!)
         for route in (lower_cfg, upper_cfg):
@@ -249,7 +302,7 @@ class AnimatedMhpCableRig:
                         rgba,
                     )
 
-        # 2. Pre-allocate Damiao DM03/DM04 unilateral series-spring cables
+        # 2. Pre-allocate Damiao DM03/DM04 unilateral 12-coil 3D helical spring cables
         for name, color_hex in (("exo_yellow_upper", "#F2C200"), ("exo_blue_lower", "#1E6FE0")):
             rgba = _hex_rgba(color_hex)
             base = f"exo_cables/{name}"
@@ -260,15 +313,26 @@ class AnimatedMhpCableRig:
                 meshcat.SetObject(f"{base}/lead_b/seg_{j}", DrakeCylinder(radius_m, _EXO_LEAD_LEN), rgba)
             for j in range(_EXO_SPOOL_SEGS):
                 meshcat.SetObject(f"{base}/spool/seg_{j}", DrakeCylinder(radius_m, _EXO_SPOOL_LEN), rgba)
-            # 24 constant-wire-length spring segments, each with taut (gold) + slack (blue) child
-            for j in range(SPRING_N_HALVES):
+            for end_name in ("collar_a", "collar_b"):
+                meshcat.SetObject(
+                    f"{base}/spring/{end_name}",
+                    DrakeCylinder(_COLLAR_RADIUS_M, _COLLAR_LEN_M),
+                    _COLLAR_RGBA,
+                )
+            for hook_name in ("hook_a", "hook_b"):
+                hp = f"{base}/spring/{hook_name}"
+                meshcat.SetObject(f"{hp}/taut", DrakeCylinder(SPRING_TUBE_RADIUS_M, SPRING_HOOK_CYL_LEN_M), _GOLD_TAUT)
+                meshcat.SetObject(f"{hp}/slack", DrakeCylinder(SPRING_TUBE_RADIUS_M, SPRING_HOOK_CYL_LEN_M), _BLUE_SLACK)
+                meshcat.SetProperty(f"{hp}/slack", "visible", False)
+            for j in range(SPRING_N_HELIX_SEGS):
                 seg_p = f"{base}/spring/seg_{j}"
                 meshcat.SetObject(
-                    f"{seg_p}/taut", DrakeCylinder(SPRING_TUBE_RADIUS_M, SPRING_WIRE_SEG_M), _GOLD_TAUT
+                    f"{seg_p}/taut", DrakeCylinder(SPRING_TUBE_RADIUS_M, SPRING_HELIX_CYL_LEN_M), _GOLD_TAUT
                 )
                 meshcat.SetObject(
-                    f"{seg_p}/slack", DrakeCylinder(SPRING_TUBE_RADIUS_M, SPRING_WIRE_SEG_M), _BLUE_SLACK
+                    f"{seg_p}/slack", DrakeCylinder(SPRING_TUBE_RADIUS_M, SPRING_HELIX_CYL_LEN_M), _BLUE_SLACK
                 )
+                meshcat.SetProperty(f"{seg_p}/slack", "visible", False)
 
         # 3. Pre-allocate solenoid rubber brake pad (idle & active glow meshes)
         ya, yb = bump_zone_interval(bump_y, bump_width, cfg.y_min, cfg.y_max)
@@ -296,6 +360,7 @@ class AnimatedMhpCableRig:
         time_in_recording: float,
     ) -> None:
         t_rec = float(time_in_recording)
+        apply_base = not self._base_initialized
         mc = self.meshcat
 
         # A. Rigid AK60 MHP cables (per-piece exact resampling, NO springs)
@@ -310,6 +375,7 @@ class AnimatedMhpCableRig:
                         n_segs,
                         cyl_len,
                         t_rec,
+                        apply_base=apply_base,
                     )
 
         # B. Antagonistic Damiao DM03 (yellow) + DM04 (blue) cables with unilateral 12-coil springs
@@ -320,47 +386,62 @@ class AnimatedMhpCableRig:
         ):
             base = f"exo_cables/{route.name}"
             _place_flush_cylinders_on_polyline(
-                mc, f"{base}/pul", route.pieces[0], _EXO_PUL_SEGS, _EXO_PUL_LEN, t_rec
+                mc, f"{base}/pul", route.pieces[0], _EXO_PUL_SEGS, _EXO_PUL_LEN, t_rec, apply_base=apply_base
             )
             free_pts = np.asarray(route.pieces[1], dtype=float)
             span = float(np.linalg.norm(free_pts[-1] - free_pts[0]))
-            dL = float(DAMIAO_PULLEY_R) * max(stretch_rad, 0.0)
+            dL = EXO_STRETCH_VIZ_GAIN * float(DAMIAO_PULLEY_R) * max(stretch_rad, 0.0)
             L_body = float(
                 np.clip(
                     SPRING_L0_EXO_M + dL,
                     SPRING_L0_EXO_M,
-                    min(0.11, SPRING_FRACTION_CAP * max(span, SPRING_L0_EXO_M)),
+                    min(0.095, SPRING_FRACTION_CAP * max(span, SPRING_L0_EXO_M)),
                 )
             )
             p0, pa, pb, p1 = _split_free_span(
                 free_pts[0], free_pts[-1], L_body, SPRING_FRACTION_CAP, pos=0.50
             )
-            verts = _constant_wire_zigzag_vertices(pa, pb)
+            helix_pts, u_ax = _constant_wire_helix_points(pa, pb)
             _place_flush_cylinders_on_polyline(
-                mc, f"{base}/lead_a", np.vstack([p0, verts[0]]), _EXO_LEAD_SEGS, _EXO_LEAD_LEN, t_rec
+                mc, f"{base}/lead_a", np.vstack([p0, pa]), _EXO_LEAD_SEGS, _EXO_LEAD_LEN, t_rec, apply_base=apply_base
             )
             _place_flush_cylinders_on_polyline(
-                mc, f"{base}/lead_b", np.vstack([verts[-1], p1]), _EXO_LEAD_SEGS, _EXO_LEAD_LEN, t_rec
+                mc, f"{base}/lead_b", np.vstack([pb, p1]), _EXO_LEAD_SEGS, _EXO_LEAD_LEN, t_rec, apply_base=apply_base
             )
-            for j in range(SPRING_N_HALVES):
-                seg_p = f"{base}/spring/seg_{j}"
-                X_seg = _xform_from_endpoints(verts[j], verts[j + 1])
-                mc.SetTransform(seg_p, X_seg, time_in_recording=t_rec)
-                mc.SetProperty(f"{seg_p}/taut", "visible", not is_slack, time_in_recording=t_rec)
-                mc.SetProperty(f"{seg_p}/slack", "visible", is_slack, time_in_recording=t_rec)
+            _set_xform(
+                mc,
+                f"{base}/spring/collar_a",
+                _xform_from_endpoints(pa - 0.5 * _COLLAR_LEN_M * u_ax, pa + 0.5 * _COLLAR_LEN_M * u_ax),
+                t_rec,
+                apply_base,
+            )
+            _set_xform(
+                mc,
+                f"{base}/spring/collar_b",
+                _xform_from_endpoints(pb - 0.5 * _COLLAR_LEN_M * u_ax, pb + 0.5 * _COLLAR_LEN_M * u_ax),
+                t_rec,
+                apply_base,
+            )
+            _update_taut_slack_segment(mc, f"{base}/spring/hook_a", pa, helix_pts[0], is_slack, t_rec, apply_base)
+            _update_taut_slack_segment(mc, f"{base}/spring/hook_b", helix_pts[-1], pb, is_slack, t_rec, apply_base)
+            for j in range(SPRING_N_HELIX_SEGS):
+                _update_taut_slack_segment(
+                    mc, f"{base}/spring/seg_{j}", helix_pts[j], helix_pts[j + 1], is_slack, t_rec, apply_base
+                )
 
             spool_pts = route.pieces[2] if len(route.pieces) > 2 else np.empty((0, 3))
             _place_flush_cylinders_on_polyline(
-                mc, f"{base}/spool", spool_pts, _EXO_SPOOL_SEGS, _EXO_SPOOL_LEN, t_rec
+                mc, f"{base}/spool", spool_pts, _EXO_SPOOL_SEGS, _EXO_SPOOL_LEN, t_rec, apply_base=apply_base
             )
 
         # C. Brake zone position & highlight toggle
         z_pad = self.cfg.rail_z - (CUP_DEPTH_M + self.cfg.plate_lz + 0.35 * self.cfg.rail_vis_hz)
         X_pad = RigidTransform([self.cfg.rail_x, float(bump_y), z_pad])
-        mc.SetTransform("brake_zone/pad_idle", X_pad, time_in_recording=t_rec)
-        mc.SetTransform("brake_zone/pad_active", X_pad, time_in_recording=t_rec)
-        mc.SetProperty("brake_zone/pad_idle", "visible", not in_zone, time_in_recording=t_rec)
-        mc.SetProperty("brake_zone/pad_active", "visible", in_zone, time_in_recording=t_rec)
+        _set_xform(mc, "brake_zone/pad_idle", X_pad, t_rec, apply_base)
+        _set_xform(mc, "brake_zone/pad_active", X_pad, t_rec, apply_base)
+        _set_prop(mc, "brake_zone/pad_idle", "visible", not in_zone, t_rec, apply_base)
+        _set_prop(mc, "brake_zone/pad_active", "visible", in_zone, t_rec, apply_base)
+        self._base_initialized = True
 
 
 def run_meshcat_episode(

@@ -1,0 +1,81 @@
+[
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 35.0,
+      "height": 35.0,
+      "base": [
+        0.0,
+        0.0,
+        -17.5
+      ],
+      "axis": "Z",
+      "body_name": "wrist_post_rotor"
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 41.95,
+      "height": 7.0,
+      "base": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "wrist_post_rotor"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 41.95,
+      "height": 7.0,
+      "base": [
+        0.0,
+        0.0,
+        -15.0
+      ],
+      "axis": "Z",
+      "operation": "join",
+      "targets": [
+        "wrist_post_rotor"
+      ]
+    }
+  },
+  {
+    "command": "solid.cylinder",
+    "params": {
+      "diameter": 30.15,
+      "height": 42.0,
+      "base": [
+        0.0,
+        0.0,
+        -21.0
+      ],
+      "axis": "Z",
+      "operation": "cut",
+      "targets": [
+        "wrist_post_rotor"
+      ]
+    }
+  },
+  {
+    "command": "appearance.assign",
+    "params": {
+      "bodies": [
+        "wrist_post_rotor"
+      ],
+      "color": "#d4a017",
+      "pbr": {
+        "metallic": 0.85,
+        "roughness": 0.25,
+        "dielectric_ior": 1.5
+      }
+    }
+  }
+]

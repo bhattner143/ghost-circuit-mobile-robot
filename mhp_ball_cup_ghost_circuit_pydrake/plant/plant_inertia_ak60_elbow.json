@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "note": "AK60-6 elbow inertia overlay for PyDrake. Policy matches Damiao: datasheet J_rotor + CAD/URDF link; never step/chirp J_eff.",
+    "J_policy": "datasheet+cad",
+    "equation": "J_eff = N^2 * J_rotor + Izz_lower_arm_about_elbow",
+    "urdf": "arm_exo_cables.urdf",
+    "child_link": "lower_arm",
+    "joint": "jt_lower_upper",
+    "joint_axis": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "inertia": {
+    "source": "datasheet+cad",
+    "gear_ratio": 6.0,
+    "J_rotor_kg_m2": 2.435e-05,
+    "J_rotor_note": "CubeMars AK60-6 V3.0 KV80 rotor inertia 243.5 g\u00b7cm\u00b2",
+    "J_link_elbow_kg_m2": 0.01429,
+    "J_link_note": "Izz_com + m*(xc^2+yc^2) from URDF lower_arm about jt_lower_upper (z)",
+    "N2_J_rotor_kg_m2": 0.0008766,
+    "J_eff_kg_m2": 0.0151666
+  },
+  "urdf_lower_arm": {
+    "mass_kg": 0.480015,
+    "com_xyz_m": [
+      0.127972,
+      -0.028664,
+      0.028105
+    ],
+    "I_com": {
+      "ixx": 0.000386448185,
+      "iyy": 0.00593971507,
+      "izz": 0.00603448234,
+      "ixy": 0.000512214061,
+      "ixz": 0.000117447419,
+      "iyz": -1.66539136e-05
+    }
+  },
+  "bench": {
+    "J_rotor": 2.435e-05,
+    "J_link": 0.01429,
+    "tau_c": 0.43,
+    "tau_s": 0.50,
+    "b_visc": 0.0,
+    "dq_stick_rad_s": 0.03,
+    "tau_note": "Motor-output Nm. tau_c from cruise |MIT τ| on 2026-10-30_18-16-38; tau_s from ±amp hold plateaus (Karnopp). Datasheet back-drive was 0.2."
+  },
+  "drake": {
+    "rotor_body_name": "ak60_reflected_rotor",
+    "rotor_fictitious_mass_kg": 0.0001,
+    "rotor_Ixx_Iyy_factor": 0.5,
+    "note": "Weld a disk inertia about z at lower_arm origin: Izz=N^2 Jr, Ixx=Iyy=factor*Izz"
+  }
+}

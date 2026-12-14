@@ -1,0 +1,6 @@
+{
+  "elbow_per_motor": 0.5134,
+  "note": "\u0394elbow = r \u00b7 sign \u00b7 \u0394motor (AK60 output \u2192 elbow cable/pulley stage). Fit from hardware.csv; refresh with 04_mit_hw_sim_compare.py --fit-ratio.",
+  "source_run": "2026-11-02_15-54-48_690315",
+  "fit_residual_rmse_deg": 0.2736
+}

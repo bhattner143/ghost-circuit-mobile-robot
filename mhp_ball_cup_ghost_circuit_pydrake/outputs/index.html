@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MHP Passive-Wrist Robotics Studio — PyDrake</title>
+<style>
+  :root {
+    --bg: #080c14;
+    --panel: rgba(14, 21, 35, 0.94);
+    --card: rgba(23, 33, 54, 0.78);
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #6366f1;
+    --good: #10b981;
+    --warn: #f59e0b;
+    --danger: #f43f5e;
+    --yellow: #facc15;
+    --blue: #60a5fa;
+    --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text); font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .app {
+    display: flex; flex-direction: column; width: 100vw; height: 100vh;
+  }
+  /* Header Bar */
+  .topbar {
+    height: 56px; flex: 0 0 56px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 0 18px;
+    background: linear-gradient(180deg, rgba(16, 24, 40, 0.98), rgba(10, 15, 26, 0.96));
+    border-bottom: 1px solid var(--border);
+    z-index: 20;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .logo {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+    display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #06101f;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+    flex-shrink: 0;
+  }
+  .brand-title { font-size: 14px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+  .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
+  .mode-switch {
+    display: inline-flex; background: rgba(8, 12, 22, 0.9);
+    border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px;
+  }
+  .mode-btn {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 7px;
+    cursor: pointer; transition: all 0.16s ease; display: flex; align-items: center; gap: 6px;
+  }
+  .mode-btn:hover { color: var(--text); }
+  .mode-btn.active-manual {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff;
+    box-shadow: 0 2px 10px rgba(14, 165, 233, 0.35);
+  }
+  .mode-btn.active-auto {
+    background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+  }
+
+  .btn {
+    border: 1px solid var(--border); background: rgba(30, 41, 59, 0.72);
+    color: var(--text); font-size: 12px; font-weight: 600;
+    padding: 7px 12px; border-radius: 8px; cursor: pointer;
+    transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .btn:hover { background: rgba(51, 65, 85, 0.9); border-color: rgba(148, 163, 184, 0.35); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #bae6fd; }
+  .btn.warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fde68a; }
+  .btn.active-pill { background: rgba(56, 189, 248, 0.22); border-color: var(--accent); color: #fff; }
+
+  .conn-badge {
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    padding: 5px 10px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .conn-badge.offline {
+    background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fcd34d;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  /* Workspace Split */
+  .main {
+    flex: 1 1 auto; display: flex; min-height: 0; overflow: hidden;
+  }
+  .stage-col {
+    flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; position: relative;
+  }
+  .viewport-wrap {
+    flex: 1 1 auto; position: relative; min-height: 0; background: #070b12;
+  }
+  #meshcat-frame {
+    width: 100%; height: 100%; border: none; display: block;
+  }
+
+  /* Floating Glass HUD */
+  .hud-card {
+    position: absolute; top: 14px; left: 14px; z-index: 10;
+    width: 288px; padding: 12px 14px; border-radius: 12px;
+    background: rgba(10, 16, 28, 0.72);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+    pointer-events: none;
+  }
+  .hud-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .hud-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .pill {
+    font-family: var(--mono); font-size: 10px; font-weight: 700;
+    padding: 2px 7px; border-radius: 999px;
+  }
+  .pill-good { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+  .pill-warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+  .pill-gold { background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.4); }
+  .pill-blue { background: rgba(96, 165, 250, 0.18); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.4); }
+  .pill-danger { background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+
+  .hud-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 7px 10px;
+  }
+  .kv-k { font-size: 10px; color: var(--muted); }
+  .kv-v { font-family: var(--mono); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hud-springs {
+    margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.14);
+    display: grid; gap: 5px;
+  }
+  .spring-row { display: flex; align-items: center; justify-content: space-between; font-size: 11px; }
+
+  /* Camera Bar */
+  .cam-bar {
+    position: absolute; bottom: 14px; left: 14px; z-index: 10;
+    display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 10px;
+    background: rgba(10, 16, 28, 0.74);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .cam-btn {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 7px; cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .cam-btn:hover { color: var(--text); background: rgba(51, 65, 85, 0.6); }
+  .cam-btn.active { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.45); color: #e0f2fe; }
+
+  /* Bottom Oscilloscope Drawer */
+  .scope-drawer {
+    flex: 0 0 164px; height: 164px;
+    background: rgba(9, 14, 24, 0.98);
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px 14px;
+    transition: height 0.18s ease, flex-basis 0.18s ease;
+  }
+  .scope-drawer.collapsed {
+    flex: 0 0 0px; height: 0px; padding-top: 0; padding-bottom: 0; overflow: hidden; border-top: none;
+  }
+  .scope-box {
+    background: rgba(16, 24, 40, 0.85); border: 1px solid var(--border);
+    border-radius: 9px; padding: 7px 9px; display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  }
+  .scope-hdr {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px;
+  }
+  .scope-canvas { width: 100%; height: 100%; flex: 1 1 auto; display: block; min-height: 0; }
+
+  /* Right Sidebar */
+  .sidebar {
+    width: 376px; flex: 0 0 376px;
+    background: var(--panel); border-left: 1px solid var(--border);
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    padding: 10px 12px; border-bottom: 1px solid var(--border);
+    background: rgba(10, 15, 26, 0.7);
+  }
+  .tab-btn {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-size: 12px; font-weight: 600; padding: 7px 6px; border-radius: 8px;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(30, 41, 59, 0.55); }
+  .tab-btn.active {
+    background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.4); color: #e0f2fe;
+  }
+  .tab-body {
+    flex: 1 1 auto; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .tab-pane { display: none; flex-direction: column; gap: 12px; }
+  .tab-pane.active { display: flex; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 13px;
+  }
+  .card-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .preset-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; margin-bottom: 10px;
+  }
+  .chip-btn {
+    border: 1px solid var(--border); background: rgba(15, 23, 42, 0.72);
+    color: var(--text); font-size: 11px; font-weight: 600;
+    padding: 7px 6px; border-radius: 8px; cursor: pointer; text-align: center;
+    transition: all 0.14s ease;
+  }
+  .chip-btn:hover { border-color: rgba(56, 189, 248, 0.5); background: rgba(30, 41, 59, 0.9); }
+  .chip-btn.active { background: rgba(56, 189, 248, 0.2); border-color: var(--accent); color: #fff; }
+
+  /* Slider Controls */
+  .ctrl { margin-bottom: 10px; }
+  .ctrl:last-child { margin-bottom: 0; }
+  .ctrl-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12px; margin-bottom: 5px;
+  }
+  .ctrl-lbl { color: #cbd5e1; font-weight: 500; }
+  .ctrl-val { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
+    border-radius: 999px; background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(148, 163, 184, 0.2); outline: none; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 15px; height: 15px;
+    border-radius: 50%; background: #38bdf8; border: 2px solid #0f172a;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.65); cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+  .action-row { display: flex; gap: 8px; margin-top: 8px; }
+  .action-row .btn { flex: 1; justify-content: center; }
+
+  /* Color & Toggle Rows */
+  .color-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .color-box {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 9px; font-size: 11px; color: #cbd5e1;
+  }
+  input[type="color"] {
+    width: 28px; height: 22px; border: none; border-radius: 5px; background: transparent; cursor: pointer; padding: 0;
+  }
+  .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .toggle-item {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 10px; font-size: 11px; font-weight: 600; cursor: pointer;
+    user-select: none;
+  }
+  .toggle-item input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+  /* FEL History Table */
+  table { width: 100%; border-collapse: collapse; font-size: 11px; font-family: var(--mono); }
+  th, td { padding: 5px 6px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); text-align: right; }
+  th { color: var(--muted); font-family: var(--sans); font-weight: 600; font-size: 10px; text-transform: uppercase; }
+  th:first-child, td:first-child { text-align: left; }
+
+  .bench-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+  .note { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+  @media (max-width: 1020px) {
+    .sidebar { width: 320px; flex-basis: 320px; }
+    .brand-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">MHP</div>
+      <div>
+        <div class="brand-title">MHP Passive-Wrist &amp; Ball-Cup Robotics Studio</div>
+        <div class="brand-sub">Closed-Loop SolidCraft URDF · Rigid AK60 Cables · Unilateral 12-Coil Damiao Springs</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="mode-switch" role="group" aria-label="Simulation Mode">
+        <button id="btn-mode-manual" class="mode-btn active-manual" onclick="sendAction({action:'set_mode', mode:'manual'})">✋ Manual Jog</button>
+        <button id="btn-mode-auto" class="mode-btn" onclick="sendAction({action:'set_mode', mode:'auto'})">▶ Auto Run</button>
+      </div>
+      <button id="btn-pause" class="btn" onclick="togglePause()">⏸ Pause</button>
+      <button class="btn warn" onclick="sendAction({action:'flick_ball'})">⚡ Flick Ball</button>
+      <button class="btn" onclick="sendAction({action:'reset_fel'})">↺ Reset FEL</button>
+      <button id="btn-charts" class="btn active-pill" onclick="toggleCharts()">📈 Charts</button>
+      <div id="conn-badge" class="conn-badge"><span class="dot"></span><span id="conn-txt">CONNECTING</span></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="main">
+    <div class="stage-col">
+      <div class="viewport-wrap">
+        <iframe id="meshcat-frame" title="PyDrake Live Meshcat 3D Viewport"></iframe>
+
+        <!-- Floating Telemetry HUD -->
+        <div class="hud-card">
+          <div class="hud-head">
+            <span class="hud-title" id="hud-phase">MANUAL JOG</span>
+            <span class="pill pill-good" id="hud-wrist-pill">IK 0.00 mm</span>
+          </div>
+          <div class="hud-grid">
+            <div><div class="kv-k">Rail Y Slider</div><div class="kv-v" id="hud-y">120.0 mm</div></div>
+            <div><div class="kv-k">Ball Slosh θ</div><div class="kv-v" id="hud-ball">0.0°</div></div>
+            <div><div class="kv-k">Shoulder q1</div><div class="kv-v" id="hud-q1">0.0°</div></div>
+            <div><div class="kv-k">Elbow q2</div><div class="kv-v" id="hud-q2">0.0°</div></div>
+            <div><div class="kv-k">Passive Wrist Yaw</div><div class="kv-v" id="hud-yaw">0.0°</div></div>
+            <div><div class="kv-k">Solenoid Brake</div><div class="kv-v" id="hud-brake">CLEAR</div></div>
+          </div>
+          <div class="hud-springs">
+            <div class="spring-row">
+              <span>DM03 Yellow Coil</span>
+              <span class="pill pill-gold" id="hud-dm03">0.00 Nm · TAUT</span>
+            </div>
+            <div class="spring-row">
+              <span>DM04 Blue Coil</span>
+              <span class="pill pill-gold" id="hud-dm04">0.00 Nm · TAUT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Camera Bar -->
+        <div class="cam-bar">
+          <button class="cam-btn active" data-cam="iso" onclick="setCamera('iso')">Isometric</button>
+          <button class="cam-btn" data-cam="springs" onclick="setCamera('springs')">3D Springs</button>
+          <button class="cam-btn" data-cam="wrist_cup" onclick="setCamera('wrist_cup')">Passive Wrist</button>
+          <button class="cam-btn" data-cam="elbow_top" onclick="setCamera('elbow_top')">Elbow Spool</button>
+          <button class="cam-btn" data-cam="rail_side" onclick="setCamera('rail_side')">Rail Side</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Live Charts -->
+      <div id="scope-drawer" class="scope-drawer">
+        <div class="scope-box">
+          <div class="scope-hdr"><span>+Y Rail Position [mm]</span><span style="color:#38bdf8">Actual vs Ref</span></div>
+          <canvas id="chart-rail" class="scope-canvas"></canvas>
+        </div>
+        <div class="scope-box">
+          <div class="scope-hdr"><span>Cup Ball Angle θ [deg]</span><span style="color:#f43f5e">±40° Range</span></div>
+          <canvas id="chart-ball" class="scope-canvas"></canvas>
+        </div>
+        <div class="scope-box">
+          <div class="scope-hdr"><span>Damiao Spring Tensions [N·m]</span><span style="color:#facc15">DM03 / DM04</span></div>
+          <canvas id="chart-dm" class="scope-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Control Sidebar -->
+    <aside class="sidebar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="manip" onclick="switchTab('manip')">🎛 Manipulator</button>
+        <button class="tab-btn" data-tab="light" onclick="switchTab('light')">💡 Lighting</button>
+        <button class="tab-btn" data-tab="bench" onclick="switchTab('bench')">📊 Benchmark</button>
+      </div>
+
+      <div class="tab-body">
+        <!-- TAB 1: Manipulator -->
+        <div id="tab-manip" class="tab-pane active">
+          <div class="card">
+            <div class="card-title">
+              <span>Manual Manipulator Jog</span>
+              <span id="ik-status-badge" class="pill pill-good">CLOSED-LOOP IK</span>
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Cup Rail Y Slider</span><span class="ctrl-val" id="val-y">120.0 mm</span></div>
+              <input id="sl-y" type="range" min="-100" max="420" step="1" value="120"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Shoulder Joint q1</span><span class="ctrl-val" id="val-q1">0.0°</span></div>
+              <input id="sl-q1" type="range" min="-60" max="85" step="0.5" value="0"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Elbow Joint q2</span><span class="ctrl-val" id="val-q2">0.0°</span></div>
+              <input id="sl-q2" type="range" min="-80" max="60" step="0.5" value="0"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Cup Ball Pendulum θ</span><span class="ctrl-val" id="val-ball">0.0°</span></div>
+              <input id="sl-ball" type="range" min="-45" max="45" step="0.5" value="0"/>
+            </div>
+
+            <div class="action-row">
+              <button class="btn primary" onclick="sendAction({action:'snap_ik'})">🔗 Snap Wrist IK</button>
+              <button class="btn" onclick="sendAction({action:'home_pose'})">🏠 Home Pose</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Damiao Springs, Damping &amp; Brake</span>
+              <span class="pill pill-gold" id="val-pass-badge">Pass 1</span>
+            </div>
+            <div class="preset-row">
+              <button class="chip-btn" onclick="sendAction({action:'apply_preset', preset:'untuned'})">Untuned 0.55°</button>
+              <button class="chip-btn" onclick="sendAction({action:'apply_preset', preset:'tuned'})">Tuned 4.50°</button>
+              <button class="chip-btn" onclick="sendAction({action:'apply_preset', preset:'stiff'})">Stiff 7.50°</button>
+            </div>
+
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Damiao Preload dθ</span><span class="ctrl-val" id="val-dtheta">4.50°</span></div>
+              <input id="sl-dtheta" type="range" min="0" max="10" step="0.1" value="4.5"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">AK60 ESC Damping kd</span><span class="ctrl-val" id="val-kdesc">0.80</span></div>
+              <input id="sl-kdesc" type="range" min="0" max="2.0" step="0.05" value="0.80"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">DM Spool MIT kd</span><span class="ctrl-val" id="val-dmkd">1.50</span></div>
+              <input id="sl-dmkd" type="range" min="0" max="3.0" step="0.05" value="1.50"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Solenoid Brake Force</span><span class="ctrl-val" id="val-brake">14.0 N</span></div>
+              <input id="sl-brake" type="range" min="0" max="28" step="0.5" value="14.0"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Brake Zone Center Y</span><span class="ctrl-val" id="val-bumpy">260 mm</span></div>
+              <input id="sl-bumpy" type="range" min="80" max="340" step="2" value="260"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Auto-Run Sim Speed</span><span class="ctrl-val" id="val-speed">1.00×</span></div>
+              <input id="sl-speed" type="range" min="0.25" max="2.0" step="0.05" value="1.0"/>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>FEL Multi-Pass Convergence</span></div>
+            <div id="fel-empty" class="note">Switch to <b>Auto Run</b> to stream closed-loop passes through the solenoid brake zone and watch FEL improve tracking across passes.</div>
+            <table id="fel-table" style="display:none;">
+              <thead><tr><th>Pass</th><th>Peak Ball</th><th>Zone RMSE</th><th>FEL</th></tr></thead>
+              <tbody id="fel-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: Lighting -->
+        <div id="tab-light" class="tab-pane">
+          <div class="card">
+            <div class="card-title"><span>Studio Atmosphere Presets</span></div>
+            <div class="preset-row" style="grid-template-columns:1fr 1fr;">
+              <button class="chip-btn" data-lpreset="midnight" onclick="applyLightPreset('midnight')">🌙 Midnight Studio</button>
+              <button class="chip-btn" data-lpreset="daylight" onclick="applyLightPreset('daylight')">☀ Clean Daylight</button>
+              <button class="chip-btn" data-lpreset="warm" onclick="applyLightPreset('warm')">🔥 Warm Showroom</button>
+              <button class="chip-btn" data-lpreset="cyber" onclick="applyLightPreset('cyber')">⚡ Cyber Contrast</button>
+            </div>
+            <div class="color-row">
+              <label class="color-box"><span>Sky Top</span><input id="col-top" type="color" value="#162238"/></label>
+              <label class="color-box"><span>Sky Bottom</span><input id="col-bot" type="color" value="#090d16"/></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>3-Point &amp; Spotlight Rig</span></div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Ambient Light</span><span class="ctrl-val" id="val-ambient">0.72</span></div>
+              <input id="sl-ambient" type="range" min="0" max="2.5" step="0.05" value="0.72"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Key Light (+X)</span><span class="ctrl-val" id="val-key">1.35</span></div>
+              <input id="sl-key" type="range" min="0" max="4.0" step="0.05" value="1.35"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Rim Light (-X)</span><span class="ctrl-val" id="val-rim">0.85</span></div>
+              <input id="sl-rim" type="range" min="0" max="4.0" step="0.05" value="0.85"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Fill Light</span><span class="ctrl-val" id="val-fill">0.65</span></div>
+              <input id="sl-fill" type="range" min="0" max="3.0" step="0.05" value="0.65"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Overhead SpotLight</span><span class="ctrl-val" id="val-spot">22.0</span></div>
+              <input id="sl-spot" type="range" min="0" max="60" step="1" value="22"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Light Orbit Azimuth</span><span class="ctrl-val" id="val-az">42°</span></div>
+              <input id="sl-az" type="range" min="0" max="360" step="2" value="42"/>
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-top"><span class="ctrl-lbl">Light Elevation Z</span><span class="ctrl-val" id="val-elev">2.10 m</span></div>
+              <input id="sl-elev" type="range" min="0.5" max="4.0" step="0.05" value="2.10"/>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Render &amp; Scene Overlays</span></div>
+            <div class="toggle-grid">
+              <label class="toggle-item"><span>Shadows</span><input id="chk-shadows" type="checkbox" checked/></label>
+              <label class="toggle-item"><span>Floor Grid</span><input id="chk-grid" type="checkbox" checked/></label>
+              <label class="toggle-item"><span>World Axes</span><input id="chk-axes" type="checkbox"/></label>
+              <label class="toggle-item"><span>Cables &amp; Coils</span><input id="chk-cables" type="checkbox" checked/></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Benchmark -->
+        <div id="tab-bench" class="tab-pane">
+          <div class="card">
+            <div class="card-title"><span>Saved PyDrake Benchmark Audit</span></div>
+            <div id="bench-metrics" class="note">Loading <code>demo_metrics.json</code>…</div>
+            <div class="action-row" style="margin-top:10px;">
+              <a class="btn" href="demo_untuned_3d.html" target="_blank" style="text-decoration:none;justify-content:center;">Untuned 3D ↗</a>
+              <a class="btn primary" href="demo_tuned_3d.html" target="_blank" style="text-decoration:none;justify-content:center;">Tuned 3D ↗</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>Untuned vs Tuned Pass 1–3 Plots</span></div>
+            <img class="bench-img" src="demo_comparison.png" alt="Demo Comparison Plots"/>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(() => {
+  const MAX_HIST = 180;
+  const hist = { y: [], yDes: [], ball: [], t03: [], t04: [] };
+  let chartsVisible = true;
+  let activeSlider = null;
+  let activeSliderUntil = 0;
+  let lastPostAt = 0;
+  let pendingTimer = null;
+  let pendingPayload = null;
+  let meshcatLoadedUrl = "";
+  let latestState = null;
+
+  function resolveMeshcatUrl(rawUrl) {
+    try {
+      const u = new URL(rawUrl);
+      if (window.location.hostname && window.location.hostname !== "") {
+        u.hostname = window.location.hostname;
+      }
+      return u.toString();
+    } catch {
+      return rawUrl;
+    }
+  }
+
+  window.switchTab = (name) => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === `tab-${name}`));
+  };
+
+  window.toggleCharts = () => {
+    chartsVisible = !chartsVisible;
+    document.getElementById("scope-drawer").classList.toggle("collapsed", !chartsVisible);
+    document.getElementById("btn-charts").classList.toggle("active-pill", chartsVisible);
+  };
+
+  window.togglePause = () => {
+    const nextPaused = latestState ? !latestState.paused : true;
+    sendAction({ action: "set_params", paused: nextPaused });
+  };
+
+  window.setCamera = (preset) => {
+    document.querySelectorAll(".cam-btn").forEach(b => b.classList.toggle("active", b.dataset.cam === preset));
+    sendAction({ action: "set_camera", preset });
+  };
+
+  window.applyLightPreset = (preset) => {
+    sendAction({ action: "set_lighting", preset });
+  };
+
+  async function postControl(payload) {
+    try {
+      const res = await fetch("/api/control", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) return;
+      const st = await res.json();
+      applyStateToUI(st, false);
+    } catch {
+      markOffline();
+    }
+  }
+
+  window.sendAction = (payload) => {
+    postControl(payload);
+  };
+
+  function sendThrottled(payload) {
+    pendingPayload = payload;
+    const now = performance.now();
+    const wait = 35 - (now - lastPostAt);
+    if (wait <= 0) {
+      lastPostAt = now;
+      const p = pendingPayload;
+      pendingPayload = null;
+      postControl(p);
+    } else if (!pendingTimer) {
+      pendingTimer = setTimeout(() => {
+        pendingTimer = null;
+        lastPostAt = performance.now();
+        if (pendingPayload) {
+          const p = pendingPayload;
+          pendingPayload = null;
+          postControl(p);
+        }
+      }, wait);
+    }
+  }
+
+  function bindSlider(id, valId, fmt, buildPayload) {
+    const el = document.getElementById(id);
+    const vel = document.getElementById(valId);
+    const touch = () => {
+      activeSlider = id;
+      activeSliderUntil = performance.now() + 350;
+    };
+    el.addEventListener("pointerdown", touch);
+    el.addEventListener("input", () => {
+      touch();
+      const num = parseFloat(el.value);
+      vel.textContent = fmt(num);
+      sendThrottled(buildPayload(num));
+    });
+    el.addEventListener("change", () => {
+      activeSlider = null;
+      const num = parseFloat(el.value);
+      vel.textContent = fmt(num);
+      postControl(buildPayload(num));
+    });
+  }
+
+  // Manipulator sliders
+  bindSlider("sl-y", "val-y", v => `${v.toFixed(0)} mm`, v => ({ action: "jog_rail", y_mm: v }));
+  bindSlider("sl-q1", "val-q1", v => `${v.toFixed(1)}°`, v => ({ action: "jog_joints", q1_deg: v }));
+  bindSlider("sl-q2", "val-q2", v => `${v.toFixed(1)}°`, v => ({ action: "jog_joints", q2_deg: v }));
+  bindSlider("sl-ball", "val-ball", v => `${v.toFixed(1)}°`, v => ({ action: "jog_ball", ball_deg: v }));
+  bindSlider("sl-dtheta", "val-dtheta", v => `${v.toFixed(2)}°`, v => ({ action: "set_params", dtheta_deg: v }));
+  bindSlider("sl-kdesc", "val-kdesc", v => v.toFixed(2), v => ({ action: "set_params", kd_esc: v }));
+  bindSlider("sl-dmkd", "val-dmkd", v => v.toFixed(2), v => ({ action: "set_params", dm_kd: v }));
+  bindSlider("sl-brake", "val-brake", v => `${v.toFixed(1)} N`, v => ({ action: "set_params", brake_N: v }));
+  bindSlider("sl-bumpy", "val-bumpy", v => `${v.toFixed(0)} mm`, v => ({ action: "set_params", bump_y_mm: v }));
+  bindSlider("sl-speed", "val-speed", v => `${v.toFixed(2)}×`, v => ({ action: "set_params", sim_speed: v }));
+
+  // Lighting sliders & colors
+  bindSlider("sl-ambient", "val-ambient", v => v.toFixed(2), v => ({ action: "set_lighting", ambient: v }));
+  bindSlider("sl-key", "val-key", v => v.toFixed(2), v => ({ action: "set_lighting", key: v }));
+  bindSlider("sl-rim", "val-rim", v => v.toFixed(2), v => ({ action: "set_lighting", rim: v }));
+  bindSlider("sl-fill", "val-fill", v => v.toFixed(2), v => ({ action: "set_lighting", fill: v }));
+  bindSlider("sl-spot", "val-spot", v => v.toFixed(0), v => ({ action: "set_lighting", spot: v }));
+  bindSlider("sl-az", "val-az", v => `${v.toFixed(0)}°`, v => ({ action: "set_lighting", azimuth_deg: v }));
+  bindSlider("sl-elev", "val-elev", v => `${v.toFixed(2)} m`, v => ({ action: "set_lighting", elevation_m: v }));
+
+  document.getElementById("col-top").addEventListener("input", (e) => sendThrottled({ action: "set_lighting", top_color: e.target.value }));
+  document.getElementById("col-bot").addEventListener("input", (e) => sendThrottled({ action: "set_lighting", bottom_color: e.target.value }));
+  document.getElementById("chk-shadows").addEventListener("change", (e) => postControl({ action: "set_lighting", shadows: e.target.checked }));
+  document.getElementById("chk-grid").addEventListener("change", (e) => postControl({ action: "set_lighting", grid: e.target.checked }));
+  document.getElementById("chk-axes").addEventListener("change", (e) => postControl({ action: "set_lighting", axes: e.target.checked }));
+  document.getElementById("chk-cables").addEventListener("change", (e) => postControl({ action: "set_lighting", cables: e.target.checked }));
+
+  function setSliderIfIdle(id, valId, num, text) {
+    if (activeSlider === id && performance.now() < activeSliderUntil) return;
+    const el = document.getElementById(id);
+    if (el) el.value = num;
+    const vel = document.getElementById(valId);
+    if (vel) vel.textContent = text;
+  }
+
+  function applyStateToUI(st, pushChart) {
+    latestState = st;
+    const badge = document.getElementById("conn-badge");
+    badge.classList.remove("offline");
+    document.getElementById("conn-txt").textContent = "LIVE PYDRAKE";
+
+    if (st.meshcat_url) {
+      const targetUrl = resolveMeshcatUrl(st.meshcat_url);
+      if (meshcatLoadedUrl !== targetUrl) {
+        meshcatLoadedUrl = targetUrl;
+        document.getElementById("meshcat-frame").src = targetUrl;
+      }
+    }
+
+    // Mode & Pause buttons
+    document.getElementById("btn-mode-manual").className = `mode-btn ${st.mode === "manual" ? "active-manual" : ""}`;
+    document.getElementById("btn-mode-auto").className = `mode-btn ${st.mode === "auto" ? "active-auto" : ""}`;
+    const bp = document.getElementById("btn-pause");
+    bp.textContent = st.paused ? "▶ Resume" : "⏸ Pause";
+    bp.classList.toggle("active-pill", st.paused);
+
+    // HUD
+    const phaseLabel = st.mode === "auto" ? `AUTO · PASS ${st.pass_index} (${st.auto_phase.toUpperCase()})` : "MANUAL JOG";
+    document.getElementById("hud-phase").textContent = phaseLabel;
+    const wp = document.getElementById("hud-wrist-pill");
+    const ikBadge = document.getElementById("ik-status-badge");
+    if (st.wrist_gap_mm < 0.5) {
+      wp.textContent = `IK ${st.wrist_gap_mm.toFixed(2)} mm`;
+      wp.className = "pill pill-good";
+      ikBadge.textContent = st.ik_coupled ? "CLOSED-LOOP IK" : `GAP ${st.wrist_gap_mm.toFixed(1)} mm`;
+      ikBadge.className = st.ik_coupled ? "pill pill-good" : "pill pill-warn";
+    } else {
+      wp.textContent = `GAP ${st.wrist_gap_mm.toFixed(1)} mm`;
+      wp.className = "pill pill-warn";
+      ikBadge.textContent = `OPEN GAP ${st.wrist_gap_mm.toFixed(1)} mm`;
+      ikBadge.className = "pill pill-warn";
+    }
+
+    document.getElementById("hud-y").textContent = `${st.y_mm.toFixed(1)} mm`;
+    document.getElementById("hud-ball").textContent = `${st.ball_deg.toFixed(1)}°`;
+    document.getElementById("hud-q1").textContent = `${st.q1_deg.toFixed(1)}°`;
+    document.getElementById("hud-q2").textContent = `${st.q2_deg.toFixed(1)}°`;
+    document.getElementById("hud-yaw").textContent = `${st.wrist_yaw_deg.toFixed(1)}°`;
+    const brEl = document.getElementById("hud-brake");
+    brEl.textContent = st.in_brake_zone ? "ENGAGED" : "CLEAR";
+    brEl.style.color = st.in_brake_zone ? "#fb7185" : "#94a3b8";
+
+    const d3 = document.getElementById("hud-dm03");
+    d3.textContent = `${st.dm03_tension_nm.toFixed(2)} Nm · ${st.dm03_slack ? "SLACK" : "TAUT"}`;
+    d3.className = `pill ${st.dm03_slack ? "pill-blue" : "pill-gold"}`;
+    const d4 = document.getElementById("hud-dm04");
+    d4.textContent = `${st.dm04_tension_nm.toFixed(2)} Nm · ${st.dm04_slack ? "SLACK" : "TAUT"}`;
+    d4.className = `pill ${st.dm04_slack ? "pill-blue" : "pill-gold"}`;
+
+    document.getElementById("val-pass-badge").textContent = `Pass ${st.pass_index}`;
+    document.querySelectorAll(".cam-btn").forEach(b => b.classList.toggle("active", b.dataset.cam === st.camera_preset));
+
+    // Sync sliders (when user isn't actively dragging that specific slider)
+    setSliderIfIdle("sl-y", "val-y", st.y_mm, `${st.y_mm.toFixed(0)} mm`);
+    setSliderIfIdle("sl-q1", "val-q1", st.q1_deg, `${st.q1_deg.toFixed(1)}°`);
+    setSliderIfIdle("sl-q2", "val-q2", st.q2_deg, `${st.q2_deg.toFixed(1)}°`);
+    setSliderIfIdle("sl-ball", "val-ball", st.ball_deg, `${st.ball_deg.toFixed(1)}°`);
+    setSliderIfIdle("sl-dtheta", "val-dtheta", st.dtheta_deg, `${st.dtheta_deg.toFixed(2)}°`);
+    setSliderIfIdle("sl-kdesc", "val-kdesc", st.kd_esc, st.kd_esc.toFixed(2));
+    setSliderIfIdle("sl-dmkd", "val-dmkd", st.dm_kd, st.dm_kd.toFixed(2));
+    setSliderIfIdle("sl-brake", "val-brake", st.brake_N, `${st.brake_N.toFixed(1)} N`);
+    setSliderIfIdle("sl-bumpy", "val-bumpy", st.bump_y_mm, `${st.bump_y_mm.toFixed(0)} mm`);
+    setSliderIfIdle("sl-speed", "val-speed", st.sim_speed, `${st.sim_speed.toFixed(2)}×`);
+
+    if (st.lighting) {
+      const L = st.lighting;
+      setSliderIfIdle("sl-ambient", "val-ambient", L.ambient, Number(L.ambient).toFixed(2));
+      setSliderIfIdle("sl-key", "val-key", L.key, Number(L.key).toFixed(2));
+      setSliderIfIdle("sl-rim", "val-rim", L.rim, Number(L.rim).toFixed(2));
+      setSliderIfIdle("sl-fill", "val-fill", L.fill, Number(L.fill).toFixed(2));
+      setSliderIfIdle("sl-spot", "val-spot", L.spot, Number(L.spot).toFixed(0));
+      setSliderIfIdle("sl-az", "val-az", L.azimuth_deg, `${Number(L.azimuth_deg).toFixed(0)}°`);
+      setSliderIfIdle("sl-elev", "val-elev", L.elevation_m, `${Number(L.elevation_m).toFixed(2)} m`);
+      document.getElementById("col-top").value = L.top_color;
+      document.getElementById("col-bot").value = L.bottom_color;
+      document.getElementById("chk-shadows").checked = !!L.shadows;
+      document.getElementById("chk-grid").checked = !!L.grid;
+      document.getElementById("chk-axes").checked = !!L.axes;
+      document.getElementById("chk-cables").checked = !!L.cables;
+      document.querySelectorAll("[data-lpreset]").forEach(b => b.classList.toggle("active", b.dataset.lpreset === L.preset));
+    }
+
+    // FEL Pass History Table
+    const rows = st.pass_history || [];
+    const felEmpty = document.getElementById("fel-empty");
+    const felTable = document.getElementById("fel-table");
+    if (rows.length > 0) {
+      felEmpty.style.display = "none";
+      felTable.style.display = "table";
+      document.getElementById("fel-tbody").innerHTML = rows.slice().reverse().map(r => `
+        <tr>
+          <td>#${r.pass}</td>
+          <td>${Number(r.peak_ball_deg).toFixed(1)}°</td>
+          <td>${Number(r.zone_rmse_mm).toFixed(1)} mm</td>
+          <td>${r.fel_updated ? "✓" : "gate"}</td>
+        </tr>
+      `).join("");
+    } else {
+      felEmpty.style.display = "block";
+      felTable.style.display = "none";
+    }
+
+    if (pushChart) {
+      hist.y.push(st.y_mm);
+      hist.yDes.push(st.y_des_mm);
+      hist.ball.push(st.ball_deg);
+      hist.t03.push(st.dm03_tension_nm);
+      hist.t04.push(st.dm04_tension_nm);
+      if (hist.y.length > MAX_HIST) {
+        hist.y.shift(); hist.yDes.shift(); hist.ball.shift(); hist.t03.shift(); hist.t04.shift();
+      }
+      if (chartsVisible) drawAllCharts();
+    }
+  }
+
+  function drawSeries(canvasId, seriesList, yMin, yMax, zeroLine) {
+    const c = document.getElementById(canvasId);
+    if (!c) return;
+    const rect = c.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(rect.width * dpr);
+    const h = Math.round(rect.height * dpr);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle horizontal grid
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+    ctx.lineWidth = 1;
+    for (let f of [0.25, 0.5, 0.75]) {
+      const yy = Math.round(h * f) + 0.5;
+      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(w, yy); ctx.stroke();
+    }
+    if (zeroLine && yMin < 0 && yMax > 0) {
+      const zy = h - ((0 - yMin) / (yMax - yMin)) * h;
+      ctx.strokeStyle = "rgba(226, 232, 240, 0.25)";
+      ctx.beginPath(); ctx.moveTo(0, zy); ctx.lineTo(w, zy); ctx.stroke();
+    }
+
+    const n = seriesList[0].data.length;
+    if (n < 2) return;
+    for (const s of seriesList) {
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = (s.width || 1.8) * dpr;
+      if (s.dash) ctx.setLineDash(s.dash.map(x => x * dpr));
+      else ctx.setLineDash([]);
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        const x = (i / (MAX_HIST - 1)) * w;
+        const val = Math.max(yMin, Math.min(yMax, s.data[i]));
+        const y = h - ((val - yMin) / (yMax - yMin)) * (h - 6 * dpr) - 3 * dpr;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+
+  function drawAllCharts() {
+    drawSeries("chart-rail", [
+      { data: hist.yDes, color: "rgba(148,163,184,0.65)", width: 1.3, dash: [4, 4] },
+      { data: hist.y, color: "#38bdf8", width: 2.0 },
+    ], -100, 420, true);
+    drawSeries("chart-ball", [
+      { data: hist.ball, color: "#f43f5e", width: 1.9 },
+    ], -40, 40, true);
+    drawSeries("chart-dm", [
+      { data: hist.t03, color: "#facc15", width: 1.9 },
+      { data: hist.t04, color: "#60a5fa", width: 1.9 },
+    ], 0, 3.0, false);
+  }
+
+  function markOffline() {
+    const badge = document.getElementById("conn-badge");
+    badge.classList.add("offline");
+    document.getElementById("conn-txt").textContent = "OFFLINE FALLBACK";
+    const mf = document.getElementById("meshcat-frame");
+    if (!mf.src || mf.src === "about:blank") {
+      meshcatLoadedUrl = "demo_tuned_3d.html";
+      mf.src = "demo_tuned_3d.html";
+    }
+  }
+
+  async function pollState() {
+    try {
+      const res = await fetch("/api/state", { cache: "no-store" });
+      if (!res.ok) throw new Error("not ok");
+      const st = await res.json();
+      applyStateToUI(st, true);
+    } catch {
+      markOffline();
+    }
+  }
+
+  async function loadBenchmarkMetrics() {
+    try {
+      const res = await fetch("demo_metrics.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const m = await res.json();
+      const u3 = m.untuned.passes[m.untuned.passes.length - 1];
+      const t3 = m.tuned.passes[m.tuned.passes.length - 1];
+      document.getElementById("bench-metrics").innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="background:rgba(15,23,42,0.7);padding:8px;border-radius:8px;border:1px solid var(--border);">
+            <div style="font-size:10px;color:var(--muted);">3D CABLE ERROR</div>
+            <div style="font-family:var(--mono);font-size:15px;font-weight:700;color:#34d399;">${m.cable_audit.max_cable_alignment_err_mm.toFixed(4)} mm</div>
+          </div>
+          <div style="background:rgba(15,23,42,0.7);padding:8px;border-radius:8px;border:1px solid var(--border);">
+            <div style="font-size:10px;color:var(--muted);">WRIST YAW SWEEP</div>
+            <div style="font-family:var(--mono);font-size:15px;font-weight:700;color:#38bdf8;">${m.wrist_yaw_sweep_deg.toFixed(1)}°</div>
+          </div>
+          <div style="background:rgba(15,23,42,0.7);padding:8px;border-radius:8px;border:1px solid var(--border);">
+            <div style="font-size:10px;color:var(--muted);">UNTUNED SLACK</div>
+            <div style="font-family:var(--mono);font-size:15px;font-weight:700;color:#f87171;">${(u3.zone_slack_frac*100).toFixed(0)}% · ${u3.peak_ball_deg.toFixed(1)}°</div>
+          </div>
+          <div style="background:rgba(15,23,42,0.7);padding:8px;border-radius:8px;border:1px solid var(--border);">
+            <div style="font-size:10px;color:var(--muted);">TUNED SLACK</div>
+            <div style="font-family:var(--mono);font-size:15px;font-weight:700;color:#34d399;">${(t3.zone_slack_frac*100).toFixed(1)}% · ${t3.peak_ball_deg.toFixed(1)}°</div>
+          </div>
+        </div>
+      `;
+    } catch {
+      /* optional static benchmark file */
+    }
+  }
+
+  pollState();
+  loadBenchmarkMetrics();
+  setInterval(pollState, 120);
+})();
+</script>
+</body>
+</html>
